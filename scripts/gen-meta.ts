@@ -1,13 +1,23 @@
+import { fileURLToPath } from "node:url";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 
-const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
-const raw = execSync(
-  'gh api "orgs/PotenFYR-Studios/repos?per_page=100" --jq \'[.[] | {name, description, stargazers_count, language, topics, homepage_url: .homepage, archived, fork, default_branch, pushed_at}]\'',
+const ROOT = fileURLToPath(new URL("..", import.meta.url)).replace(/[\\/]$/, "");
+// Argument array, no shell: the jq filter is passed identically on Windows and POSIX.
+const raw = execFileSync(
+  "gh",
+  [
+    "api",
+    "orgs/PotenFYR-Studios/repos?per_page=100",
+    "--jq",
+    "[.[] | {name, description, stargazers_count, language, topics, homepage_url: .homepage, archived, fork, default_branch, pushed_at, private}]",
+  ],
   { encoding: "utf8" }
 );
-const repos = JSON.parse(raw).filter((r: any) => !r.fork);
+// Public, non-fork repos only: an org member's token also returns private repos,
+// and this file is committed to a public repository.
+const repos = JSON.parse(raw).filter((r: any) => !r.fork && !r.private);
 const meta: Record<string, any> = {};
 const slug = (n: string) => n.toLowerCase().replace(/^\./, "").replace(/-studios$/, "");
 // .github => treat as org-profile, skip; map homepages/domains

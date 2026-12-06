@@ -8,11 +8,12 @@
  *  • strips external stylesheet/script tags from prebuilt HTML (AuthCore)
  *  • AuthCore's absolute *.docs.potenfyr.in links → hub
  */
+import { fileURLToPath } from "node:url";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 const OUT_ROOT = "/tmp/pp-docs";
-const HUB = process.env.HUB_ROOT ?? new URL("..", import.meta.url).pathname.replace(/\/$/, "");
+const HUB = process.env.HUB_ROOT ?? fileURLToPath(new URL("..", import.meta.url)).replace(/[\\/]$/, "");
 const CONTENT = join(HUB, "content");
 
 const REPOS: Record<string, { skip: Set<string>; siteRoutes: string[] }> = {

@@ -5,13 +5,14 @@
  * Inputs:  content/<slug>/**\/*.md, src/data/repos.json
  * Outputs: src/data/content/<slug>.json + src/data/index.ts (typed registry)
  */
+import { fileURLToPath } from "node:url";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync } from "node:fs";
 import { join, relative, dirname, basename as path } from "node:path";
 import MarkdownIt from "markdown-it";
 import { createHighlighter, bundledThemes, bundledLanguages, type Highlighter } from "shiki";
 import { mdToBlocks, htmlToBlocks } from "./blocks";
 
-const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
+const ROOT = fileURLToPath(new URL("..", import.meta.url)).replace(/[\\/]$/, "");
 const CONTENT = join(ROOT, "content");
 const META_FILE = join(ROOT, "src/data/repos.json");
 
@@ -33,6 +34,7 @@ const OVERRIDES: Record<string, { category: string; blurb: string; showInNav?: b
   linkfyr: { category: "Security & APIs", blurb: "Per-app network control layer" },
   orbynode: { category: "Security & APIs", blurb: "Self-hosted control plane for coding agents" },
   "hbs-tool": { category: "Security & APIs", blurb: "Offline-first config-security review" },
+  fyrdrop: { category: "Security & APIs", blurb: "Self-hosted, encrypted sharing hub for your own devices" },
   "discord-botlists": { category: "Discord & Web", blurb: "Ship bot stats to 27 lists, one SDK" },
   web: { category: "Discord & Web", blurb: "Official PotenFYR Studios website" },
 };

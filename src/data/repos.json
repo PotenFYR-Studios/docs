@@ -11,7 +11,7 @@
       "discord",
       "discord-botlists"
     ],
-    "pushedAt": "2026-10-09T05:53:57Z",
+    "pushedAt": "2026-12-06T10:11:40Z",
     "defaultBranch": "master"
   },
   "authcore": {
@@ -19,7 +19,7 @@
     "label": "AuthCore",
     "repo": "https://github.com/PotenFYR-Studios/AuthCore",
     "description": "AuthCore is a lightweight, server-side authentication framework for Fabric servers, enabling secure player registration and login workflows on offline-mode servers with modular, configurable, and version-safe design.",
-    "stars": 5,
+    "stars": 6,
     "language": "Java",
     "topics": [
       "authentication",
@@ -29,7 +29,7 @@
       "minecraft",
       "modrinth"
     ],
-    "pushedAt": "2026-10-08T16:10:53Z",
+    "pushedAt": "2026-11-13T07:15:08Z",
     "defaultBranch": "master"
   },
   "statfyr": {
@@ -47,7 +47,7 @@
       "minecraft-plugin",
       "minecraft-server"
     ],
-    "pushedAt": "2026-10-08T16:05:47Z",
+    "pushedAt": "2026-10-09T09:27:57Z",
     "defaultBranch": "master"
   },
   "web": {
@@ -63,7 +63,7 @@
       "potenfyr",
       "website"
     ],
-    "pushedAt": "2026-10-09T03:18:48Z",
+    "pushedAt": "2026-12-06T04:30:45Z",
     "defaultBranch": "master"
   },
   "ojaj": {
@@ -80,7 +80,7 @@
       "plugin-development",
       "potenfyr"
     ],
-    "pushedAt": "2026-10-08T16:04:00Z",
+    "pushedAt": "2026-10-09T09:27:43Z",
     "defaultBranch": "master"
   },
   "echoingdeaths": {
@@ -97,7 +97,7 @@
       "plugin",
       "potenfyr"
     ],
-    "pushedAt": "2026-10-08T16:04:14Z",
+    "pushedAt": "2026-10-09T09:27:31Z",
     "defaultBranch": "master"
   },
   "customdamagenumbers": {
@@ -115,7 +115,7 @@
       "minecraft-serverside",
       "plguin"
     ],
-    "pushedAt": "2026-10-08T16:05:24Z",
+    "pushedAt": "2026-10-09T09:28:02Z",
     "defaultBranch": "master"
   },
   "minecraft-eggs": {
@@ -133,7 +133,7 @@
       "forge",
       "minecraft"
     ],
-    "pushedAt": "2026-10-08T16:03:57Z",
+    "pushedAt": "2026-10-13T19:12:49Z",
     "defaultBranch": "master"
   },
   "prog-language-eggs": {
@@ -151,7 +151,7 @@
       "featherpanel",
       "multi-egg"
     ],
-    "pushedAt": "2026-10-07T16:13:31Z",
+    "pushedAt": "2026-10-23T21:18:35Z",
     "defaultBranch": "master"
   },
   "database-eggs": {
@@ -169,7 +169,7 @@
       "mongo-db-egg",
       "nest"
     ],
-    "pushedAt": "2026-10-08T16:03:53Z",
+    "pushedAt": "2026-10-31T15:03:50Z",
     "defaultBranch": "master"
   },
   "potenfyr-nest": {
@@ -187,7 +187,7 @@
       "pterodactyl",
       "pterodactyl-egg"
     ],
-    "pushedAt": "2026-10-08T20:35:35Z",
+    "pushedAt": "2026-11-13T15:37:26Z",
     "defaultBranch": "master"
   },
   "shell-eggs": {
@@ -205,7 +205,7 @@
       "pterdoactyl",
       "reverse-shell"
     ],
-    "pushedAt": "2026-10-08T16:03:55Z",
+    "pushedAt": "2026-10-13T19:12:47Z",
     "defaultBranch": "master"
   },
   "vigilfyr": {
@@ -223,7 +223,7 @@
       "ai-security",
       "ai-security-tool"
     ],
-    "pushedAt": "2026-10-08T23:30:34Z",
+    "pushedAt": "2026-12-06T00:26:37Z",
     "defaultBranch": "master"
   },
   "fyrwall": {
@@ -241,7 +241,7 @@
       "linux-app",
       "linux-distribution"
     ],
-    "pushedAt": "2026-10-08T23:30:41Z",
+    "pushedAt": "2026-12-06T00:26:34Z",
     "defaultBranch": "master"
   },
   "orbynode": {
@@ -259,7 +259,7 @@
       "web",
       "webapp"
     ],
-    "pushedAt": "2026-10-08T16:04:16Z",
+    "pushedAt": "2026-10-12T18:35:07Z",
     "defaultBranch": "main"
   },
   "hbs-tool": {
@@ -270,7 +270,7 @@
     "stars": 1,
     "language": "TypeScript",
     "topics": [],
-    "pushedAt": "2026-10-08T16:04:11Z",
+    "pushedAt": "2026-10-12T18:20:32Z",
     "defaultBranch": "main"
   },
   "pteroops-mcp": {
@@ -288,7 +288,7 @@
       "mcp-server",
       "mcp-tools"
     ],
-    "pushedAt": "2026-10-08T14:52:16Z",
+    "pushedAt": "2026-10-12T18:14:47Z",
     "defaultBranch": "main"
   },
   "linkfyr": {
@@ -306,7 +306,36 @@
       "traffic",
       "vpn"
     ],
-    "pushedAt": "2026-10-08T23:29:26Z",
+    "pushedAt": "2026-12-06T00:22:51Z",
+    "defaultBranch": "main"
+  },
+  "fyrdrop": {
+    "name": "fyrdrop",
+    "label": "FYRDrop",
+    "repo": "https://github.com/PotenFYR-Studios/FYRDrop",
+    "description": "Self-hosted sharing hub - share files, notes, links and images between your own devices and people you trust. PIN-paired devices, real accounts, AES-256-GCM encrypted at rest, served over built-in HTTPS. Runs anywhere: Docker, Bun, Node-compatible hosts, Pterodactyl / Pelican / FeatherPanel eggs.",
+    "stars": 1,
+    "language": "TypeScript",
+    "topics": [
+      "file-handling",
+      "file-hashing",
+      "file-history",
+      "file-hosting",
+      "file-management",
+      "file-manager"
+    ],
+    "pushedAt": "2026-12-06T05:36:46Z",
+    "defaultBranch": "main"
+  },
+  "fablescope": {
+    "name": "fablescope",
+    "label": "FableScope",
+    "repo": "https://github.com/PotenFYR-Studios/FableScope",
+    "description": "",
+    "stars": 0,
+    "language": "Rust",
+    "topics": [],
+    "pushedAt": "2026-11-25T16:41:57Z",
     "defaultBranch": "main"
   }
 }

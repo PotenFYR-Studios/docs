@@ -6,11 +6,12 @@
  *   • strips abs-link/script leftovers;
  *   • replaces em/en dashes with hyphens (house rule: no em dashes anywhere).
  */
+import { fileURLToPath } from "node:url";
 import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { Window } from "happy-dom";
 
-const CONTENT = join(new URL("..", import.meta.url).pathname.replace(/\/$/, ""), "content");
+const CONTENT = join(fileURLToPath(new URL("..", import.meta.url)).replace(/[\\/]$/, ""), "content");
 
 const CHROME_SELECTORS = [
   "header", "nav", "aside", "footer", "dialog",
