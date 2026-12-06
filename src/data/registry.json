@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-09T09:15:21.007Z",
+  "generatedAt": "2026-12-06T10:46:16.266Z",
   "categories": [
     "Minecraft Tooling",
     "Hosting Eggs",
@@ -18,7 +18,7 @@
       "label": "AuthCore",
       "description": "AuthCore is a lightweight, server-side authentication framework for Fabric servers, enabling secure player registration and login workflows on offline-mode servers with modular, configurable, and version-safe design.",
       "repo": "https://github.com/PotenFYR-Studios/AuthCore",
-      "stars": 5,
+      "stars": 6,
       "language": "Java",
       "topics": [
         "authentication",
@@ -28,7 +28,7 @@
         "minecraft",
         "modrinth"
       ],
-      "pushedAt": "2026-10-08T16:10:53Z",
+      "pushedAt": "2026-11-13T07:15:08Z",
       "category": "Minecraft Tooling",
       "blurb": "Fabric authentication & anti-abuse framework",
       "default": "README",
@@ -1419,7 +1419,7 @@
         "minecraft-serverside",
         "plguin"
       ],
-      "pushedAt": "2026-10-08T16:05:24Z",
+      "pushedAt": "2026-10-09T09:28:02Z",
       "category": "Minecraft Tooling",
       "blurb": "Animated packet-only damage indicators",
       "default": "README",
@@ -1704,7 +1704,7 @@
         "mongo-db-egg",
         "nest"
       ],
-      "pushedAt": "2026-10-08T16:03:53Z",
+      "pushedAt": "2026-10-31T15:03:50Z",
       "category": "Hosting Eggs",
       "blurb": "One egg, every database under the sun",
       "default": "README",
@@ -1901,7 +1901,7 @@
         "discord",
         "discord-botlists"
       ],
-      "pushedAt": "2026-10-09T05:53:57Z",
+      "pushedAt": "2026-12-06T10:11:40Z",
       "category": "Discord & Web",
       "blurb": "Ship bot stats to 27 lists, one SDK",
       "default": "README",
@@ -2250,7 +2250,7 @@
         "plugin",
         "potenfyr"
       ],
-      "pushedAt": "2026-10-08T16:04:14Z",
+      "pushedAt": "2026-10-09T09:27:31Z",
       "category": "Minecraft Tooling",
       "blurb": "Immersive death-curse mechanics",
       "default": "README",
@@ -2596,6 +2596,185 @@
       ]
     },
     {
+      "slug": "fyrdrop",
+      "label": "FYRDrop",
+      "description": "Self-hosted sharing hub - share files, notes, links and images between your own devices and people you trust. PIN-paired devices, real accounts, AES-256-GCM encrypted at rest, served over built-in HTTPS. Runs anywhere: Docker, Bun, Node-compatible hosts, Pterodactyl / Pelican / FeatherPanel eggs.",
+      "repo": "https://github.com/PotenFYR-Studios/FYRDrop",
+      "stars": 1,
+      "language": "TypeScript",
+      "topics": [
+        "file-handling",
+        "file-hashing",
+        "file-history",
+        "file-hosting",
+        "file-management",
+        "file-manager"
+      ],
+      "pushedAt": "2026-12-06T05:36:46Z",
+      "category": "Security & APIs",
+      "blurb": "Self-hosted, encrypted sharing hub for your own devices",
+      "default": "README",
+      "pageList": [
+        {
+          "path": "README",
+          "overview": true,
+          "title": "Overview",
+          "headings": [
+            {
+              "id": "fyrdrop",
+              "level": 1,
+              "text": "FYRDrop"
+            },
+            {
+              "id": "features",
+              "level": 2,
+              "text": "✨ Features"
+            },
+            {
+              "id": "security",
+              "level": 3,
+              "text": "Security"
+            },
+            {
+              "id": "quick-start-docker",
+              "level": 2,
+              "text": "🚀 Quick start (Docker)"
+            },
+            {
+              "id": "http-and-https",
+              "level": 2,
+              "text": "🔒 HTTP and HTTPS"
+            },
+            {
+              "id": "development",
+              "level": 2,
+              "text": "🛠 Development"
+            },
+            {
+              "id": "docker-image",
+              "level": 2,
+              "text": "🐳 Docker image"
+            },
+            {
+              "id": "panel-eggs",
+              "level": 2,
+              "text": "🧩 Panel eggs"
+            },
+            {
+              "id": "standalone-binaries",
+              "level": 2,
+              "text": "📦 Standalone binaries"
+            },
+            {
+              "id": "accounts-owner-vs-normal-user",
+              "level": 3,
+              "text": "Accounts: owner vs normal user"
+            },
+            {
+              "id": "share-audiences",
+              "level": 3,
+              "text": "Share audiences"
+            },
+            {
+              "id": "storage-units-quotas",
+              "level": 2,
+              "text": "🗄 Storage units & quotas"
+            },
+            {
+              "id": "activity-log-devices",
+              "level": 2,
+              "text": "🧾 Activity log & devices"
+            },
+            {
+              "id": "large-files",
+              "level": 2,
+              "text": "📦 Large files"
+            },
+            {
+              "id": "clusters",
+              "level": 2,
+              "text": "🔗 Clusters"
+            },
+            {
+              "id": "replicas-rebalancing",
+              "level": 3,
+              "text": "Replicas & rebalancing"
+            },
+            {
+              "id": "backups",
+              "level": 2,
+              "text": "💾 Backups"
+            },
+            {
+              "id": "api-keys-webhooks",
+              "level": 2,
+              "text": "🔑 API keys & webhooks"
+            },
+            {
+              "id": "email",
+              "level": 2,
+              "text": "✉️ Email"
+            },
+            {
+              "id": "scaling",
+              "level": 2,
+              "text": "⚙️ Scaling"
+            },
+            {
+              "id": "hosting-options",
+              "level": 2,
+              "text": "🌐 Hosting options"
+            },
+            {
+              "id": "local-plain",
+              "level": 3,
+              "text": "Local (plain)"
+            },
+            {
+              "id": "docker-compose-local",
+              "level": 3,
+              "text": "Docker Compose (local)"
+            },
+            {
+              "id": "tailscale-private-mesh-recommended-for-personal-use",
+              "level": 3,
+              "text": "Tailscale (private mesh - recommended for personal use)"
+            },
+            {
+              "id": "cloudflare-tunnel-public-zero-trust",
+              "level": 3,
+              "text": "Cloudflare Tunnel (public zero-trust)"
+            },
+            {
+              "id": "pterodactyl-pelican-featherpanel",
+              "level": 3,
+              "text": "Pterodactyl / Pelican / FeatherPanel"
+            },
+            {
+              "id": "api-sketch",
+              "level": 2,
+              "text": "🔌 API sketch"
+            },
+            {
+              "id": "project-layout",
+              "level": 2,
+              "text": "🗂 Project layout"
+            },
+            {
+              "id": "roadmap",
+              "level": 2,
+              "text": "🗺 Roadmap"
+            },
+            {
+              "id": "license",
+              "level": 2,
+              "text": "📜 License"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "fyrwall",
       "label": "FYRwall",
       "description": "FYRwall gives administrators a clean GUI over UFW and iptables without ever running the web server as root, without shell interpolation anywhere, and without a single firewall mutation that lacks a restore point and rollback path.",
@@ -2610,7 +2789,7 @@
         "linux-app",
         "linux-distribution"
       ],
-      "pushedAt": "2026-10-08T23:30:41Z",
+      "pushedAt": "2026-12-06T00:26:34Z",
       "category": "Security & APIs",
       "blurb": "Clean GUI over UFW & iptables, zero root",
       "default": "README",
@@ -3245,7 +3424,7 @@
       "stars": 1,
       "language": "TypeScript",
       "topics": [],
-      "pushedAt": "2026-10-08T16:04:11Z",
+      "pushedAt": "2026-10-12T18:20:32Z",
       "category": "Security & APIs",
       "blurb": "Offline-first config-security review",
       "default": "README",
@@ -3618,7 +3797,7 @@
         "traffic",
         "vpn"
       ],
-      "pushedAt": "2026-10-08T23:29:26Z",
+      "pushedAt": "2026-12-06T00:22:51Z",
       "category": "Security & APIs",
       "blurb": "Per-app network control layer",
       "default": "README",
@@ -4354,7 +4533,7 @@
         "forge",
         "minecraft"
       ],
-      "pushedAt": "2026-10-08T16:03:57Z",
+      "pushedAt": "2026-10-13T19:12:49Z",
       "category": "Hosting Eggs",
       "blurb": "One universal Minecraft egg, 18+ server types",
       "default": "README",
@@ -4642,7 +4821,7 @@
         "plugin-development",
         "potenfyr"
       ],
-      "pushedAt": "2026-10-08T16:04:00Z",
+      "pushedAt": "2026-10-09T09:27:43Z",
       "category": "Minecraft Tooling",
       "blurb": "OneJumpAllJump - synchronized chaos plugin",
       "default": "README",
@@ -4954,7 +5133,7 @@
         "web",
         "webapp"
       ],
-      "pushedAt": "2026-10-08T16:04:16Z",
+      "pushedAt": "2026-10-12T18:35:07Z",
       "category": "Security & APIs",
       "blurb": "Self-hosted control plane for coding agents",
       "default": "README",
@@ -6081,6 +6260,58 @@
               "id": "next-steps",
               "level": 2,
               "text": "Next steps"
+            }
+          ]
+        },
+        {
+          "path": "index",
+          "overview": true,
+          "title": "Overview",
+          "headings": [
+            {
+              "id": "orbynode-documentation-welcome-to-the-orbynode-documentation",
+              "level": 1,
+              "text": "OrbyNode Documentation Welcome to the OrbyNode documentation."
+            },
+            {
+              "id": "getting-started",
+              "level": 2,
+              "text": "Getting started"
+            },
+            {
+              "id": "core-concepts",
+              "level": 2,
+              "text": "Core concepts"
+            },
+            {
+              "id": "operations",
+              "level": 2,
+              "text": "Operations"
+            },
+            {
+              "id": "integrations",
+              "level": 2,
+              "text": "Integrations"
+            },
+            {
+              "id": "contributing",
+              "level": 2,
+              "text": "Contributing"
+            },
+            {
+              "id": "reference",
+              "level": 2,
+              "text": "Reference"
+            },
+            {
+              "id": "architecture-decision-records",
+              "level": 2,
+              "text": "Architecture decision records"
+            },
+            {
+              "id": "community",
+              "level": 2,
+              "text": "Community"
             }
           ]
         },
@@ -7284,7 +7515,7 @@
         "pterodactyl",
         "pterodactyl-egg"
       ],
-      "pushedAt": "2026-10-08T20:35:35Z",
+      "pushedAt": "2026-11-13T15:37:26Z",
       "category": "Hosting Eggs",
       "blurb": "Central mirror of every egg collection",
       "default": "README",
@@ -7348,7 +7579,7 @@
         "featherpanel",
         "multi-egg"
       ],
-      "pushedAt": "2026-10-07T16:13:31Z",
+      "pushedAt": "2026-10-23T21:18:35Z",
       "category": "Hosting Eggs",
       "blurb": "Run 50+ languages in one container",
       "default": "README",
@@ -7407,7 +7638,7 @@
         "mcp-server",
         "mcp-tools"
       ],
-      "pushedAt": "2026-10-08T14:52:16Z",
+      "pushedAt": "2026-10-12T18:14:47Z",
       "category": "Security & APIs",
       "blurb": "AI-powered Pterodactyl ops through MCP",
       "default": "README",
@@ -7785,6 +8016,38 @@
           ]
         },
         {
+          "path": "index",
+          "overview": true,
+          "title": "Overview",
+          "headings": [
+            {
+              "id": "pteroops-documentation",
+              "level": 1,
+              "text": "PteroOps Documentation"
+            },
+            {
+              "id": "start-here",
+              "level": 2,
+              "text": "Start here"
+            },
+            {
+              "id": "operate-it",
+              "level": 2,
+              "text": "Operate it"
+            },
+            {
+              "id": "understand-it",
+              "level": 2,
+              "text": "Understand it"
+            },
+            {
+              "id": "conventions",
+              "level": 2,
+              "text": "Conventions"
+            }
+          ]
+        },
+        {
           "path": "installation",
           "overview": false,
           "title": "Installation Every supported way to install and run",
@@ -8116,7 +8379,7 @@
         "pterdoactyl",
         "reverse-shell"
       ],
-      "pushedAt": "2026-10-08T16:03:55Z",
+      "pushedAt": "2026-10-13T19:12:47Z",
       "category": "Hosting Eggs",
       "blurb": "Host any shell, from one panel egg",
       "default": "README",
@@ -8280,7 +8543,7 @@
         "minecraft-plugin",
         "minecraft-server"
       ],
-      "pushedAt": "2026-10-08T16:05:47Z",
+      "pushedAt": "2026-10-09T09:27:57Z",
       "category": "Minecraft Tooling",
       "blurb": "Real-time player-stats REST API",
       "default": "README",
@@ -8886,7 +9149,7 @@
         "ai-security",
         "ai-security-tool"
       ],
-      "pushedAt": "2026-10-08T23:30:34Z",
+      "pushedAt": "2026-12-06T00:26:37Z",
       "category": "Security & APIs",
       "blurb": "Guard-rails for AI coding agents",
       "default": "README",
@@ -9104,6 +9367,23 @@
           ]
         },
         {
+          "path": "index",
+          "overview": true,
+          "title": "Overview",
+          "headings": [
+            {
+              "id": "vigil-docs-the-ai-agent-guard",
+              "level": 1,
+              "text": "Vigil Docs The AI-agent guard:"
+            },
+            {
+              "id": "pages",
+              "level": 2,
+              "text": "Pages"
+            }
+          ]
+        },
+        {
           "path": "masking",
           "overview": false,
           "title": "Masking",
@@ -9224,7 +9504,7 @@
         "potenfyr",
         "website"
       ],
-      "pushedAt": "2026-10-09T03:18:48Z",
+      "pushedAt": "2026-12-06T04:30:45Z",
       "category": "Discord & Web",
       "blurb": "Official PotenFYR Studios website",
       "default": "README",
@@ -9265,8 +9545,8 @@
     }
   ],
   "stats": {
-    "repos": 18,
-    "pages": 190,
-    "bytes": 190
+    "repos": 19,
+    "pages": 194,
+    "bytes": 194
   }
 }
