@@ -90,15 +90,15 @@ already type-checked JSON.
 
 ## 📦 Repo catalog
 
-All 18 public repos under PotenFYR-Studios are indexed automatically from the
+All 19 documented public repos under PotenFYR-Studios are indexed automatically from the
 GitHub API plus a curated presentation table in [`scripts/build-content.ts`](scripts/build-content.ts).
-Current totals: **18 repos · 190 doc pages · 4 categories**.
+Current totals: **19 repos · 194 doc pages · 4 categories**.
 
 | Category | Repos | Blurb |
 |---|---|---|
 | **Minecraft Tooling** | `AuthCore`, `statfyr`, `ojaj`, `EchoingDeaths`, `CustomDamageNumbers` | Mods, plugins & auth frameworks for Paper, Spigot & Fabric |
 | **Hosting Eggs** | `Minecraft-Eggs`, `Prog-Language-Eggs`, `Database-Eggs`, `Shell-Eggs`, `potenfyr-nest` | Pterodactyl / Pelican / Feather container eggs |
-| **Security & APIs** | `VigilFYR`, `FYRwall`, `OrbyNode`, `PteroOps-MCP`, `LinkFYR`, `HBS-Tool` | Agent guard-rails, firewall GUIs, MCP servers, config audits |
+| **Security & APIs** | `VigilFYR`, `FYRwall`, `OrbyNode`, `PteroOps-MCP`, `LinkFYR`, `HBS-Tool`, `FYRDrop` | Agent guard-rails, firewall GUIs, MCP servers, config audits |
 | **Discord & Web** | `discord-botlists`, `.web` | Multi-botlist SDK, the PotenFYR website itself |
 
 Adding a repo is one line of effort-drop `content/<slug>/README.md`, add a
@@ -159,11 +159,11 @@ bun run preview
 
 ```
                 ┌── content/<slug>/*.md ───┐         (vendored, single source of truth)
-                │  18 repos, 190 pages      │
+                │  19 repos, 194 pages      │
                 └──────────┬───────────────┘
                            │  scripts/build-content.ts
                            ▼
-   shiki + markdown-it ──► src/data/content/<slug>.json   (18 lazy chunks)
+   shiki + markdown-it ──► src/data/content/<slug>.json   (19 lazy chunks)
                         ──► src/data/registry.json        (typed shard index)
                         ──► src/data/types.ts             (TS-facing types)
 
@@ -374,10 +374,19 @@ public the pipeline deploys without changes.
 
 ## 📜 License
 
-Apache-2.0 + Commons Clause-matching the rest of the PotenFYR tooling. A
-dedicated `LICENSE` file for this repo is pending; see
-[fyrwall/LICENSE](https://github.com/PotenFYR-Studios/FYRwall/blob/master/LICENSE)
-for the exact text used across the org's code repos.
+**PotenFYR Docs** is licensed under the **Apache License 2.0** with the **Commons Clause** condition, kept as two files:
+
+| File | What it holds |
+|:---|:---|
+| [`LICENSE`](LICENSE) | The Apache License 2.0, full and unmodified text |
+| [`COMMONS-CLAUSE`](COMMONS-CLAUSE) | The Commons Clause v1.0 condition that applies on top of it |
+
+- ✅ **Free** to use, study, fork, modify, self-host and redistribute, including commercially and inside larger products or services you build around it.
+- ❌ **Not allowed:** selling PotenFYR Docs itself, or a product or service whose value derives entirely or substantially from it (paid hosting of PotenFYR Docs alone included).
+- ❌ Using PotenFYR names, logos or trademarks to imply endorsement (Apache-2.0 §6).
+- 📚 Each project's documentation mirrored here stays under that project's own license.
+
+The two files are the authoritative legal text; this section is a plain-English summary.
 
 <div align="center">
 
@@ -386,3 +395,13 @@ for the exact text used across the org's code repos.
 *Vite · React · TypeScript · Bun · Tailwind · shiki · markdown-it*
 
 </div>
+
+---
+
+<!-- markdownlint-disable -->
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:f97316,50:ec4899,100:8b5cf6&height=120&section=footer&text=Made%20with%20%E2%9D%A4%EF%B8%8F%20by%20PotenFYR%20Studios&fontSize=22&fontColor=ffffff&animation=twinkling" width="100%" alt="footer"/>
+
+</div>
+<!-- markdownlint-enable -->
