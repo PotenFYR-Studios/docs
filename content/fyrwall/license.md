@@ -16,13 +16,13 @@ fine. The line is about selling the firewall manager itself.
 FYRwall (or a modified version), your distribution
 must carry the license notices, and those notices must include the
 Commons Clause condition alongside the Apache-2.0 text. Keep the
-[LICENSE](https://github.com/PotenFYR-Studios/FYRwall/blob/master/LICENSE)
+[LICENSE](https://github.com/PotenFYR-Studios/FYRwall/blob/master/LICENSE) (plus the [COMMONS-CLAUSE](https://github.com/PotenFYR-Studios/FYRwall/blob/master/COMMONS-CLAUSE) file)
 file with your distribution.
 ## Why this license The Commons Clause draws one bright line:
 FYRwall stays free and open,
 and nobody resells it as-is. Everything else - including commercial use
 as a component of your own product - is encouraged. The
-[LICENSE](https://github.com/PotenFYR-Studios/FYRwall/blob/master/LICENSE)
+[LICENSE](https://github.com/PotenFYR-Studios/FYRwall/blob/master/LICENSE) (plus the [COMMONS-CLAUSE](https://github.com/PotenFYR-Studios/FYRwall/blob/master/COMMONS-CLAUSE) file)
 file is the authoritative legal text; this page is the plain-English
 version. Questions or a commercial exception? Reach the org at
 [https://potenfyr.in/](https://potenfyr.in/).
