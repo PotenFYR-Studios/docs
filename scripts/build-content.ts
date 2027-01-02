@@ -1,3 +1,4 @@
+import { projectDocs, projectPage, branchSlug, branches } from "./project-docs";
 /*
  * build-content.ts — compile vendored markdown from content/repo-slug/… into
  * one shiki-highlighted JSON chunk per repo that the SPA lazy-loads.
@@ -6,7 +7,7 @@
  * Outputs: src/data/content/<slug>.json + src/data/index.ts (typed registry)
  */
 import { fileURLToPath } from "node:url";
-import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync } from "node:fs";
 import { join, relative, dirname, basename as path } from "node:path";
 import MarkdownIt from "markdown-it";
 import { createHighlighter, bundledThemes, bundledLanguages, type Highlighter } from "shiki";
@@ -18,7 +19,7 @@ const META_FILE = join(ROOT, "src/data/repos.json");
 
 /* ------------ presentation metadata (curated) ------------ */
 const OVERRIDES: Record<string, { category: string; blurb: string; showInNav?: boolean }> = {
-  authcore: { category: "Minecraft Tooling", blurb: "Fabric authentication & anti-abuse framework" },
+  authcore: { category: "Minecraft Tooling", blurb: "Server authentication for Fabric, Forge and NeoForge" },
   statfyr: { category: "Minecraft Tooling", blurb: "Real-time player-stats REST API" },
   ojaj: { category: "Minecraft Tooling", blurb: "OneJumpAllJump - synchronized chaos plugin" },
   echoingdeaths: { category: "Minecraft Tooling", blurb: "Immersive death-curse mechanics" },
@@ -32,16 +33,15 @@ const OVERRIDES: Record<string, { category: string; blurb: string; showInNav?: b
   vigilfyr: { category: "Security & APIs", blurb: "Guard-rails for AI coding agents" },
   fyrwall: { category: "Security & APIs", blurb: "Clean GUI over UFW & iptables, zero root" },
   linkfyr: { category: "Security & APIs", blurb: "Per-app network control layer" },
-  orbynode: { category: "Security & APIs", blurb: "Self-hosted control plane for coding agents" },
   "hbs-tool": { category: "Security & APIs", blurb: "Offline-first config-security review" },
   fyrdrop: { category: "Security & APIs", blurb: "Self-hosted, encrypted sharing hub for your own devices" },
-  "discord-botlists": { category: "Discord & Web", blurb: "Ship bot stats to 27 lists, one SDK" },
+  "discord-botlists": { category: "Discord & Web", blurb: "Post bot stats and receive vote webhooks" },
   web: { category: "Discord & Web", blurb: "Official PotenFYR Studios website" },
 };
 
 const CATEGORIES = ["Minecraft Tooling", "Hosting Eggs", "Security & APIs", "Discord & Web"] as const;
 const CATEGORY_PITCH: Record<string, string> = {
-  "Minecraft Tooling": "Mods, plugins & frameworks for Paper, Spigot and Fabric servers.",
+  "Minecraft Tooling": "Mods, plugins & frameworks for Paper, Spigot, Fabric, Forge and NeoForge servers.",
   "Hosting Eggs": "Pterodactyl / Pelican / Feather container eggs that ship in one image.",
   "Security & APIs": "Auth, firewall, agent-guard and config-audit tooling for production.",
   "Discord & Web": "SDKs, bots and web platforms that power the community.",
@@ -52,7 +52,6 @@ const OLD_DOC_HOSTS: Array<[string, string]> = [
   ["docs.potenfyr.in/pteroops-mcp", "/#"],
   ["docs.potenfyr.in/fyrwall", "/#"],
   ["docs.potenfyr.in/vigilfyr", "/#"],
-  ["docs.potenfyr.in/orbynode", "/#"],
   ["docs.potenfyr.in/hbs-tool", "/#"],
   ["docs.potenfyr.in/discord-botlists", "/#"],
   ["docs.potenfyr.in/linkfyr", "/#"],
@@ -177,23 +176,64 @@ function resolveInternalLinks(text: string, slug: string, filePath: string): str
   });
 }
 
-/* rewrite github.com links stay as-is; container slugs come from CONTENT dirlisting */
-
-  const slugs = readdirSync(CONTENT).filter((d) => statSync(join(CONTENT, d)).isDirectory()).sort();
 async function main() {
-  /* collect every code fence language actually used so shiki loads them once */
-  const allFiles = slugs.flatMap((s) => listFiles(join(CONTENT, s)));
+  const meta: Record<string, any> = JSON.parse(readFileSync(META_FILE, "utf8"));
+  const mode = process.argv[2] ?? "";
+  const projects = new Map<string, Awaited<ReturnType<typeof projectDocs>>>();
+  const local = new Set(readdirSync(CONTENT).filter(d => statSync(join(CONTENT, d)).isDirectory()));
+  const names = Object.keys(meta);
+  for (let i = 0; i < names.length; i += 6) {
+    await Promise.all(names.slice(i, i + 6).map(async slug => {
+      const hasOverview = ["README.md", "index.md"].some(f => existsSync(join(CONTENT, slug, f)));
+      const project = await projectDocs(meta[slug], mode, hasOverview);
+      projects.set(slug, project);
+      for (const branch of branches(meta[slug], mode)) {
+        const key = branchSlug(slug, branch.name);
+        if (Object.hasOwn(meta,key)) throw Error("Conflicting branch slug " + key);
+        const version = { ...meta[slug], name:key, parent:slug, sha:branch.sha, defaultBranch:branch.name };
+        const extra = await projectDocs(version, mode, false, branch.sha).catch(error => {
+          console.warn("Skipping unreadable documentation branch", slug, JSON.stringify(branch.name), String(error));
+          return undefined;
+        });
+        if (!extra?.project) continue;
+        projects.set(key,extra);
+        meta[key] = version;
+      }
+    }));
+  }
+  // A project can start publishing guides on a release branch before its default branch.
+  for (const slug of names) {
+    if (projects.get(slug)?.project || local.has(slug)) continue;
+    const first = Object.keys(meta).find(key => meta[key].parent === slug);
+    if (first) {
+      const branch = meta[first];
+      const original = projects.get(slug)!;
+      const promoted = await projectDocs({...branch,name:slug},mode,false,branch.sha);
+      projects.set(slug,{...promoted,website:original.website,github:original.github});
+      meta[slug] = {...branch, name:slug, parent:undefined};
+      projects.delete(first);
+      delete meta[first];
+    }
+  }
+  const slugs = Object.keys(meta).filter(slug => local.has(slug) || projects.get(slug)?.project).sort();
+  if (!slugs.length) throw new Error("No public project documentation found");
+  const allFiles = slugs.filter(s => local.has(s)).flatMap((s) => listFiles(join(CONTENT, s)));
   const fenceLangs = new Set<string>();
+  for (const { project } of projects.values()) {
+    if (!project) continue;
+    for (const page of project.pages) {
+      for (const block of page.blocks) if (block.type === "code") fenceLangs.add(block.language);
+    }
+  }
   for (const f of allFiles) {
     for (const m of readFileSync(f, "utf8").matchAll(/```([a-zA-Z0-9_+-]+)/g)) fenceLangs.add(m[1]!.toLowerCase());
   }
-  const loadable = [...fenceLangs].filter((l) => l in bundledLanguages);
+  const loadable = [...fenceLangs].filter((l) => Object.hasOwn(bundledLanguages, l));
   const highlighter = await createHighlighter({
     themes: ["vitesse-dark"],
     langs: loadable.length ? (loadable as never) : (["text"] as never),
   });
 
-  const meta: Record<string, any> = JSON.parse(readFileSync(META_FILE, "utf8"));
 
   /** render one file */
   async function buildPage(fileAbs: string, slug: string): Promise<Page> {
@@ -282,28 +322,44 @@ async function main() {
     };
   }
 
-  const registry: any = { generatedAt: new Date().toISOString(), categories: CATEGORIES, categoryPitch: CATEGORY_PITCH, repos: [] };
+  const registry: any = { generatedAt: new Date().toISOString(), categories: CATEGORIES, categoryPitch: CATEGORY_PITCH, repos: [], branches: [] };
   let totalPages = 0;
 
   mkdirSync(join(ROOT, "src/data/content"), { recursive: true });
+  for (const file of readdirSync(join(ROOT, "src/data/content"))) {
+    if (file.endsWith(".json") && !slugs.includes(path(file, ".json"))) {
+      rmSync(join(ROOT, "src/data/content", file));
+    }
+  }
   rmSync(join(ROOT, "src/data/index.ts"), { force: true });
 
   for (const slug of slugs) {
-    const m = meta[slug] ?? {
-      name: slug, label: slug, repo: `https://github.com/PotenFYR-Studios/${slug}`,
-      description: "", stars: 0, language: "", topics: [], pushedAt: null,
-    };
-    const files = listFiles(join(CONTENT, slug)).sort();
-    // prefer README.md when both README and index exist at the repo root
-    const hasReadme = files.some((f) => /(^|\/)README\.md$/i.test(f));
-    const filtered = hasReadme ? files.filter((f) => !/(^|\/)index\.md$/i.test(f)) : files;
-    const pages: Page[] = [];
-    for (const f of filtered) pages.push(await buildPage(f, slug));
+    const m = meta[slug];
+    const { project, logo, cover, gallery } = projects.get(slug)!;
+    const files = local.has(slug) ? listFiles(join(CONTENT, slug)).sort() : [];
+    const pages: Page[] = project?.pages.map(page => projectPage(slug, page, highlighter, m)) ?? [];
+    const paths = new Set(pages.map(p => p.path.toLowerCase()));
+    for (const file of files) {
+      const page = await buildPage(file, slug);
+      if (page.path.toLowerCase() === "readme" && paths.has("readme") && !paths.has("project-reference")) {
+        page.path = "project-reference"; page.title = "Project reference"; page.overview = false;
+      } else if (paths.has(page.path.toLowerCase())) continue;
+      paths.add(page.path.toLowerCase());
+      pages.push(page);
+    }
+    if (project) console.log("JSON:", slug, project.pages.length);
     totalPages += pages.length;
 
+    pages.sort((a, b) => Number(b.overview) - Number(a.overview));
     const overviewIdx = pickOverview(pages.map((p) => p.path));
+    for (const page of pages) {
+      if (page.overview && page.path !== overviewIdx) {
+        page.overview = false;
+        page.title = "Documentation index";
+      }
+    }
     const entry = {
-      slug,
+      slug, logo, cover, gallery, branch: m.defaultBranch, parent: m.parent,
       label: m.label ?? slug,
       description: m.description ?? "",
       repo: m.repo ?? `https://github.com/PotenFYR-Studios/${slug}`,
@@ -311,8 +367,8 @@ async function main() {
       language: m.language ?? "",
       topics: m.topics ?? [],
       pushedAt: m.pushedAt ?? null,
-      category: OVERRIDES[slug]?.category ?? "Security & APIs",
-      blurb: OVERRIDES[slug]?.blurb ?? m.description ?? "",
+      category: project?.category ?? OVERRIDES[slug]?.category ?? "Security & APIs",
+      blurb: project?.pages.find(p => p.slug === "overview")?.summary ?? OVERRIDES[slug]?.blurb ?? m.description ?? "",
       default: overviewIdx ?? pages[0]?.path ?? null,
       pageList: pages.map((p) => ({ path: p.path, overview: p.overview, title: p.title, headings: p.headings })),
     };
@@ -322,8 +378,18 @@ async function main() {
       if (ov) ov.html = md.render(atAGlance({ ...entry, pageList: entry.pageList })) + ov.html;
     }
     writeFileSync(join(ROOT, "src/data/content", `${slug}.json`), JSON.stringify({ slug, pages }, null, 0));
-    registry.repos.push(entry);
+    (m.parent ? registry.branches : registry.repos).push(entry);
   }
+  mkdirSync(join(ROOT, ".vite"), { recursive: true });
+  const catalog = names.map(slug => {
+    const { website, github, files, logo, cover } = projects.get(slug)!;
+    const doc = registry.repos.find((r: { slug: string }) => r.slug === slug);
+    const versions = [...registry.repos, ...registry.branches].filter(r => (r.parent ?? r.slug) === slug).map(r => ({name:r.branch, slug:r.slug}));
+    return { slug, versions, repo: meta[slug].repo, website, github, files, logo, cover,
+      category: doc?.category, summary: doc?.blurb, pages: doc?.pageList.length ?? 0 };
+  });
+  writeFileSync(join(ROOT, ".vite/branches.json"), JSON.stringify(registry.branches.map((r: any) => ({slug:r.slug, files:projects.get(r.slug)!.files}))));
+  writeFileSync(join(ROOT, ".vite/catalog.json"), JSON.stringify(catalog));
   registry.stats = { repos: registry.repos.length, pages: totalPages, bytes: contentBytes() };
 
   writeFileSync(join(ROOT, "src/data/index.ts"), typedRegistryTs());

@@ -7,8 +7,7 @@ import { RogLogo } from "./rog-logo";
 import { DeckButton } from "./deck";
 import { useAppStore } from "./app-store";
 import { registry } from "~/data/types";
-import { WordRotate } from "./magicui";
-import { Home, Compass, Terminal, FlipVertical2, Heart } from "lucide-react";
+
 import { GithubMark } from "~/lib/icons";
 import { cn } from "~/lib/utils";
 
@@ -16,22 +15,23 @@ export function Navbar() {
   const parts = useRouteParts();
   const onHome = parts.length === 0;
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-        <div className="flex flex-1 items-center gap-3 rounded-2xl border border-rog-line/80 bg-rog-void/70 px-3 py-2 backdrop-blur-xl">
-          <RogLogo size={26} glow />
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-rog-line bg-rog-void/95 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-[1336px] items-center gap-3 px-5 py-3 sm:px-10">
+        <div className="flex flex-1 items-center gap-2 sm:gap-3">
+          <RogLogo size={30} />
           <Link to="/" className="text-[15px] font-bold tracking-tight text-rog-ghost">
             PotenFYR <span className="text-rog-sky">Docs</span>
           </Link>
-          <nav className="ml-3 hidden items-center gap-1 text-[13px] font-medium text-rog-dim md:flex">
+          <nav className="ml-3 hidden items-center gap-1 text-[13px] font-medium text-rog-dim sm:flex">
             <NavLink to="/" active={onHome}>
-              Home
+              Guides
             </NavLink>
             <NavLink to="/repos" active={parts[0] === "repos"}>
-              All repos
+              Previews
             </NavLink>
           </nav>
           <div className="ml-auto flex items-center gap-2">
+            <a href="https://potenfyr.in" className="mr-3 hidden text-sm text-rog-dim hover:text-white md:block">Studio ↗</a>
             <DeckButton />
             <a
               href="https://github.com/PotenFYR-Studios"
@@ -74,20 +74,20 @@ export function Footer() {
             <div>
               <div className="text-[13.5px] font-semibold text-rog-ghost">PotenFYR Studios · Docs Hub</div>
               <div className="text-[12px] text-rog-dim">
-                One engine for every public repo. Built with Vite + React + TS + Bun.
+                Guides and references for {registry.stats.repos} public projects.
               </div>
             </div>
           </div>
           <div className="flex items-center gap-2 text-[12.5px] text-rog-dim">
-            <WordRotate className="text-rog-frost" />
+            <Link to="/repos" className="text-rog-frost">Project previews</Link>
             <span className="mx-1 hidden sm:inline">·</span>
             <span>{registry.stats.pages} pages</span>
           </div>
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-rog-dim">
           <a href="https://potenfyr.in" className="hover:text-rog-frost">potenfyr.in</a>
-          <a href="https://github.com/PotenFYR-Studios/docs" className="hover:text-rog-frost">hub source</a>
-          <button className="hover:text-rog-frost" onClick={() => setDeckOpen(true)}>command deck ⌘K</button>
+          <a href="https://github.com/PotenFYR-Studios/docs" className="hover:text-rog-frost">Source</a>
+          <button className="hover:text-rog-frost" onClick={() => setDeckOpen(true)}>Command deck</button>
         </div>
       </div>
     </footer>

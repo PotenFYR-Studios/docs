@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T10:46:16.266Z",
+  "generatedAt": "2027-01-02T02:23:16.437Z",
   "categories": [
     "Minecraft Tooling",
     "Hosting Eggs",
@@ -7,7 +7,7 @@
     "Discord & Web"
   ],
   "categoryPitch": {
-    "Minecraft Tooling": "Mods, plugins & frameworks for Paper, Spigot and Fabric servers.",
+    "Minecraft Tooling": "Mods, plugins & frameworks for Paper, Spigot, Fabric, Forge and NeoForge servers.",
     "Hosting Eggs": "Pterodactyl / Pelican / Feather container eggs that ship in one image.",
     "Security & APIs": "Auth, firewall, agent-guard and config-audit tooling for production.",
     "Discord & Web": "SDKs, bots and web platforms that power the community."
@@ -15,24 +15,134 @@
   "repos": [
     {
       "slug": "authcore",
+      "logo": "/showcase/authcore/assets/logo.png?v=03b4fc6d3e1f",
+      "cover": "/showcase/authcore/assets/preview.png",
+      "gallery": [
+        "/showcase/authcore/assets/preview.png",
+        "/showcase/authcore/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "AuthCore",
-      "description": "AuthCore is a lightweight, server-side authentication framework for Fabric servers, enabling secure player registration and login workflows on offline-mode servers with modular, configurable, and version-safe design.",
+      "description": "Server-side Minecraft authentication for Fabric, Forge and NeoForge. Add player registration, password login, verified Java sessions, TOTP 2FA and Redis single sign-on for Velocity and BungeeCord.",
       "repo": "https://github.com/PotenFYR-Studios/AuthCore",
-      "stars": 6,
+      "stars": 7,
       "language": "Java",
       "topics": [
         "authentication",
+        "bungeecord",
         "fabric",
         "fabric-mod",
         "forge",
-        "minecraft",
-        "modrinth"
+        "forge-mod"
       ],
-      "pushedAt": "2026-11-13T07:15:08Z",
+      "pushedAt": "2027-01-02T01:32:53Z",
       "category": "Minecraft Tooling",
-      "blurb": "Fabric authentication & anti-abuse framework",
+      "blurb": "Minecraft authentication for Fabric, Forge and NeoForge. Choose a matching jar and configure login for your server.",
       "default": "README",
       "pageList": [
+        {
+          "path": "README",
+          "overview": true,
+          "title": "AuthCore",
+          "headings": [
+            {
+              "id": "choose-a-build",
+              "level": 2,
+              "text": "Choose a build"
+            },
+            {
+              "id": "install-on-a-server",
+              "level": 2,
+              "text": "Install on a server"
+            },
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Validate a login policy",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
         {
           "path": "26x.html",
           "overview": false,
@@ -71,9 +181,9 @@
           ]
         },
         {
-          "path": "README",
-          "overview": true,
-          "title": "Overview",
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "authcore",
@@ -81,29 +191,14 @@
               "text": "AuthCore"
             },
             {
-              "id": "what-it-does",
+              "id": "choose-a-build",
               "level": 2,
-              "text": "What it does"
+              "text": "Choose a build"
             },
             {
-              "id": "who-it-is-for",
+              "id": "install-on-a-server",
               "level": 2,
-              "text": "Who it is for"
-            },
-            {
-              "id": "getting-started",
-              "level": 2,
-              "text": "Getting started"
-            },
-            {
-              "id": "configuration-and-depth",
-              "level": 2,
-              "text": "Configuration and depth"
-            },
-            {
-              "id": "links",
-              "level": 2,
-              "text": "Links"
+              "text": "Install on a server"
             }
           ]
         },
@@ -1406,6 +1501,13 @@
     },
     {
       "slug": "customdamagenumbers",
+      "logo": "/showcase/customdamagenumbers/assets/logo.png?v=6b1972912626",
+      "cover": "/showcase/customdamagenumbers/assets/preview.png",
+      "gallery": [
+        "/showcase/customdamagenumbers/assets/preview.png",
+        "/showcase/customdamagenumbers/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "CustomDamageNumbers",
       "description": "Custom Damage Numbers adds clean, animated, packet-only damage indicators to your Minecraft server. Fully configurable with hit merging, entity-following animations, styles, player toggles, and support for modern and legacy server versions.",
       "repo": "https://github.com/PotenFYR-Studios/CustomDamageNumbers",
@@ -1419,15 +1521,187 @@
         "minecraft-serverside",
         "plguin"
       ],
-      "pushedAt": "2026-10-09T09:28:02Z",
+      "pushedAt": "2026-12-31T08:47:58Z",
       "category": "Minecraft Tooling",
-      "blurb": "Animated packet-only damage indicators",
+      "blurb": "Animated Minecraft damage indicators with configurable styles and hit merging.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "CustomDamageNumbers",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Choose and verify a renderer",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "variable-catalog",
+          "overview": false,
+          "title": "Configuration reference",
+          "headings": [
+            {
+              "id": "general",
+              "level": 2,
+              "text": "general"
+            },
+            {
+              "id": "animation",
+              "level": 2,
+              "text": "animation"
+            },
+            {
+              "id": "merge-system",
+              "level": 2,
+              "text": "merge-system"
+            },
+            {
+              "id": "critical-hits",
+              "level": 2,
+              "text": "critical-hits"
+            },
+            {
+              "id": "styles",
+              "level": 2,
+              "text": "styles"
+            },
+            {
+              "id": "style-profiles",
+              "level": 2,
+              "text": "style-profiles"
+            },
+            {
+              "id": "particles",
+              "level": 2,
+              "text": "particles"
+            },
+            {
+              "id": "performance",
+              "level": 2,
+              "text": "performance"
+            },
+            {
+              "id": "integrations",
+              "level": 2,
+              "text": "integrations"
+            },
+            {
+              "id": "permissions",
+              "level": 2,
+              "text": "permissions"
+            },
+            {
+              "id": "advanced",
+              "level": 2,
+              "text": "advanced"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "CustomDamageNumbers walkthrough",
+          "headings": [
+            {
+              "id": "first-hit",
+              "level": 2,
+              "text": "First hit"
+            },
+            {
+              "id": "merged-damage",
+              "level": 2,
+              "text": "Merged damage"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "customdamagenumbers",
@@ -1691,6 +1965,13 @@
     },
     {
       "slug": "database-eggs",
+      "logo": "/showcase/database-eggs/assets/logo.png?v=a0c9c36a47f9",
+      "cover": "/showcase/database-eggs/assets/preview.png",
+      "gallery": [
+        "/showcase/database-eggs/assets/preview.png",
+        "/showcase/database-eggs/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "Database-Eggs",
       "description": "One egg. Every database. Every version. Every panel. Production-ready multi-database eggs for Pterodactyl, Pelican, Feather, Wisp, and Docker.",
       "repo": "https://github.com/PotenFYR-Studios/Database-Eggs",
@@ -1704,15 +1985,157 @@
         "mongo-db-egg",
         "nest"
       ],
-      "pushedAt": "2026-10-31T15:03:50Z",
+      "pushedAt": "2026-12-31T08:48:17Z",
       "category": "Hosting Eggs",
-      "blurb": "One egg, every database under the sun",
+      "blurb": "Multi-engine database hosting templates for game panels and Docker.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "Database-Eggs",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Provision and verify a database",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "variable-catalog",
+          "overview": false,
+          "title": "Panel variable reference",
+          "headings": [
+            {
+              "id": "database-type-to-auto-generate-credentials",
+              "level": 2,
+              "text": "DATABASE_TYPE to AUTO_GENERATE_CREDENTIALS"
+            },
+            {
+              "id": "restore-dump-to-security-hardening",
+              "level": 2,
+              "text": "RESTORE_DUMP to SECURITY_HARDENING"
+            },
+            {
+              "id": "extra-args-to-host-disable-thp",
+              "level": 2,
+              "text": "EXTRA_ARGS to HOST_DISABLE_THP"
+            },
+            {
+              "id": "git-repo-url-to-git-poll-seconds",
+              "level": 2,
+              "text": "GIT_REPO_URL to GIT_POLL_SECONDS"
+            },
+            {
+              "id": "egg-update-url-to-cli-banner-gradient",
+              "level": 2,
+              "text": "EGG_UPDATE_URL to CLI_BANNER_GRADIENT"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "Database-Eggs walkthrough",
+          "headings": [
+            {
+              "id": "database-variables",
+              "level": 2,
+              "text": "Database variables"
+            },
+            {
+              "id": "import-guide",
+              "level": 2,
+              "text": "Import guide"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "database-eggs",
@@ -1891,6 +2314,13 @@
     },
     {
       "slug": "discord-botlists",
+      "logo": "/showcase/discord-botlists/assets/logo.png?v=c6c200aa72c1",
+      "cover": "/showcase/discord-botlists/assets/preview.png",
+      "gallery": [
+        "/showcase/discord-botlists/assets/preview.png",
+        "/showcase/discord-botlists/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "discord-botlists",
       "description": "Universal multi-botlist SDK for Discord bots: post stats to 27 verified live lists, get votes in realtime, parse every API into one shape.",
       "repo": "https://github.com/PotenFYR-Studios/discord-botlists",
@@ -1901,15 +2331,118 @@
         "discord",
         "discord-botlists"
       ],
-      "pushedAt": "2026-12-06T10:11:40Z",
+      "pushedAt": "2027-01-01T23:28:10Z",
       "category": "Discord & Web",
-      "blurb": "Ship bot stats to 27 lists, one SDK",
+      "blurb": "Post Discord bot statistics, collect vote events and normalize bot list responses in one TypeScript SDK.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "discord-botlists",
+          "headings": [
+            {
+              "id": "post-a-server-count",
+              "level": 2,
+              "text": "Post a server count"
+            },
+            {
+              "id": "receive-votes",
+              "level": 2,
+              "text": "Receive votes"
+            },
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Publish one bot statistic",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "discord-botlists",
@@ -1927,14 +2460,14 @@
               "text": "The idea"
             },
             {
-              "id": "getting-started",
+              "id": "post-a-server-count",
               "level": 2,
-              "text": "Getting started"
+              "text": "Post a server count"
             },
             {
-              "id": "where-the-detail-lives",
+              "id": "receive-votes",
               "level": 2,
-              "text": "Where the detail lives"
+              "text": "Receive votes"
             },
             {
               "id": "works-everywhere",
@@ -2237,7 +2770,134 @@
       ]
     },
     {
+      "slug": "docs",
+      "logo": "/showcase/docs/assets/logo.png?v=4e2baee71ce5",
+      "cover": "/showcase/docs/assets/preview.png",
+      "gallery": [
+        "/showcase/docs/assets/preview.png",
+        "/showcase/docs/assets/detail.png"
+      ],
+      "branch": "main",
+      "label": "Docs Hub",
+      "description": "Unified docs hub for every public PotenFYR Studios project, served on docs.potenfyr.in",
+      "repo": "https://github.com/PotenFYR-Studios/docs",
+      "stars": 1,
+      "language": "HTML",
+      "topics": [],
+      "pushedAt": "2026-12-31T08:49:09Z",
+      "category": "Discord & Web",
+      "blurb": "Search project guides and publish new documentation from a public studio repository.",
+      "default": "README",
+      "pageList": [
+        {
+          "path": "README",
+          "overview": true,
+          "title": "Docs Hub",
+          "headings": [
+            {
+              "id": "update-a-project",
+              "level": 2,
+              "text": "Update a project"
+            },
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Publish a new project guide",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "echoingdeaths",
+      "logo": "/showcase/echoingdeaths/assets/logo.png?v=5dad402442e4",
+      "cover": "/showcase/echoingdeaths/assets/preview.png",
+      "gallery": [
+        "/showcase/echoingdeaths/assets/preview.png",
+        "/showcase/echoingdeaths/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "EchoingDeaths",
       "description": "EchoingDeaths adds immersive death-based curses to nearby players.  Whenever a player dies, nearby players receive temporary debuffs themed around the cause of death.",
       "repo": "https://github.com/PotenFYR-Studios/EchoingDeaths",
@@ -2250,15 +2910,147 @@
         "plugin",
         "potenfyr"
       ],
-      "pushedAt": "2026-10-09T09:27:31Z",
+      "pushedAt": "2026-12-31T08:47:57Z",
       "category": "Minecraft Tooling",
-      "blurb": "Immersive death-curse mechanics",
+      "blurb": "Cause-specific curses for nearby players when a Minecraft player dies.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "EchoingDeaths",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Preview a death effect",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "variable-catalog",
+          "overview": false,
+          "title": "Configuration reference",
+          "headings": [
+            {
+              "id": "settings",
+              "level": 2,
+              "text": "settings"
+            },
+            {
+              "id": "display",
+              "level": 2,
+              "text": "display"
+            },
+            {
+              "id": "messages",
+              "level": 2,
+              "text": "messages"
+            },
+            {
+              "id": "effects",
+              "level": 2,
+              "text": "effects"
+            },
+            {
+              "id": "fallback",
+              "level": 2,
+              "text": "fallback"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "manual-release-check",
+              "level": 2,
+              "text": "Manual release check"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "EchoingDeaths walkthrough",
+          "headings": [
+            {
+              "id": "effect-radius",
+              "level": 2,
+              "text": "Effect radius"
+            },
+            {
+              "id": "nearby-effects",
+              "level": 2,
+              "text": "Nearby effects"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "echoingdeaths",
@@ -2597,6 +3389,13 @@
     },
     {
       "slug": "fyrdrop",
+      "logo": "/showcase/fyrdrop/assets/logo.png?v=60d28fc75982",
+      "cover": "/showcase/fyrdrop/assets/preview.png",
+      "gallery": [
+        "/showcase/fyrdrop/assets/preview.png",
+        "/showcase/fyrdrop/assets/detail.png"
+      ],
+      "branch": "main",
       "label": "FYRDrop",
       "description": "Self-hosted sharing hub - share files, notes, links and images between your own devices and people you trust. PIN-paired devices, real accounts, AES-256-GCM encrypted at rest, served over built-in HTTPS. Runs anywhere: Docker, Bun, Node-compatible hosts, Pterodactyl / Pelican / FeatherPanel eggs.",
       "repo": "https://github.com/PotenFYR-Studios/FYRDrop",
@@ -2610,15 +3409,130 @@
         "file-management",
         "file-manager"
       ],
-      "pushedAt": "2026-12-06T05:36:46Z",
+      "pushedAt": "2026-12-31T08:49:27Z",
       "category": "Security & APIs",
-      "blurb": "Self-hosted, encrypted sharing hub for your own devices",
+      "blurb": "Share files, notes, links and images across trusted devices.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "FYRDrop",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Set up a private workspace",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            },
+            {
+              "id": "environment-sample",
+              "level": 2,
+              "text": "Environment sample"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "FYRDrop walkthrough",
+          "headings": [
+            {
+              "id": "dashboard",
+              "level": 2,
+              "text": "Dashboard"
+            },
+            {
+              "id": "note-editor",
+              "level": 2,
+              "text": "Note editor"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "fyrdrop",
@@ -2776,6 +3690,13 @@
     },
     {
       "slug": "fyrwall",
+      "logo": "/showcase/fyrwall/assets/logo.png?v=843e7169b788",
+      "cover": "/showcase/fyrwall/assets/preview.png",
+      "gallery": [
+        "/showcase/fyrwall/assets/preview.png",
+        "/showcase/fyrwall/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "FYRwall",
       "description": "FYRwall gives administrators a clean GUI over UFW and iptables without ever running the web server as root, without shell interpolation anywhere, and without a single firewall mutation that lacks a restore point and rollback path.",
       "repo": "https://github.com/PotenFYR-Studios/FYRwall",
@@ -2789,15 +3710,177 @@
         "linux-app",
         "linux-distribution"
       ],
-      "pushedAt": "2026-12-06T00:26:34Z",
+      "pushedAt": "2026-12-31T08:48:34Z",
       "category": "Security & APIs",
-      "blurb": "Clean GUI over UFW & iptables, zero root",
+      "blurb": "A web dashboard for UFW and iptables policy management.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "FYRwall",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Check a host before connecting the dashboard",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "variable-catalog",
+          "overview": false,
+          "title": "Configuration reference",
+          "headings": [
+            {
+              "id": "server",
+              "level": 2,
+              "text": "server"
+            },
+            {
+              "id": "tls",
+              "level": 2,
+              "text": "tls"
+            },
+            {
+              "id": "database",
+              "level": 2,
+              "text": "database"
+            },
+            {
+              "id": "firewall",
+              "level": 2,
+              "text": "firewall"
+            },
+            {
+              "id": "service",
+              "level": 2,
+              "text": "service"
+            },
+            {
+              "id": "logging",
+              "level": 2,
+              "text": "logging"
+            },
+            {
+              "id": "restore-points",
+              "level": 2,
+              "text": "restore_points"
+            },
+            {
+              "id": "security",
+              "level": 2,
+              "text": "security"
+            },
+            {
+              "id": "agent",
+              "level": 2,
+              "text": "agent"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "FYRwall walkthrough",
+          "headings": [
+            {
+              "id": "firewall-status",
+              "level": 2,
+              "text": "Firewall status"
+            },
+            {
+              "id": "rules-table",
+              "level": 2,
+              "text": "Rules table"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "fyrwall",
@@ -3417,22 +4500,266 @@
       ]
     },
     {
+      "slug": "github",
+      "logo": "/showcase/github/assets/logo.png?v=42fc621bd048",
+      "cover": "/showcase/github/assets/preview.png",
+      "gallery": [
+        "/showcase/github/assets/preview.png",
+        "/showcase/github/assets/detail.png"
+      ],
+      "branch": "main",
+      "label": "Organization Profile",
+      "description": "Official GitHub profile and resources for PotenFYR Studios.",
+      "repo": "https://github.com/PotenFYR-Studios/.github",
+      "stars": 1,
+      "language": "Python",
+      "topics": [
+        "development",
+        "minecraft",
+        "minecraft-mod",
+        "minecraft-mod-suite",
+        "minecraft-plugin",
+        "organisation"
+      ],
+      "pushedAt": "2027-01-01T23:55:44Z",
+      "category": "Discord & Web",
+      "blurb": "The organization profile lists public projects, walkthroughs and links to their guides.",
+      "default": "README",
+      "pageList": [
+        {
+          "path": "README",
+          "overview": true,
+          "title": "Organization Profile",
+          "headings": [
+            {
+              "id": "update-a-project",
+              "level": 2,
+              "text": "Update a project"
+            },
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Review the organization profile",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "hbs-tool",
+      "logo": "/showcase/hbs-tool/assets/logo.png?v=ef9b0de0714c",
+      "cover": "/showcase/hbs-tool/assets/preview.png",
+      "gallery": [
+        "/showcase/hbs-tool/assets/preview.png",
+        "/showcase/hbs-tool/assets/detail.png"
+      ],
+      "branch": "main",
       "label": "HBS-Tool",
       "description": "HBS - an offline-first, strictly read-only configuration-security review platform for enterprise servers, with a sealed-report security model.",
       "repo": "https://github.com/PotenFYR-Studios/HBS-Tool",
       "stars": 1,
       "language": "TypeScript",
       "topics": [],
-      "pushedAt": "2026-10-12T18:20:32Z",
+      "pushedAt": "2026-12-31T08:48:46Z",
       "category": "Security & APIs",
-      "blurb": "Offline-first config-security review",
+      "blurb": "A read-only configuration review console for enterprise servers.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "HBS-Tool",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Review a report in the local console",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "HBS-Tool walkthrough",
+          "headings": [
+            {
+              "id": "overview",
+              "level": 2,
+              "text": "Overview"
+            },
+            {
+              "id": "campaigns",
+              "level": 2,
+              "text": "Campaigns"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "hbs-tool",
@@ -3784,6 +5111,13 @@
     },
     {
       "slug": "linkfyr",
+      "logo": "/showcase/linkfyr/assets/logo.png?v=9796e2325e1e",
+      "cover": "/showcase/linkfyr/assets/preview.png",
+      "gallery": [
+        "/showcase/linkfyr/assets/preview.png",
+        "/showcase/linkfyr/assets/detail.png"
+      ],
+      "branch": "main",
       "label": "LinkFYR",
       "description": "One control layer for what your apps do on the network: which interface carries them, how much bandwidth they get, which VPN or DNS they use, how traffic behaves when quality changes - and a full, explainable history of why.",
       "repo": "https://github.com/PotenFYR-Studios/LinkFYR",
@@ -3797,15 +5131,125 @@
         "traffic",
         "vpn"
       ],
-      "pushedAt": "2026-12-06T00:22:51Z",
+      "pushedAt": "2026-12-31T08:48:53Z",
       "category": "Security & APIs",
-      "blurb": "Per-app network control layer",
+      "blurb": "Per-application network control and interface telemetry.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "LinkFYR",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Compare simulated and live network status",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "LinkFYR walkthrough",
+          "headings": [
+            {
+              "id": "overview",
+              "level": 2,
+              "text": "Overview"
+            },
+            {
+              "id": "interfaces",
+              "level": 2,
+              "text": "Interfaces"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "linkfyr",
@@ -4520,6 +5964,13 @@
     },
     {
       "slug": "minecraft-eggs",
+      "logo": "/showcase/minecraft-eggs/assets/logo.png?v=ee9af826d695",
+      "cover": "/showcase/minecraft-eggs/assets/preview.png",
+      "gallery": [
+        "/showcase/minecraft-eggs/assets/preview.png",
+        "/showcase/minecraft-eggs/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "Minecraft-Eggs",
       "description": "Universal Minecraft egg for Pterodactyl, Pelican, and Feather Panel. Supports Vanilla, Paper, Purpur, Fabric, Forge, NeoForge, Velocity, Bedrock, and all 18+ server types.",
       "repo": "https://github.com/PotenFYR-Studios/Minecraft-Eggs",
@@ -4533,15 +5984,162 @@
         "forge",
         "minecraft"
       ],
-      "pushedAt": "2026-10-13T19:12:49Z",
+      "pushedAt": "2026-12-31T08:48:11Z",
       "category": "Hosting Eggs",
-      "blurb": "One universal Minecraft egg, 18+ server types",
+      "blurb": "A single hosting template for Minecraft servers, mod loaders and proxies.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "Minecraft-Eggs",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Provision a test game server",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "variable-catalog",
+          "overview": false,
+          "title": "Panel variable reference",
+          "headings": [
+            {
+              "id": "server-type-to-github-token",
+              "level": 2,
+              "text": "SERVER_TYPE to GITHUB_TOKEN"
+            },
+            {
+              "id": "server-jarfile-to-online-mode",
+              "level": 2,
+              "text": "SERVER_JARFILE to ONLINE_MODE"
+            },
+            {
+              "id": "view-distance-to-debug",
+              "level": 2,
+              "text": "VIEW_DISTANCE to DEBUG"
+            },
+            {
+              "id": "auto-update-to-cli-banner-gradient",
+              "level": 2,
+              "text": "AUTO_UPDATE to CLI_BANNER_GRADIENT"
+            },
+            {
+              "id": "cli-theme-to-git-exclude",
+              "level": 2,
+              "text": "CLI_THEME to GIT_EXCLUDE"
+            },
+            {
+              "id": "git-auto-update-to-git-poll-seconds",
+              "level": 2,
+              "text": "GIT_AUTO_UPDATE to GIT_POLL_SECONDS"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "Minecraft-Eggs walkthrough",
+          "headings": [
+            {
+              "id": "server-variables",
+              "level": 2,
+              "text": "Server variables"
+            },
+            {
+              "id": "import-guide",
+              "level": 2,
+              "text": "Import guide"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "minecraft-eggs",
@@ -4809,6 +6407,13 @@
     },
     {
       "slug": "ojaj",
+      "logo": "/showcase/ojaj/assets/logo.png?v=dde5e46607a5",
+      "cover": "/showcase/ojaj/assets/preview.png",
+      "gallery": [
+        "/showcase/ojaj/assets/preview.png",
+        "/showcase/ojaj/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "ojaj",
       "description": "A chaotic Spigot plugin where a single jump launches the entire server.",
       "repo": "https://github.com/PotenFYR-Studios/ojaj",
@@ -4821,15 +6426,182 @@
         "plugin-development",
         "potenfyr"
       ],
-      "pushedAt": "2026-10-09T09:27:43Z",
+      "pushedAt": "2026-12-31T08:47:57Z",
       "category": "Minecraft Tooling",
-      "blurb": "OneJumpAllJump - synchronized chaos plugin",
+      "blurb": "A synchronized jump plugin for Spigot servers.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "ojaj",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Run a synchronized jump",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "variable-catalog",
+          "overview": false,
+          "title": "Configuration reference",
+          "headings": [
+            {
+              "id": "top-level-values",
+              "level": 2,
+              "text": "Top-level values"
+            },
+            {
+              "id": "cooldown",
+              "level": 2,
+              "text": "cooldown"
+            },
+            {
+              "id": "velocity",
+              "level": 2,
+              "text": "velocity"
+            },
+            {
+              "id": "trigger-chance",
+              "level": 2,
+              "text": "trigger-chance"
+            },
+            {
+              "id": "fall-damage",
+              "level": 2,
+              "text": "fall-damage"
+            },
+            {
+              "id": "particles",
+              "level": 2,
+              "text": "particles"
+            },
+            {
+              "id": "trail",
+              "level": 2,
+              "text": "trail"
+            },
+            {
+              "id": "sound",
+              "level": 2,
+              "text": "sound"
+            },
+            {
+              "id": "actionbar",
+              "level": 2,
+              "text": "actionbar"
+            },
+            {
+              "id": "titles",
+              "level": 2,
+              "text": "titles"
+            },
+            {
+              "id": "broadcast",
+              "level": 2,
+              "text": "broadcast"
+            },
+            {
+              "id": "worlds",
+              "level": 2,
+              "text": "worlds"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "manual-release-check",
+              "level": 2,
+              "text": "Manual release check"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "ojaj walkthrough",
+          "headings": [
+            {
+              "id": "first-jump",
+              "level": 2,
+              "text": "First jump"
+            },
+            {
+              "id": "global-jump",
+              "level": 2,
+              "text": "Global jump"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "onejumpalljump-ojaj",
@@ -5119,2389 +6891,14 @@
       ]
     },
     {
-      "slug": "orbynode",
-      "label": "OrbyNode",
-      "description": "OrbyNode is the self-hosted control plane for coding agents. It runs persistent terminal agents, owns their PTYs, files, tasks, Git workflows, services and machine state in one daemon, and reconnects your browser without interrupting the work.",
-      "repo": "https://github.com/PotenFYR-Studios/OrbyNode",
-      "stars": 1,
-      "language": "Rust",
-      "topics": [
-        "agentic-ai",
-        "cli",
-        "daemon",
-        "orbynode",
-        "web",
-        "webapp"
-      ],
-      "pushedAt": "2026-10-12T18:35:07Z",
-      "category": "Security & APIs",
-      "blurb": "Self-hosted control plane for coding agents",
-      "default": "README",
-      "pageList": [
-        {
-          "path": "README",
-          "overview": true,
-          "title": "Overview",
-          "headings": [
-            {
-              "id": "orbynode",
-              "level": 1,
-              "text": "OrbyNode"
-            },
-            {
-              "id": "what-it-does",
-              "level": 2,
-              "text": "What it does"
-            },
-            {
-              "id": "who-it-is-for",
-              "level": 2,
-              "text": "Who it is for"
-            },
-            {
-              "id": "core-concepts",
-              "level": 2,
-              "text": "Core concepts"
-            },
-            {
-              "id": "getting-started",
-              "level": 2,
-              "text": "Getting started"
-            },
-            {
-              "id": "where-the-detail-lives",
-              "level": 2,
-              "text": "Where the detail lives"
-            },
-            {
-              "id": "links",
-              "level": 2,
-              "text": "Links"
-            }
-          ]
-        },
-        {
-          "path": "adr/001-daemon-architecture",
-          "overview": false,
-          "title": "ADR 001 - Daemon Architecture",
-          "headings": [
-            {
-              "id": "adr-001-daemon-architecture",
-              "level": 1,
-              "text": "ADR 001 - Daemon Architecture"
-            },
-            {
-              "id": "decision-orbynode-is-a-single-primary-daemon-process-orbynode",
-              "level": 2,
-              "text": "Decision OrbyNode is a single primary daemon process (`orbynode`)"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/002-pty-abstraction",
-          "overview": false,
-          "title": "ADR 002 - PTY Abstraction",
-          "headings": [
-            {
-              "id": "adr-002-pty-abstraction",
-              "level": 1,
-              "text": "ADR 002 - PTY Abstraction"
-            },
-            {
-              "id": "decision-new-crate-cratesterminal-owns-the-pty-runtime",
-              "level": 2,
-              "text": "Decision New crate `crates/terminal` owns the PTY runtime."
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/003-api-transport",
-          "overview": false,
-          "title": "ADR 003 - API Transport",
-          "headings": [
-            {
-              "id": "adr-003-api-transport",
-              "level": 1,
-              "text": "ADR 003 - API Transport"
-            },
-            {
-              "id": "decision-rest-over",
-              "level": 2,
-              "text": "Decision REST over"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/004-database-storage",
-          "overview": false,
-          "title": "ADR 004 - Database / Storage",
-          "headings": [
-            {
-              "id": "adr-004-database-storage",
-              "level": 1,
-              "text": "ADR 004 - Database / Storage"
-            },
-            {
-              "id": "decision-cratesdatabase-owns-persistence",
-              "level": 2,
-              "text": "Decision `crates/database` owns persistence:"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/005-auth-session-model",
-          "overview": false,
-          "title": "ADR 005 - Authentication / Session Model",
-          "headings": [
-            {
-              "id": "adr-005-authentication-session-model",
-              "level": 1,
-              "text": "ADR 005 - Authentication / Session Model"
-            },
-            {
-              "id": "decision-cratesauth",
-              "level": 2,
-              "text": "Decision `crates/auth`"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/006-embedded-frontend",
-          "overview": false,
-          "title": "ADR 006 - Embedded Frontend Delivery",
-          "headings": [
-            {
-              "id": "adr-006-embedded-frontend-delivery",
-              "level": 1,
-              "text": "ADR 006 - Embedded Frontend Delivery"
-            },
-            {
-              "id": "decision-the-web-client-is-built-with",
-              "level": 2,
-              "text": "Decision The web client is built with"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/007-desktop-daemon-separation",
-          "overview": false,
-          "title": "ADR 007 - Desktop / Daemon Separation",
-          "headings": [
-            {
-              "id": "adr-007-desktop-daemon-separation",
-              "level": 1,
-              "text": "ADR 007 - Desktop / Daemon Separation"
-            },
-            {
-              "id": "decision-the",
-              "level": 2,
-              "text": "Decision The"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/008-attention-center",
-          "overview": false,
-          "title": "ADR 008 - Attention Center",
-          "headings": [
-            {
-              "id": "adr-008-attention-center",
-              "level": 1,
-              "text": "ADR 008 - Attention Center"
-            },
-            {
-              "id": "status-accepted",
-              "level": 2,
-              "text": "Status Accepted"
-            },
-            {
-              "id": "context-attention-is-action-oriented-runtime-state",
-              "level": 2,
-              "text": "Context Attention is action-oriented runtime state."
-            },
-            {
-              "id": "decision",
-              "level": 2,
-              "text": "Decision"
-            },
-            {
-              "id": "consequences-attention-follows-realtime-semantics",
-              "level": 2,
-              "text": "Consequences Attention follows realtime semantics:"
-            }
-          ]
-        },
-        {
-          "path": "adr/009-realtime-protocol",
-          "overview": false,
-          "title": "ADR 009 - Realtime Protocol",
-          "headings": [
-            {
-              "id": "adr-009-realtime-protocol",
-              "level": 1,
-              "text": "ADR 009 - Realtime Protocol"
-            },
-            {
-              "id": "decision-new-crate-orbynode-realtime-owns-the-realtime-core",
-              "level": 2,
-              "text": "Decision New crate `orbynode-realtime` owns the realtime core."
-            },
-            {
-              "id": "event-envelope-plan-115",
-              "level": 3,
-              "text": "Event envelope (Plan §115)"
-            },
-            {
-              "id": "lifecycle",
-              "level": 3,
-              "text": "Lifecycle"
-            },
-            {
-              "id": "backpressure-and-slow-clients-66",
-              "level": 3,
-              "text": "Backpressure and slow clients (§66)"
-            },
-            {
-              "id": "authorization-60-105",
-              "level": 3,
-              "text": "Authorization (§60, §105)"
-            },
-            {
-              "id": "terminal-transport-65",
-              "level": 3,
-              "text": "Terminal transport (§65)"
-            },
-            {
-              "id": "in-process-bus-central-eventbus",
-              "level": 3,
-              "text": "In-process bus Central `EventBus`:"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/010-remote-node-identity",
-          "overview": false,
-          "title": "ADR 010 - Remote Node Identity and Pairing",
-          "headings": [
-            {
-              "id": "adr-010-remote-node-identity-and-pairing",
-              "level": 1,
-              "text": "ADR 010 - Remote Node Identity and Pairing"
-            },
-            {
-              "id": "status-accepted",
-              "level": 2,
-              "text": "Status Accepted"
-            },
-            {
-              "id": "context",
-              "level": 2,
-              "text": "Context"
-            },
-            {
-              "id": "decision",
-              "level": 2,
-              "text": "Decision"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/011-api-interface-stability",
-          "overview": false,
-          "title": "ADR 011 - API Interface Stability",
-          "headings": [
-            {
-              "id": "adr-011-api-interface-stability",
-              "level": 1,
-              "text": "ADR 011 - API Interface Stability"
-            },
-            {
-              "id": "decision-public-rest-surfaces-are-versioned-under-apiv1",
-              "level": 2,
-              "text": "Decision Public REST surfaces are versioned under `/api/v1`."
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/011-platform-interfaces",
-          "overview": false,
-          "title": "ADR 011 - Platform Interfaces (superseded)",
-          "headings": [
-            {
-              "id": "adr-011-platform-interfaces-superseded",
-              "level": 1,
-              "text": "ADR 011 - Platform Interfaces (superseded)"
-            },
-            {
-              "id": "decision-public-platform-interfaces-are-versioned-under-apiv1",
-              "level": 2,
-              "text": "Decision Public platform interfaces are versioned under `/api/v1`."
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/012-performance-baseline",
-          "overview": false,
-          "title": "ADR 012 - Performance Baseline",
-          "headings": [
-            {
-              "id": "adr-012-performance-baseline",
-              "level": 1,
-              "text": "ADR 012 - Performance Baseline"
-            },
-            {
-              "id": "decision",
-              "level": 2,
-              "text": "Decision"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/013-security-hardening",
-          "overview": false,
-          "title": "ADR 013 - Security Hardening Baseline",
-          "headings": [
-            {
-              "id": "adr-013-security-hardening-baseline",
-              "level": 1,
-              "text": "ADR 013 - Security Hardening Baseline"
-            },
-            {
-              "id": "decision",
-              "level": 2,
-              "text": "Decision"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/014-release-engineering",
-          "overview": false,
-          "title": "ADR 014 - Release Engineering",
-          "headings": [
-            {
-              "id": "adr-014-release-engineering",
-              "level": 1,
-              "text": "ADR 014 - Release Engineering"
-            },
-            {
-              "id": "decision",
-              "level": 2,
-              "text": "Decision"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/015-ui-design-motion",
-          "overview": false,
-          "title": "ADR 015 - UI Design and Motion",
-          "headings": [
-            {
-              "id": "adr-015-ui-design-and-motion",
-              "level": 1,
-              "text": "ADR 015 - UI Design and Motion"
-            },
-            {
-              "id": "decision-use",
-              "level": 2,
-              "text": "Decision Use"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/016-multi-user-collaboration",
-          "overview": false,
-          "title": "ADR 016 - Multi-User Collaboration",
-          "headings": [
-            {
-              "id": "adr-016-multi-user-collaboration",
-              "level": 1,
-              "text": "ADR 016 - Multi-User Collaboration"
-            },
-            {
-              "id": "decision-authorization-is-server-side-and-project-scoped",
-              "level": 2,
-              "text": "Decision Authorization is server-side and project-scoped."
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/017-resource-efficiency",
-          "overview": false,
-          "title": "ADR 017 - Resource Efficiency",
-          "headings": [
-            {
-              "id": "adr-017-resource-efficiency",
-              "level": 1,
-              "text": "ADR 017 - Resource Efficiency"
-            },
-            {
-              "id": "decision",
-              "level": 2,
-              "text": "Decision"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/018-plugin-isolation",
-          "overview": false,
-          "title": "ADR 018 - Plugin Isolation",
-          "headings": [
-            {
-              "id": "adr-018-plugin-isolation",
-              "level": 1,
-              "text": "ADR 018 - Plugin Isolation"
-            },
-            {
-              "id": "decision-plugins-are-manifest-records-and-are-disabled-by-default",
-              "level": 2,
-              "text": "Decision Plugins are manifest records and are disabled by default."
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/019-secrets-handling",
-          "overview": false,
-          "title": "ADR 019 - Secrets Handling",
-          "headings": [
-            {
-              "id": "adr-019-secrets-handling",
-              "level": 1,
-              "text": "ADR 019 - Secrets Handling"
-            },
-            {
-              "id": "decision-secrets-are-never-logged-or-returned-in-list-responses",
-              "level": 2,
-              "text": "Decision Secrets are never logged or returned in list responses."
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "adr/020-update-signing-model",
-          "overview": false,
-          "title": "ADR 020 - Update and Signing Model",
-          "headings": [
-            {
-              "id": "adr-020-update-and-signing-model",
-              "level": 1,
-              "text": "ADR 020 - Update and Signing Model"
-            },
-            {
-              "id": "decision",
-              "level": 2,
-              "text": "Decision"
-            },
-            {
-              "id": "consequences-release-signing-is-ready-for-channel-work",
-              "level": 2,
-              "text": "Consequences Release signing is ready for channel work."
-            }
-          ]
-        },
-        {
-          "path": "adr/021-herdr-parity-web-workspaces",
-          "overview": false,
-          "title": "ADR 021",
-          "headings": [
-            {
-              "id": "adr-021",
-              "level": 1,
-              "text": "ADR 021"
-            },
-            {
-              "id": "decision-orbynode-adopts",
-              "level": 2,
-              "text": "Decision OrbyNode adopts"
-            },
-            {
-              "id": "consequences",
-              "level": 2,
-              "text": "Consequences"
-            }
-          ]
-        },
-        {
-          "path": "agents",
-          "overview": false,
-          "title": "Agents",
-          "headings": [
-            {
-              "id": "agents",
-              "level": 1,
-              "text": "Agents"
-            },
-            {
-              "id": "supported-initial-agents",
-              "level": 2,
-              "text": "Supported initial agents"
-            },
-            {
-              "id": "canonical-states",
-              "level": 2,
-              "text": "Canonical states"
-            },
-            {
-              "id": "detection-levels",
-              "level": 2,
-              "text": "Detection levels"
-            },
-            {
-              "id": "level-1",
-              "level": 3,
-              "text": "Level 1"
-            },
-            {
-              "id": "level-2",
-              "level": 3,
-              "text": "Level 2"
-            },
-            {
-              "id": "level-3",
-              "level": 3,
-              "text": "Level 3"
-            },
-            {
-              "id": "attention-center-the-attention-center-aggregates-approvals",
-              "level": 2,
-              "text": "Attention Center The Attention Center aggregates: - approvals,"
-            },
-            {
-              "id": "integration-manager",
-              "level": 2,
-              "text": "Integration manager"
-            },
-            {
-              "id": "agent-events",
-              "level": 2,
-              "text": "Agent events"
-            },
-            {
-              "id": "usage-and-observability",
-              "level": 2,
-              "text": "Usage and observability"
-            }
-          ]
-        },
-        {
-          "path": "changelog",
-          "overview": false,
-          "title": "Changelog All notable changes are documented here.",
-          "headings": [
-            {
-              "id": "changelog-all-notable-changes-are-documented-here",
-              "level": 1,
-              "text": "Changelog All notable changes are documented here."
-            },
-            {
-              "id": "unreleased",
-              "level": 2,
-              "text": "[Unreleased]"
-            },
-            {
-              "id": "added",
-              "level": 3,
-              "text": "Added"
-            },
-            {
-              "id": "changed",
-              "level": 3,
-              "text": "Changed"
-            },
-            {
-              "id": "fixed-workflow-command-execution-on-windows",
-              "level": 3,
-              "text": "Fixed - Workflow command execution on Windows."
-            },
-            {
-              "id": "001-pre-release",
-              "level": 2,
-              "text": "[0.0.1] - Pre-release"
-            },
-            {
-              "id": "added-rust-daemon-and-axum-api-foundation",
-              "level": 3,
-              "text": "Added - Rust daemon and Axum API foundation."
-            }
-          ]
-        },
-        {
-          "path": "contributing",
-          "overview": false,
-          "title": "Contributing Guide Thanks for contributing to OrbyNode.",
-          "headings": [
-            {
-              "id": "contributing-guide-thanks-for-contributing-to-orbynode",
-              "level": 1,
-              "text": "Contributing Guide Thanks for contributing to OrbyNode."
-            },
-            {
-              "id": "ground-rules-keep-changes-milestone-scoped",
-              "level": 2,
-              "text": "Ground rules - Keep changes milestone-scoped."
-            },
-            {
-              "id": "setup-requirements-rust-185",
-              "level": 2,
-              "text": "Setup Requirements: - Rust 1.85+"
-            },
-            {
-              "id": "branches-1-start-from-current-main",
-              "level": 2,
-              "text": "Branches 1. Start from current `main`."
-            },
-            {
-              "id": "workflow-1-update-or-create-an-issue",
-              "level": 2,
-              "text": "Workflow 1. Update or create an issue."
-            },
-            {
-              "id": "required-checks",
-              "level": 2,
-              "text": "Required checks"
-            },
-            {
-              "id": "commit-style-use-imperative-subjects",
-              "level": 2,
-              "text": "Commit style Use imperative subjects:"
-            },
-            {
-              "id": "pull-request-description-include-1-what-changed",
-              "level": 2,
-              "text": "Pull request description Include: 1. What changed."
-            },
-            {
-              "id": "code-review-reviewers-prioritize-1-correctness",
-              "level": 2,
-              "text": "Code review Reviewers prioritize: 1. correctness,"
-            },
-            {
-              "id": "frontend-use-vite-react-typescript-bun-and-magic-ui",
-              "level": 2,
-              "text": "Frontend Use Vite, React, TypeScript, Bun and Magic UI."
-            },
-            {
-              "id": "documentation",
-              "level": 2,
-              "text": "Documentation"
-            },
-            {
-              "id": "reporting-bugs-use-github-issues-and-include-commit-or-release",
-              "level": 2,
-              "text": "Reporting bugs Use GitHub Issues and include: - commit or release,"
-            },
-            {
-              "id": "reporting-vulnerabilities-do-not-open-public-issues",
-              "level": 2,
-              "text": "Reporting vulnerabilities Do not open public issues."
-            },
-            {
-              "id": "license",
-              "level": 2,
-              "text": "License"
-            }
-          ]
-        },
-        {
-          "path": "development",
-          "overview": false,
-          "title": "Development Guide Local development workflow for OrbyNode.",
-          "headings": [
-            {
-              "id": "development-guide-local-development-workflow-for-orbynode",
-              "level": 1,
-              "text": "Development Guide Local development workflow for OrbyNode."
-            },
-            {
-              "id": "stack-rust-2024-workspace",
-              "level": 2,
-              "text": "Stack - Rust 2024 workspace"
-            },
-            {
-              "id": "repository-layout",
-              "level": 2,
-              "text": "Repository layout"
-            },
-            {
-              "id": "setup",
-              "level": 2,
-              "text": "Setup"
-            },
-            {
-              "id": "run-backend",
-              "level": 2,
-              "text": "Run backend"
-            },
-            {
-              "id": "run-frontend",
-              "level": 2,
-              "text": "Run frontend"
-            },
-            {
-              "id": "build-once-and-embed",
-              "level": 3,
-              "text": "Build once and embed"
-            },
-            {
-              "id": "iterate-against-disk-assets",
-              "level": 3,
-              "text": "Iterate against disk assets"
-            },
-            {
-              "id": "vite-dev-server",
-              "level": 3,
-              "text": "Vite dev server"
-            },
-            {
-              "id": "checks-required-before-every-pr",
-              "level": 2,
-              "text": "Checks Required before every PR:"
-            },
-            {
-              "id": "testing-patterns-put-unit-tests-beside-the-code-they-cover",
-              "level": 2,
-              "text": "Testing patterns - Put unit tests beside the code they cover."
-            },
-            {
-              "id": "database-migrations",
-              "level": 2,
-              "text": "Database migrations"
-            },
-            {
-              "id": "debugging-use-structured-logs",
-              "level": 2,
-              "text": "Debugging Use structured logs:"
-            },
-            {
-              "id": "release-build",
-              "level": 2,
-              "text": "Release build"
-            },
-            {
-              "id": "code-standards",
-              "level": 2,
-              "text": "Code standards"
-            },
-            {
-              "id": "frontend-standards",
-              "level": 2,
-              "text": "Frontend standards"
-            },
-            {
-              "id": "commit-discipline-one-focused-change-per-commit",
-              "level": 2,
-              "text": "Commit discipline - One focused change per commit."
-            }
-          ]
-        },
-        {
-          "path": "faq",
-          "overview": false,
-          "title": "Frequently Asked Questions",
-          "headings": [
-            {
-              "id": "frequently-asked-questions",
-              "level": 1,
-              "text": "Frequently Asked Questions"
-            },
-            {
-              "id": "general",
-              "level": 2,
-              "text": "General"
-            },
-            {
-              "id": "what-is",
-              "level": 3,
-              "text": "What is"
-            },
-            {
-              "id": "why-daemon-centric",
-              "level": 3,
-              "text": "Why \"daemon-centric\"?"
-            },
-            {
-              "id": "how-is-this-different-from-vs-code-remote-tmux-or-herdr",
-              "level": 3,
-              "text": "How is this different from VS Code Remote, Tmux, or Herdr?"
-            },
-            {
-              "id": "is-orbynode-a-saas-product-no",
-              "level": 3,
-              "text": "Is OrbyNode a SaaS product? No."
-            },
-            {
-              "id": "security",
-              "level": 2,
-              "text": "Security"
-            },
-            {
-              "id": "what-are-the-security-implications",
-              "level": 3,
-              "text": "What are the security implications?"
-            },
-            {
-              "id": "can-i-use",
-              "level": 3,
-              "text": "Can I use"
-            },
-            {
-              "id": "how-do-i-rotate-secrets",
-              "level": 3,
-              "text": "How do I rotate secrets?"
-            },
-            {
-              "id": "architecture",
-              "level": 2,
-              "text": "Architecture"
-            },
-            {
-              "id": "why-sqlite-instead-of",
-              "level": 3,
-              "text": "Why SQLite instead of"
-            },
-            {
-              "id": "how-does-crash-recovery-work",
-              "level": 3,
-              "text": "How does crash recovery work?"
-            },
-            {
-              "id": "how-does-the-plugin-system-work",
-              "level": 3,
-              "text": "How does the plugin system work?"
-            },
-            {
-              "id": "operations",
-              "level": 2,
-              "text": "Operations"
-            },
-            {
-              "id": "how-do-i-back-up-orbynode-copy-the-data-directory",
-              "level": 3,
-              "text": "How do I back up OrbyNode? Copy the data directory:"
-            },
-            {
-              "id": "how-do-i-upgrade",
-              "level": 3,
-              "text": "How do I upgrade?"
-            },
-            {
-              "id": "how-do-i-monitor-orbynode",
-              "level": 3,
-              "text": "How do I monitor OrbyNode?"
-            },
-            {
-              "id": "can-i-run-multiple-orbynode-instances-yes",
-              "level": 3,
-              "text": "Can I run multiple OrbyNode instances? Yes."
-            },
-            {
-              "id": "development",
-              "level": 2,
-              "text": "Development"
-            },
-            {
-              "id": "how-do-i-contribute-read-contributingmdrepoorbynodecontributing",
-              "level": 3,
-              "text": "How do I contribute? Read [CONTRIBUTING.md](#/repo/orbynode/CONTRIBUTING)."
-            },
-            {
-              "id": "whats-the-frontend-stack",
-              "level": 3,
-              "text": "What's the frontend stack?"
-            },
-            {
-              "id": "how-do-i-add-a-new-agent-integration",
-              "level": 3,
-              "text": "How do I add a new agent integration?"
-            },
-            {
-              "id": "licensing",
-              "level": 2,
-              "text": "Licensing"
-            },
-            {
-              "id": "what-license-does-orbynode-use-apache-20-with-commons-clause",
-              "level": 3,
-              "text": "What license does OrbyNode use? Apache-2.0 with Commons Clause."
-            },
-            {
-              "id": "can-i-fork-orbynode-yes",
-              "level": 3,
-              "text": "Can I fork OrbyNode? Yes."
-            },
-            {
-              "id": "can-i-use-2",
-              "level": 3,
-              "text": "Can I use"
-            }
-          ]
-        },
-        {
-          "path": "frontend",
-          "overview": false,
-          "title": "Frontend Guide",
-          "headings": [
-            {
-              "id": "frontend-guide",
-              "level": 1,
-              "text": "Frontend Guide"
-            },
-            {
-              "id": "applications",
-              "level": 2,
-              "text": "Applications"
-            },
-            {
-              "id": "commands-product-client",
-              "level": 2,
-              "text": "Commands Product client:"
-            },
-            {
-              "id": "stack-responsibilities",
-              "level": 2,
-              "text": "Stack responsibilities"
-            },
-            {
-              "id": "project-files",
-              "level": 2,
-              "text": "Project files"
-            },
-            {
-              "id": "api-access-use-the-typed-helpers-in-websrcapits",
-              "level": 2,
-              "text": "API access Use the typed helpers in `web/src/api.ts`."
-            },
-            {
-              "id": "realtime-access-use-realtimeclient-for-snapshots-and-events",
-              "level": 2,
-              "text": "Realtime access Use `RealtimeClient` for snapshots and events."
-            },
-            {
-              "id": "terminal-data-terminal-output-is-untrusted-data",
-              "level": 2,
-              "text": "Terminal data Terminal output is untrusted data."
-            },
-            {
-              "id": "state-model-prefer-explicit-state-slices",
-              "level": 2,
-              "text": "State model Prefer explicit state slices:"
-            },
-            {
-              "id": "magic-ui-use",
-              "level": 2,
-              "text": "Magic UI Use"
-            },
-            {
-              "id": "styling-current",
-              "level": 2,
-              "text": "Styling Current"
-            },
-            {
-              "id": "accessibility-label-interactive-controls",
-              "level": 2,
-              "text": "Accessibility - Label interactive controls."
-            },
-            {
-              "id": "builds-run-commands-from-the-application-directory",
-              "level": 2,
-              "text": "Builds Run commands from the application directory."
-            },
-            {
-              "id": "embedded-delivery-cratesapibuildrs-embeds-webdist-into-the-daemon",
-              "level": 2,
-              "text": "Embedded delivery `crates/api/build.rs` embeds `web/dist` into the daemon."
-            }
-          ]
-        },
-        {
-          "path": "getting-started",
-          "overview": false,
-          "title": "Getting Started",
-          "headings": [
-            {
-              "id": "getting-started",
-              "level": 1,
-              "text": "Getting Started"
-            },
-            {
-              "id": "quick-start-linuxmacos",
-              "level": 2,
-              "text": "Quick start Linux/macOS:"
-            },
-            {
-              "id": "installation-methods-choose-one",
-              "level": 2,
-              "text": "Installation methods Choose one:"
-            },
-            {
-              "id": "first-run-setup-1-start-the-daemon",
-              "level": 2,
-              "text": "First-run setup 1. Start the daemon:"
-            },
-            {
-              "id": "using-orbynode",
-              "level": 2,
-              "text": "Using OrbyNode"
-            },
-            {
-              "id": "start-a-project-1-navigate-to-projects-in-the-web-ui",
-              "level": 3,
-              "text": "Start a project 1. Navigate to **Projects** in the web UI"
-            },
-            {
-              "id": "launch-an-agent-1-open-a-project",
-              "level": 3,
-              "text": "Launch an agent 1. Open a project"
-            },
-            {
-              "id": "persist-across-reconnects-close-your-browser",
-              "level": 3,
-              "text": "Persist across reconnects Close your browser."
-            },
-            {
-              "id": "multi-user-access-1-navigate-to-users",
-              "level": 3,
-              "text": "Multi-user access 1. Navigate to **Users**"
-            },
-            {
-              "id": "next-steps",
-              "level": 2,
-              "text": "Next steps"
-            }
-          ]
-        },
-        {
-          "path": "index",
-          "overview": true,
-          "title": "Overview",
-          "headings": [
-            {
-              "id": "orbynode-documentation-welcome-to-the-orbynode-documentation",
-              "level": 1,
-              "text": "OrbyNode Documentation Welcome to the OrbyNode documentation."
-            },
-            {
-              "id": "getting-started",
-              "level": 2,
-              "text": "Getting started"
-            },
-            {
-              "id": "core-concepts",
-              "level": 2,
-              "text": "Core concepts"
-            },
-            {
-              "id": "operations",
-              "level": 2,
-              "text": "Operations"
-            },
-            {
-              "id": "integrations",
-              "level": 2,
-              "text": "Integrations"
-            },
-            {
-              "id": "contributing",
-              "level": 2,
-              "text": "Contributing"
-            },
-            {
-              "id": "reference",
-              "level": 2,
-              "text": "Reference"
-            },
-            {
-              "id": "architecture-decision-records",
-              "level": 2,
-              "text": "Architecture decision records"
-            },
-            {
-              "id": "community",
-              "level": 2,
-              "text": "Community"
-            }
-          ]
-        },
-        {
-          "path": "installation",
-          "overview": false,
-          "title": "Installation OrbyNode runs on",
-          "headings": [
-            {
-              "id": "installation-orbynode-runs-on",
-              "level": 1,
-              "text": "Installation OrbyNode runs on"
-            },
-            {
-              "id": "requirements-linux-any-distro-with-glibc-217-or-musl",
-              "level": 2,
-              "text": "Requirements - **Linux**: any distro with glibc 2.17+ or musl"
-            },
-            {
-              "id": "method-1-installer-script-recommended",
-              "level": 2,
-              "text": "Method 1, installer script (recommended)"
-            },
-            {
-              "id": "linuxmacos-one-liner",
-              "level": 3,
-              "text": "Linux/macOS one-liner"
-            },
-            {
-              "id": "windows-one-liner-powershell",
-              "level": 3,
-              "text": "Windows one-liner (PowerShell)"
-            },
-            {
-              "id": "review-first-safer-linuxmacos",
-              "level": 3,
-              "text": "Review-first (safer) Linux/macOS:"
-            },
-            {
-              "id": "what-the-installer-does",
-              "level": 3,
-              "text": "What the installer does"
-            },
-            {
-              "id": "installer-environment-variables",
-              "level": 3,
-              "text": "Installer environment variables"
-            },
-            {
-              "id": "uninstall-linuxmacos",
-              "level": 3,
-              "text": "Uninstall Linux/macOS:"
-            },
-            {
-              "id": "method-2-download-and-extract",
-              "level": 2,
-              "text": "Method 2, download and extract"
-            },
-            {
-              "id": "method-3-build-from-source",
-              "level": 2,
-              "text": "Method 3, build from source"
-            },
-            {
-              "id": "first-run-setup-1-start-the-daemon",
-              "level": 2,
-              "text": "First-run setup 1. Start the daemon:"
-            },
-            {
-              "id": "next-steps-read-architecturerepoorbynodearchitecture",
-              "level": 2,
-              "text": "Next steps - Read [Architecture](#/repo/orbynode/ARCHITECTURE)"
-            }
-          ]
-        },
-        {
-          "path": "license",
-          "overview": false,
-          "title": "License",
-          "headings": [
-            {
-              "id": "license",
-              "level": 1,
-              "text": "License"
-            },
-            {
-              "id": "summary-you-can",
-              "level": 2,
-              "text": "Summary You **can**:"
-            },
-            {
-              "id": "full-license-text",
-              "level": 2,
-              "text": "Full license text"
-            },
-            {
-              "id": "why-this-license-this-license-ensures",
-              "level": 2,
-              "text": "Why this license? This license ensures"
-            },
-            {
-              "id": "contributing-by-contributing-to",
-              "level": 2,
-              "text": "Contributing By contributing to"
-            },
-            {
-              "id": "alternative-licensing",
-              "level": 2,
-              "text": "Alternative licensing"
-            }
-          ]
-        },
-        {
-          "path": "notifications",
-          "overview": false,
-          "title": "Notifications",
-          "headings": [
-            {
-              "id": "notifications",
-              "level": 1,
-              "text": "Notifications"
-            },
-            {
-              "id": "current-channels",
-              "level": 2,
-              "text": "Current channels"
-            },
-            {
-              "id": "browser-and-desktop",
-              "level": 2,
-              "text": "Browser and desktop"
-            },
-            {
-              "id": "rules",
-              "level": 2,
-              "text": "Rules"
-            },
-            {
-              "id": "list-rules",
-              "level": 3,
-              "text": "List rules"
-            },
-            {
-              "id": "create-or-update-rule",
-              "level": 3,
-              "text": "Create or update rule"
-            },
-            {
-              "id": "send-test",
-              "level": 3,
-              "text": "Send test"
-            },
-            {
-              "id": "generic-webhook-delivery",
-              "level": 2,
-              "text": "Generic webhook delivery"
-            },
-            {
-              "id": "event-sources-expected-event-families-include",
-              "level": 2,
-              "text": "Event sources Expected event families include:"
-            },
-            {
-              "id": "persistence",
-              "level": 2,
-              "text": "Persistence"
-            },
-            {
-              "id": "security-notification-routes-require-authentication-and-csrf",
-              "level": 2,
-              "text": "Security - Notification routes require authentication and CSRF."
-            },
-            {
-              "id": "failure-behavior",
-              "level": 2,
-              "text": "Failure behavior"
-            },
-            {
-              "id": "later-channels-planned-channels-slack",
-              "level": 2,
-              "text": "Later channels Planned channels: - Slack,"
-            }
-          ]
-        },
-        {
-          "path": "operations",
-          "overview": false,
-          "title": "Operations Operational guidance for running the OrbyNode daemon.",
-          "headings": [
-            {
-              "id": "operations-operational-guidance-for-running-the-orbynode-daemon",
-              "level": 1,
-              "text": "Operations Operational guidance for running the OrbyNode daemon."
-            },
-            {
-              "id": "runtime-model-the-daemon-owns-agents-and-durable-state",
-              "level": 2,
-              "text": "Runtime model The daemon owns agents and durable state."
-            },
-            {
-              "id": "filesystem-layout-by-default-orbynode-uses-orbynode",
-              "level": 2,
-              "text": "Filesystem layout By default, OrbyNode uses `~/.orbynode`:"
-            },
-            {
-              "id": "environment",
-              "level": 2,
-              "text": "Environment"
-            },
-            {
-              "id": "health-and-version",
-              "level": 2,
-              "text": "Health and version"
-            },
-            {
-              "id": "logs-human-readable-logs-are-default-use-json-for-collectors",
-              "level": 2,
-              "text": "Logs Human-readable logs are default. Use JSON for collectors:"
-            },
-            {
-              "id": "backup-and-restore",
-              "level": 2,
-              "text": "Backup and restore"
-            },
-            {
-              "id": "upgrades-1-back-up-orbynodedatadir",
-              "level": 2,
-              "text": "Upgrades 1. Back up `ORBYNODE_DATA_DIR`."
-            },
-            {
-              "id": "access-hardening",
-              "level": 2,
-              "text": "Access hardening"
-            },
-            {
-              "id": "remote-nodes",
-              "level": 2,
-              "text": "Remote nodes"
-            },
-            {
-              "id": "troubleshooting",
-              "level": 2,
-              "text": "Troubleshooting"
-            }
-          ]
-        },
-        {
-          "path": "performance",
-          "overview": false,
-          "title": "Performance",
-          "headings": [
-            {
-              "id": "performance",
-              "level": 1,
-              "text": "Performance"
-            },
-            {
-              "id": "priority-1-correctness",
-              "level": 2,
-              "text": "Priority 1. correctness"
-            },
-            {
-              "id": "current-enforced-baseline-cratesrealtimetestsloadrs",
-              "level": 2,
-              "text": "Current enforced baseline `crates/realtime/tests/load.rs`"
-            },
-            {
-              "id": "bounds",
-              "level": 2,
-              "text": "Bounds"
-            },
-            {
-              "id": "event-behavior",
-              "level": 2,
-              "text": "Event behavior"
-            },
-            {
-              "id": "startup-and-database",
-              "level": 2,
-              "text": "Startup and database"
-            },
-            {
-              "id": "release-profile-the-workspace-release-profile-uses",
-              "level": 2,
-              "text": "Release profile The workspace release profile uses:"
-            },
-            {
-              "id": "measured-requirements-for-v10",
-              "level": 2,
-              "text": "Measured requirements for v1.0"
-            },
-            {
-              "id": "profiling-workflow-1-build-release-binary",
-              "level": 2,
-              "text": "Profiling workflow 1. Build release binary."
-            },
-            {
-              "id": "optimization-rules-fix-correctness-first",
-              "level": 2,
-              "text": "Optimization rules - Fix correctness first."
-            },
-            {
-              "id": "current-known-limits",
-              "level": 2,
-              "text": "Current known limits"
-            }
-          ]
-        },
-        {
-          "path": "realtime",
-          "overview": false,
-          "title": "Realtime Protocol",
-          "headings": [
-            {
-              "id": "realtime-protocol",
-              "level": 1,
-              "text": "Realtime Protocol"
-            },
-            {
-              "id": "transport",
-              "level": 2,
-              "text": "Transport"
-            },
-            {
-              "id": "lifecycle-1-client-connects-and-sends",
-              "level": 2,
-              "text": "Lifecycle 1. Client connects and sends:"
-            },
-            {
-              "id": "streams",
-              "level": 2,
-              "text": "Streams"
-            },
-            {
-              "id": "replay-and-convergence-each-stream-has-a-bounded-replay-ring",
-              "level": 2,
-              "text": "Replay and convergence Each stream has a bounded replay ring."
-            },
-            {
-              "id": "backpressure-each-client-has-a-bounded-outgoing-queue",
-              "level": 2,
-              "text": "Backpressure Each client has a bounded outgoing queue."
-            },
-            {
-              "id": "binary-terminal-frames",
-              "level": 2,
-              "text": "Binary terminal frames"
-            },
-            {
-              "id": "authorization-every-subscription-is-checked-server-side",
-              "level": 2,
-              "text": "Authorization Every subscription is checked server-side."
-            },
-            {
-              "id": "client-implementation-the-web-client-1-connects",
-              "level": 2,
-              "text": "Client implementation The web client: 1. connects,"
-            }
-          ]
-        },
-        {
-          "path": "releases",
-          "overview": false,
-          "title": "Releases",
-          "headings": [
-            {
-              "id": "releases",
-              "level": 1,
-              "text": "Releases"
-            },
-            {
-              "id": "supported-targets",
-              "level": 2,
-              "text": "Supported targets"
-            },
-            {
-              "id": "what-every-release-ships",
-              "level": 2,
-              "text": "What every release ships"
-            },
-            {
-              "id": "verification",
-              "level": 2,
-              "text": "Verification"
-            },
-            {
-              "id": "checksum-verification",
-              "level": 3,
-              "text": "Checksum verification"
-            },
-            {
-              "id": "signature-verification",
-              "level": 3,
-              "text": "Signature verification"
-            },
-            {
-              "id": "install-upgrade-rollback",
-              "level": 2,
-              "text": "Install, upgrade, rollback"
-            },
-            {
-              "id": "fresh-install",
-              "level": 3,
-              "text": "Fresh install"
-            },
-            {
-              "id": "upgrade-1-run-the-installer-again-it-replaces-binaries-in-place",
-              "level": 3,
-              "text": "Upgrade 1. Run the installer again, it replaces binaries in place"
-            },
-            {
-              "id": "rollback-install-the-previous-version-explicitly",
-              "level": 3,
-              "text": "Rollback Install the previous version explicitly:"
-            },
-            {
-              "id": "clean-uninstall-linuxmacos",
-              "level": 3,
-              "text": "Clean uninstall Linux/macOS:"
-            },
-            {
-              "id": "release-flow",
-              "level": 2,
-              "text": "Release flow"
-            },
-            {
-              "id": "continuous",
-              "level": 3,
-              "text": "Continuous"
-            },
-            {
-              "id": "tagged",
-              "level": 3,
-              "text": "Tagged"
-            },
-            {
-              "id": "local-release-build",
-              "level": 3,
-              "text": "Local release build"
-            },
-            {
-              "id": "v10-release-gates",
-              "level": 2,
-              "text": "v1.0 release gates"
-            },
-            {
-              "id": "provenance-release-builds-run-on-github-actions-with-id-token",
-              "level": 2,
-              "text": "Provenance Release builds run on GitHub Actions with `id-token:"
-            }
-          ]
-        },
-        {
-          "path": "remote-nodes",
-          "overview": false,
-          "title": "Remote Nodes",
-          "headings": [
-            {
-              "id": "remote-nodes",
-              "level": 1,
-              "text": "Remote Nodes"
-            },
-            {
-              "id": "model",
-              "level": 2,
-              "text": "Model"
-            },
-            {
-              "id": "lifecycle-1-register-an-identity-on-the-controller",
-              "level": 2,
-              "text": "Lifecycle 1. **Register** an identity on the controller."
-            },
-            {
-              "id": "identity-each-node-has-stable-node-id",
-              "level": 2,
-              "text": "Identity Each node has: - stable node ID,"
-            },
-            {
-              "id": "pairing-pairing-secrets-and-codes-are-one-time-and-hashed",
-              "level": 2,
-              "text": "Pairing Pairing secrets and codes are one-time and hashed."
-            },
-            {
-              "id": "heartbeat",
-              "level": 2,
-              "text": "Heartbeat"
-            },
-            {
-              "id": "agent-aggregation-a-node-reports-agent-summaries-such-as",
-              "level": 2,
-              "text": "Agent aggregation A node reports agent summaries such as:"
-            },
-            {
-              "id": "api",
-              "level": 2,
-              "text": "API"
-            },
-            {
-              "id": "list-nodes",
-              "level": 3,
-              "text": "List nodes"
-            },
-            {
-              "id": "register",
-              "level": 3,
-              "text": "Register"
-            },
-            {
-              "id": "create-pairing",
-              "level": 3,
-              "text": "Create pairing"
-            },
-            {
-              "id": "revoke",
-              "level": 3,
-              "text": "Revoke"
-            },
-            {
-              "id": "node-agents",
-              "level": 3,
-              "text": "Node agents"
-            },
-            {
-              "id": "security-pairing-codes-and-node-secrets-are-hashed",
-              "level": 2,
-              "text": "Security - Pairing codes and node secrets are hashed."
-            },
-            {
-              "id": "failure-and-recovery",
-              "level": 2,
-              "text": "Failure and recovery"
-            },
-            {
-              "id": "operational-guidance",
-              "level": 2,
-              "text": "Operational guidance"
-            },
-            {
-              "id": "current-limitations",
-              "level": 2,
-              "text": "Current limitations"
-            }
-          ]
-        },
-        {
-          "path": "rest-api",
-          "overview": false,
-          "title": "REST API Versioned public REST surface:",
-          "headings": [
-            {
-              "id": "rest-api-versioned-public-rest-surface",
-              "level": 1,
-              "text": "REST API Versioned public REST surface:"
-            },
-            {
-              "id": "authentication-browser-routes-use-the-daemon-session-cookie",
-              "level": 2,
-              "text": "Authentication Browser routes use the daemon session cookie."
-            },
-            {
-              "id": "conventions-json-request-and-response-bodies",
-              "level": 2,
-              "text": "Conventions - JSON request and response bodies."
-            },
-            {
-              "id": "health-and-version",
-              "level": 2,
-              "text": "Health and version"
-            },
-            {
-              "id": "get-health",
-              "level": 3,
-              "text": "`GET /health`"
-            },
-            {
-              "id": "get-version",
-              "level": 3,
-              "text": "`GET /version`"
-            },
-            {
-              "id": "setup-and-authentication",
-              "level": 2,
-              "text": "Setup and authentication"
-            },
-            {
-              "id": "get-setup",
-              "level": 3,
-              "text": "`GET /setup`"
-            },
-            {
-              "id": "post-setup",
-              "level": 3,
-              "text": "`POST /setup`"
-            },
-            {
-              "id": "post-login",
-              "level": 3,
-              "text": "`POST /login`"
-            },
-            {
-              "id": "post-logout-deletes-the-server-session-and-clears-the-cookie",
-              "level": 3,
-              "text": "`POST /logout` Deletes the server session and clears the cookie."
-            },
-            {
-              "id": "get-me-returns-the-current-user",
-              "level": 3,
-              "text": "`GET /me` Returns the current user."
-            },
-            {
-              "id": "terminals",
-              "level": 2,
-              "text": "Terminals"
-            },
-            {
-              "id": "workspaces-tabs-and-panes",
-              "level": 2,
-              "text": "Workspaces, tabs and panes"
-            },
-            {
-              "id": "projects",
-              "level": 2,
-              "text": "Projects"
-            },
-            {
-              "id": "tasks-and-worktrees",
-              "level": 2,
-              "text": "Tasks and worktrees"
-            },
-            {
-              "id": "files-and-git",
-              "level": 2,
-              "text": "Files and Git"
-            },
-            {
-              "id": "rbac-and-audit",
-              "level": 2,
-              "text": "RBAC and audit"
-            },
-            {
-              "id": "agents-and-attention",
-              "level": 2,
-              "text": "Agents and attention"
-            },
-            {
-              "id": "nodes",
-              "level": 2,
-              "text": "Nodes"
-            },
-            {
-              "id": "services-observability-and-previews",
-              "level": 2,
-              "text": "Services, observability and previews"
-            },
-            {
-              "id": "notifications",
-              "level": 2,
-              "text": "Notifications"
-            },
-            {
-              "id": "workflows",
-              "level": 2,
-              "text": "Workflows"
-            },
-            {
-              "id": "platform-apiv1",
-              "level": 2,
-              "text": "Platform `/api/v1`"
-            },
-            {
-              "id": "tokens",
-              "level": 3,
-              "text": "Tokens"
-            },
-            {
-              "id": "webhooks",
-              "level": 3,
-              "text": "Webhooks"
-            },
-            {
-              "id": "events",
-              "level": 3,
-              "text": "Events"
-            },
-            {
-              "id": "post-apiv1events",
-              "level": 3,
-              "text": "`POST /api/v1/events`"
-            },
-            {
-              "id": "mcp",
-              "level": 3,
-              "text": "MCP"
-            },
-            {
-              "id": "get-apiv1mcp-return-versioned-mcp-style-tool-manifest",
-              "level": 4,
-              "text": "`GET /api/v1/mcp` Return versioned MCP-style tool manifest."
-            },
-            {
-              "id": "post-apiv1mcptoolstoolinvoke-invoke-a-manifest-tool",
-              "level": 4,
-              "text": "`POST /api/v1/mcp/tools/{tool}/invoke` Invoke a manifest tool."
-            },
-            {
-              "id": "plugins",
-              "level": 3,
-              "text": "Plugins"
-            },
-            {
-              "id": "versioning",
-              "level": 2,
-              "text": "Versioning"
-            },
-            {
-              "id": "realtime",
-              "level": 2,
-              "text": "Realtime"
-            }
-          ]
-        },
-        {
-          "path": "security-model",
-          "overview": false,
-          "title": "Security Model Technical security posture for OrbyNode.",
-          "headings": [
-            {
-              "id": "security-model-technical-security-posture-for-orbynode",
-              "level": 1,
-              "text": "Security Model Technical security posture for OrbyNode."
-            },
-            {
-              "id": "trust-boundaries",
-              "level": 2,
-              "text": "Trust boundaries"
-            },
-            {
-              "id": "identity-and-sessions-passwords-use-argon2id-with-unique-salts",
-              "level": 2,
-              "text": "Identity and sessions - Passwords use Argon2id with unique salts."
-            },
-            {
-              "id": "csrf-mutating-browser-requests-require-x-orbynode-csrf-in-addition-to-the-session",
-              "level": 2,
-              "text": "CSRF Mutating browser requests require `X-Orbynode-CSRF` in addition to the session"
-            },
-            {
-              "id": "authorization-global-roles",
-              "level": 2,
-              "text": "Authorization Global roles:"
-            },
-            {
-              "id": "realtime",
-              "level": 2,
-              "text": "Realtime"
-            },
-            {
-              "id": "terminal-safety-pty-output-is-treated-as-data",
-              "level": 2,
-              "text": "Terminal safety PTY output is treated as data."
-            },
-            {
-              "id": "files-git-and-worktrees",
-              "level": 2,
-              "text": "Files, Git and worktrees"
-            },
-            {
-              "id": "service-previews-preview-proxying-is-loopback-only",
-              "level": 2,
-              "text": "Service previews Preview proxying is loopback-only."
-            },
-            {
-              "id": "secrets",
-              "level": 2,
-              "text": "Secrets"
-            },
-            {
-              "id": "plugins-and",
-              "level": 2,
-              "text": "Plugins and"
-            },
-            {
-              "id": "release-integrity",
-              "level": 2,
-              "text": "Release integrity"
-            },
-            {
-              "id": "threat-model",
-              "level": 2,
-              "text": "Threat model"
-            },
-            {
-              "id": "known-limitations",
-              "level": 2,
-              "text": "Known limitations"
-            }
-          ]
-        },
-        {
-          "path": "testing",
-          "overview": false,
-          "title": "Testing Guide",
-          "headings": [
-            {
-              "id": "testing-guide",
-              "level": 1,
-              "text": "Testing Guide"
-            },
-            {
-              "id": "required-gates-run-all-checks-before-submitting-a-pr",
-              "level": 2,
-              "text": "Required gates Run all checks before submitting a PR:"
-            },
-            {
-              "id": "rust-test-locations",
-              "level": 2,
-              "text": "Rust test locations"
-            },
-            {
-              "id": "rust-patterns",
-              "level": 2,
-              "text": "Rust patterns"
-            },
-            {
-              "id": "async-database-test",
-              "level": 3,
-              "text": "Async database test"
-            },
-            {
-              "id": "http-route-test",
-              "level": 3,
-              "text": "HTTP route test"
-            },
-            {
-              "id": "authenticated-route-test",
-              "level": 3,
-              "text": "Authenticated route test"
-            },
-            {
-              "id": "temporary-filesystem-test",
-              "level": 3,
-              "text": "Temporary filesystem test"
-            },
-            {
-              "id": "pty-test",
-              "level": 3,
-              "text": "PTY test"
-            },
-            {
-              "id": "web-checks",
-              "level": 2,
-              "text": "Web checks"
-            },
-            {
-              "id": "documentation-site",
-              "level": 2,
-              "text": "Documentation site"
-            },
-            {
-              "id": "security-tests-every-security-sensitive-change-should-cover",
-              "level": 2,
-              "text": "Security tests Every security-sensitive change should cover:"
-            },
-            {
-              "id": "windows-and-macos-considerations",
-              "level": 2,
-              "text": "Windows and macOS considerations"
-            },
-            {
-              "id": "performance-test-cratesrealtimetestsloadrs",
-              "level": 2,
-              "text": "Performance test `crates/realtime/tests/load.rs`"
-            },
-            {
-              "id": "manual-smoke-checks-1-start-daemon",
-              "level": 2,
-              "text": "Manual smoke checks 1. Start daemon."
-            }
-          ]
-        },
-        {
-          "path": "troubleshooting",
-          "overview": false,
-          "title": "Troubleshooting Common OrbyNode failures and recovery paths.",
-          "headings": [
-            {
-              "id": "troubleshooting-common-orbynode-failures-and-recovery-paths",
-              "level": 1,
-              "text": "Troubleshooting Common OrbyNode failures and recovery paths."
-            },
-            {
-              "id": "daemon-does-not-start",
-              "level": 2,
-              "text": "Daemon does not start"
-            },
-            {
-              "id": "port-already-in-use",
-              "level": 3,
-              "text": "Port already in use"
-            },
-            {
-              "id": "data-directory-cannot-be-created",
-              "level": 3,
-              "text": "Data directory cannot be created"
-            },
-            {
-              "id": "database-fails-to-open-1-stop-all-daemon-processes",
-              "level": 3,
-              "text": "Database fails to open 1. Stop all daemon processes."
-            },
-            {
-              "id": "setup-and-authentication",
-              "level": 2,
-              "text": "Setup and authentication"
-            },
-            {
-              "id": "setup-returns-forbidden-an-owner-already-exists",
-              "level": 3,
-              "text": "`/setup` returns forbidden An Owner already exists."
-            },
-            {
-              "id": "login-returns-unauthorized-check-username-and-password",
-              "level": 3,
-              "text": "Login returns unauthorized - Check username and password."
-            },
-            {
-              "id": "mutation-returns-forbidden-for",
-              "level": 3,
-              "text": "Mutation returns forbidden for"
-            },
-            {
-              "id": "ui-and-static-assets",
-              "level": 2,
-              "text": "UI and static assets"
-            },
-            {
-              "id": "placeholder-page-appears-webdist-was-missing-at-build-time",
-              "level": 3,
-              "text": "Placeholder page appears `web/dist` was missing at build time."
-            },
-            {
-              "id": "asset-returns-404",
-              "level": 3,
-              "text": "Asset returns 404"
-            },
-            {
-              "id": "terminals",
-              "level": 2,
-              "text": "Terminals"
-            },
-            {
-              "id": "terminal-disappears-after-daemon-restart",
-              "level": 3,
-              "text": "Terminal disappears after daemon restart"
-            },
-            {
-              "id": "terminal-output-stops-1-check-the-pty-process-still-exists",
-              "level": 3,
-              "text": "Terminal output stops 1. Check the PTY process still exists."
-            },
-            {
-              "id": "viewer-cannot-type-expected",
-              "level": 3,
-              "text": "Viewer cannot type Expected."
-            },
-            {
-              "id": "files-and-git",
-              "level": 2,
-              "text": "Files and Git"
-            },
-            {
-              "id": "file-operation-says-outside-root",
-              "level": 3,
-              "text": "File operation says outside root"
-            },
-            {
-              "id": "git-command-fails-verify-git-is-installed",
-              "level": 3,
-              "text": "Git command fails - Verify Git is installed."
-            },
-            {
-              "id": "services-and-previews",
-              "level": 2,
-              "text": "Services and previews"
-            },
-            {
-              "id": "preview-returns-bad-gateway-previews-target-loopback-ports-only",
-              "level": 3,
-              "text": "Preview returns bad gateway Previews target loopback ports only."
-            },
-            {
-              "id": "service-is-not-discovered",
-              "level": 3,
-              "text": "Service is not discovered"
-            },
-            {
-              "id": "remote-nodes",
-              "level": 2,
-              "text": "Remote nodes"
-            },
-            {
-              "id": "node-remains-pending-complete-pairing-before-expiry",
-              "level": 3,
-              "text": "Node remains pending Complete pairing before expiry."
-            },
-            {
-              "id": "node-heartbeat-rejected",
-              "level": 3,
-              "text": "Node heartbeat rejected"
-            },
-            {
-              "id": "node-offline",
-              "level": 3,
-              "text": "Node offline"
-            },
-            {
-              "id": "workflows",
-              "level": 2,
-              "text": "Workflows"
-            },
-            {
-              "id": "run-stays-waiting-for-approval-expected-at-an-approval-stage",
-              "level": 3,
-              "text": "Run stays waiting for approval Expected at an approval stage."
-            },
-            {
-              "id": "run-failed-at-a-command-stage-inspect-the-step-output",
-              "level": 3,
-              "text": "Run failed at a command stage Inspect the step output."
-            },
-            {
-              "id": "cancel-returns-conflict",
-              "level": 3,
-              "text": "Cancel returns conflict"
-            },
-            {
-              "id": "performance",
-              "level": 2,
-              "text": "Performance"
-            },
-            {
-              "id": "slow-browser-with-heavy-terminal-output-realtime-queues-are-bounded",
-              "level": 3,
-              "text": "Slow browser with heavy terminal output Realtime queues are bounded."
-            },
-            {
-              "id": "high-cpu-or",
-              "level": 3,
-              "text": "High CPU or"
-            },
-            {
-              "id": "logs-and-diagnostics",
-              "level": 2,
-              "text": "Logs and diagnostics"
-            }
-          ]
-        },
-        {
-          "path": "v1-readiness",
-          "overview": false,
-          "title": "v1.0 Readiness",
-          "headings": [
-            {
-              "id": "v10-readiness",
-              "level": 1,
-              "text": "v1.0 Readiness"
-            },
-            {
-              "id": "installer-and-uninstaller-coverage",
-              "level": 2,
-              "text": "Installer and uninstaller coverage"
-            },
-            {
-              "id": "release-flow",
-              "level": 2,
-              "text": "Release flow"
-            },
-            {
-              "id": "remaining-release-gates",
-              "level": 2,
-              "text": "Remaining release gates"
-            }
-          ]
-        },
-        {
-          "path": "workflows",
-          "overview": false,
-          "title": "Workflows",
-          "headings": [
-            {
-              "id": "workflows",
-              "level": 1,
-              "text": "Workflows"
-            },
-            {
-              "id": "model-a-workflow-definition-contains-ordered-steps",
-              "level": 2,
-              "text": "Model A workflow definition contains ordered steps."
-            },
-            {
-              "id": "statuses",
-              "level": 2,
-              "text": "Statuses"
-            },
-            {
-              "id": "example-pipeline",
-              "level": 2,
-              "text": "Example pipeline"
-            },
-            {
-              "id": "api",
-              "level": 2,
-              "text": "API"
-            },
-            {
-              "id": "create-or-update-definition",
-              "level": 3,
-              "text": "Create or update definition"
-            },
-            {
-              "id": "list-definitions",
-              "level": 3,
-              "text": "List definitions"
-            },
-            {
-              "id": "get-definition",
-              "level": 3,
-              "text": "Get definition"
-            },
-            {
-              "id": "start-run",
-              "level": 3,
-              "text": "Start run"
-            },
-            {
-              "id": "latest-run",
-              "level": 3,
-              "text": "Latest run"
-            },
-            {
-              "id": "get-run",
-              "level": 3,
-              "text": "Get run"
-            },
-            {
-              "id": "advance",
-              "level": 3,
-              "text": "Advance"
-            },
-            {
-              "id": "approve",
-              "level": 3,
-              "text": "Approve"
-            },
-            {
-              "id": "cancel",
-              "level": 3,
-              "text": "Cancel"
-            },
-            {
-              "id": "realtime",
-              "level": 2,
-              "text": "Realtime"
-            },
-            {
-              "id": "persistence-tables",
-              "level": 2,
-              "text": "Persistence Tables:"
-            },
-            {
-              "id": "security-all-workflow-routes-require-authentication-and-csrf",
-              "level": 2,
-              "text": "Security All workflow routes require authentication and CSRF."
-            },
-            {
-              "id": "platform-behavior-empty-definitions-are-rejected",
-              "level": 2,
-              "text": "Platform behavior - Empty definitions are rejected."
-            },
-            {
-              "id": "operational-rules",
-              "level": 2,
-              "text": "Operational rules"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "slug": "potenfyr-nest",
+      "logo": "/showcase/potenfyr-nest/assets/logo.png?v=3c91d78a7cc4",
+      "cover": "/showcase/potenfyr-nest/assets/preview.png",
+      "gallery": [
+        "/showcase/potenfyr-nest/assets/preview.png",
+        "/showcase/potenfyr-nest/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "potenfyr-nest",
       "description": "Central mirror of every egg collection published by PotenFYR-Studios, kept in sync automatically from the org.",
       "repo": "https://github.com/PotenFYR-Studios/potenfyr-nest",
@@ -7515,15 +6912,125 @@
         "pterodactyl",
         "pterodactyl-egg"
       ],
-      "pushedAt": "2026-11-13T15:37:26Z",
+      "pushedAt": "2026-12-31T10:32:05Z",
       "category": "Hosting Eggs",
-      "blurb": "Central mirror of every egg collection",
+      "blurb": "Browse, inspect and download PotenFYR hosting templates in one catalog.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "potenfyr-nest",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Inspect an egg before importing it",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "potenfyr-nest walkthrough",
+          "headings": [
+            {
+              "id": "catalog-home",
+              "level": 2,
+              "text": "Catalog home"
+            },
+            {
+              "id": "egg-collections",
+              "level": 2,
+              "text": "Egg collections"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "potenfyr-nest",
@@ -7566,6 +7073,13 @@
     },
     {
       "slug": "prog-language-eggs",
+      "logo": "/showcase/prog-language-eggs/assets/logo.png?v=4010aa24a85f",
+      "cover": "/showcase/prog-language-eggs/assets/preview.png",
+      "gallery": [
+        "/showcase/prog-language-eggs/assets/preview.png",
+        "/showcase/prog-language-eggs/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "Prog-Language-Eggs",
       "description": "One egg. One image. Every language. A production-grade hosting platform that installs, updates, compiles and runs 50+ programming languages inside your container - across Pterodactyl, Pelican, Feather Panel, PufferPanel, Jexactyl, Wisp, Emerald, Kubernetes, Fly.io, Railway, Render",
       "repo": "https://github.com/PotenFYR-Studios/Prog-Language-Eggs",
@@ -7579,15 +7093,167 @@
         "featherpanel",
         "multi-egg"
       ],
-      "pushedAt": "2026-10-23T21:18:35Z",
+      "pushedAt": "2026-12-31T08:48:16Z",
       "category": "Hosting Eggs",
-      "blurb": "Run 50+ languages in one container",
+      "blurb": "A single hosting template for more than 50 programming languages.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "Prog-Language-Eggs",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Run an application in the panel",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "variable-catalog",
+          "overview": false,
+          "title": "Panel variable reference",
+          "headings": [
+            {
+              "id": "language-to-pre-run-command",
+              "level": 2,
+              "text": "LANGUAGE to PRE_RUN_COMMAND"
+            },
+            {
+              "id": "post-run-command-to-auto-env-inject",
+              "level": 2,
+              "text": "POST_RUN_COMMAND to AUTO_ENV_INJECT"
+            },
+            {
+              "id": "git-repo-to-restart-delay",
+              "level": 2,
+              "text": "GIT_REPO to RESTART_DELAY"
+            },
+            {
+              "id": "server-port-to-skip-python",
+              "level": 2,
+              "text": "SERVER_PORT to SKIP_PYTHON"
+            },
+            {
+              "id": "debug-to-auto-update-egg",
+              "level": 2,
+              "text": "DEBUG to AUTO_UPDATE_EGG"
+            },
+            {
+              "id": "cli-theme-to-browser-profile-dir",
+              "level": 2,
+              "text": "CLI_THEME to BROWSER_PROFILE_DIR"
+            },
+            {
+              "id": "firefox-path-to-edge-path",
+              "level": 2,
+              "text": "FIREFOX_PATH to EDGE_PATH"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "Prog-Language-Eggs walkthrough",
+          "headings": [
+            {
+              "id": "runtime-variables",
+              "level": 2,
+              "text": "Runtime variables"
+            },
+            {
+              "id": "import-guide",
+              "level": 2,
+              "text": "Import guide"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "prog-language-eggs",
@@ -7625,6 +7291,13 @@
     },
     {
       "slug": "pteroops-mcp",
+      "logo": "/showcase/pteroops-mcp/assets/logo.png?v=19de15db6d47",
+      "cover": "/showcase/pteroops-mcp/assets/preview.png",
+      "gallery": [
+        "/showcase/pteroops-mcp/assets/preview.png",
+        "/showcase/pteroops-mcp/assets/detail.png"
+      ],
+      "branch": "main",
       "label": "PteroOps-MCP",
       "description": "AI-powered server management and monitoring for Pterodactyl panels using MCP.",
       "repo": "https://github.com/PotenFYR-Studios/PteroOps-MCP",
@@ -7638,15 +7311,239 @@
         "mcp-server",
         "mcp-tools"
       ],
-      "pushedAt": "2026-10-12T18:14:47Z",
+      "pushedAt": "2026-12-31T08:48:51Z",
       "category": "Security & APIs",
-      "blurb": "AI-powered Pterodactyl ops through MCP",
+      "blurb": "Monitor Pterodactyl servers and investigate incidents through MCP.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "PteroOps-MCP",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "index",
+          "overview": false,
+          "title": "Documentation index",
+          "headings": [
+            {
+              "id": "pteroops-documentation",
+              "level": 1,
+              "text": "PteroOps Documentation"
+            },
+            {
+              "id": "start-here",
+              "level": 2,
+              "text": "Start here"
+            },
+            {
+              "id": "operate-it",
+              "level": 2,
+              "text": "Operate it"
+            },
+            {
+              "id": "understand-it",
+              "level": 2,
+              "text": "Understand it"
+            },
+            {
+              "id": "conventions",
+              "level": 2,
+              "text": "Conventions"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Run the mock panel demonstration",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "variable-catalog",
+          "overview": false,
+          "title": "Configuration reference",
+          "headings": [
+            {
+              "id": "top-level-values",
+              "level": 2,
+              "text": "Top-level values"
+            },
+            {
+              "id": "panels",
+              "level": 2,
+              "text": "panels"
+            },
+            {
+              "id": "groups",
+              "level": 2,
+              "text": "groups"
+            },
+            {
+              "id": "storage",
+              "level": 2,
+              "text": "storage"
+            },
+            {
+              "id": "retention",
+              "level": 2,
+              "text": "retention"
+            },
+            {
+              "id": "console",
+              "level": 2,
+              "text": "console"
+            },
+            {
+              "id": "monitoring",
+              "level": 2,
+              "text": "monitoring"
+            },
+            {
+              "id": "diagnostics",
+              "level": 2,
+              "text": "diagnostics"
+            },
+            {
+              "id": "remediation",
+              "level": 2,
+              "text": "remediation"
+            },
+            {
+              "id": "policy",
+              "level": 2,
+              "text": "policy"
+            },
+            {
+              "id": "approval",
+              "level": 2,
+              "text": "approval"
+            },
+            {
+              "id": "git",
+              "level": 2,
+              "text": "git"
+            },
+            {
+              "id": "http",
+              "level": 2,
+              "text": "http"
+            },
+            {
+              "id": "log",
+              "level": 2,
+              "text": "log"
+            },
+            {
+              "id": "redaction",
+              "level": 2,
+              "text": "redaction"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "PteroOps-MCP walkthrough",
+          "headings": [
+            {
+              "id": "health-check",
+              "level": 2,
+              "text": "Health check"
+            },
+            {
+              "id": "log-analysis",
+              "level": 2,
+              "text": "Log analysis"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "pteroops-mcp",
@@ -8016,38 +7913,6 @@
           ]
         },
         {
-          "path": "index",
-          "overview": true,
-          "title": "Overview",
-          "headings": [
-            {
-              "id": "pteroops-documentation",
-              "level": 1,
-              "text": "PteroOps Documentation"
-            },
-            {
-              "id": "start-here",
-              "level": 2,
-              "text": "Start here"
-            },
-            {
-              "id": "operate-it",
-              "level": 2,
-              "text": "Operate it"
-            },
-            {
-              "id": "understand-it",
-              "level": 2,
-              "text": "Understand it"
-            },
-            {
-              "id": "conventions",
-              "level": 2,
-              "text": "Conventions"
-            }
-          ]
-        },
-        {
           "path": "installation",
           "overview": false,
           "title": "Installation Every supported way to install and run",
@@ -8366,6 +8231,13 @@
     },
     {
       "slug": "shell-eggs",
+      "logo": "/showcase/shell-eggs/assets/logo.png?v=075dbd9014e4",
+      "cover": "/showcase/shell-eggs/assets/preview.png",
+      "gallery": [
+        "/showcase/shell-eggs/assets/preview.png",
+        "/showcase/shell-eggs/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "Shell-Eggs",
       "description": "Host any shell - incoming, tunneled, reversed, encrypted, covert, web or debug - from one panel egg. Credentials are the only mandatory input. Everything else is optional.",
       "repo": "https://github.com/PotenFYR-Studios/Shell-Eggs",
@@ -8379,15 +8251,152 @@
         "pterdoactyl",
         "reverse-shell"
       ],
-      "pushedAt": "2026-10-13T19:12:47Z",
+      "pushedAt": "2026-12-06T11:10:13Z",
       "category": "Hosting Eggs",
-      "blurb": "Host any shell, from one panel egg",
+      "blurb": "Shell hosting templates and panel configuration reference.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "Shell-Eggs",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Review a managed shell deployment",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "variable-catalog",
+          "overview": false,
+          "title": "Panel variable reference",
+          "headings": [
+            {
+              "id": "shell-type-to-shell-reverse-tls",
+              "level": 2,
+              "text": "SHELL_TYPE to SHELL_REVERSE_TLS"
+            },
+            {
+              "id": "shell-ssh-pubkey-raw-to-shell-mux-session",
+              "level": 2,
+              "text": "SHELL_SSH_PUBKEY_RAW to SHELL_MUX_SESSION"
+            },
+            {
+              "id": "default-shell-mux-to-auto-update-egg",
+              "level": 2,
+              "text": "DEFAULT_SHELL_MUX to AUTO_UPDATE_EGG"
+            },
+            {
+              "id": "git-repo-url-to-git-poll-seconds",
+              "level": 2,
+              "text": "GIT_REPO_URL to GIT_POLL_SECONDS"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "Shell-Eggs walkthrough",
+          "headings": [
+            {
+              "id": "template-overview",
+              "level": 2,
+              "text": "Template overview"
+            },
+            {
+              "id": "import-guide",
+              "level": 2,
+              "text": "Import guide"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "shell-eggs",
@@ -8530,6 +8539,13 @@
     },
     {
       "slug": "statfyr",
+      "logo": "/showcase/statfyr/assets/logo.png?v=c63171d1eb30",
+      "cover": "/showcase/statfyr/assets/preview.png",
+      "gallery": [
+        "/showcase/statfyr/assets/preview.png",
+        "/showcase/statfyr/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "statfyr",
       "description": "Statfyr is a fast REST API plugin for Minecraft that exposes player statistics through a clean, documented interface. It enables developers to build dashboards, leaderboards, Discord integrations, and bots on real-time player data: kills, deaths, playtime, blocks mined, items crafted, and movement analytics.",
       "repo": "https://github.com/PotenFYR-Studios/statfyr",
@@ -8543,15 +8559,222 @@
         "minecraft-plugin",
         "minecraft-server"
       ],
-      "pushedAt": "2026-10-09T09:27:57Z",
+      "pushedAt": "2026-12-31T11:23:46Z",
       "category": "Minecraft Tooling",
-      "blurb": "Real-time player-stats REST API",
+      "blurb": "Minecraft player statistics for dashboards, leaderboards and integrations.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "statfyr",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Connect a server dashboard",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "variable-catalog",
+          "overview": false,
+          "title": "Configuration reference",
+          "headings": [
+            {
+              "id": "top-level-values",
+              "level": 2,
+              "text": "Top-level values"
+            },
+            {
+              "id": "http",
+              "level": 2,
+              "text": "http"
+            },
+            {
+              "id": "https",
+              "level": 2,
+              "text": "https"
+            },
+            {
+              "id": "compression",
+              "level": 2,
+              "text": "compression"
+            },
+            {
+              "id": "async",
+              "level": 2,
+              "text": "async"
+            },
+            {
+              "id": "docs",
+              "level": 2,
+              "text": "docs"
+            },
+            {
+              "id": "security",
+              "level": 2,
+              "text": "security"
+            },
+            {
+              "id": "query",
+              "level": 2,
+              "text": "query"
+            },
+            {
+              "id": "pagination",
+              "level": 2,
+              "text": "pagination"
+            },
+            {
+              "id": "sorting",
+              "level": 2,
+              "text": "sorting"
+            },
+            {
+              "id": "cache",
+              "level": 2,
+              "text": "cache"
+            },
+            {
+              "id": "collection",
+              "level": 2,
+              "text": "collection"
+            },
+            {
+              "id": "history",
+              "level": 2,
+              "text": "history"
+            },
+            {
+              "id": "leaderboards",
+              "level": 2,
+              "text": "leaderboards"
+            },
+            {
+              "id": "integrations",
+              "level": 2,
+              "text": "integrations"
+            },
+            {
+              "id": "network",
+              "level": 2,
+              "text": "network"
+            },
+            {
+              "id": "milestones",
+              "level": 2,
+              "text": "milestones"
+            },
+            {
+              "id": "commands",
+              "level": 2,
+              "text": "commands"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "statfyr walkthrough",
+          "headings": [
+            {
+              "id": "server-homepage",
+              "level": 2,
+              "text": "Server homepage"
+            },
+            {
+              "id": "leaderboard",
+              "level": 2,
+              "text": "Leaderboard"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "statfyr",
@@ -9136,6 +9359,13 @@
     },
     {
       "slug": "vigilfyr",
+      "logo": "/showcase/vigilfyr/assets/logo.png?v=91032ef16df2",
+      "cover": "/showcase/vigilfyr/assets/preview.png",
+      "gallery": [
+        "/showcase/vigilfyr/assets/preview.png",
+        "/showcase/vigilfyr/assets/detail.png"
+      ],
+      "branch": "master",
       "label": "VigilFYR",
       "description": "Vigil is a local guard for AI coding agents: it sits between your agent and your filesystem and blocks reads, writes, searches, and commands that touch sensitive areas",
       "repo": "https://github.com/PotenFYR-Studios/VigilFYR",
@@ -9149,15 +9379,142 @@
         "ai-security",
         "ai-security-tool"
       ],
-      "pushedAt": "2026-12-06T00:26:37Z",
+      "pushedAt": "2026-12-31T08:48:33Z",
       "category": "Security & APIs",
-      "blurb": "Guard-rails for AI coding agents",
+      "blurb": "Local file access policies and activity reporting for coding agents.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "VigilFYR",
+          "headings": [
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "index",
+          "overview": false,
+          "title": "Documentation index",
+          "headings": [
+            {
+              "id": "vigil-docs-the-ai-agent-guard",
+              "level": 1,
+              "text": "Vigil Docs The AI-agent guard:"
+            },
+            {
+              "id": "pages",
+              "level": 2,
+              "text": "Pages"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Inspect the active guard configuration",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "walkthrough",
+          "overview": false,
+          "title": "VigilFYR walkthrough",
+          "headings": [
+            {
+              "id": "setup-choices",
+              "level": 2,
+              "text": "Setup choices"
+            },
+            {
+              "id": "rule-review",
+              "level": 2,
+              "text": "Rule review"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "vigilfyr",
@@ -9367,23 +9724,6 @@
           ]
         },
         {
-          "path": "index",
-          "overview": true,
-          "title": "Overview",
-          "headings": [
-            {
-              "id": "vigil-docs-the-ai-agent-guard",
-              "level": 1,
-              "text": "Vigil Docs The AI-agent guard:"
-            },
-            {
-              "id": "pages",
-              "level": 2,
-              "text": "Pages"
-            }
-          ]
-        },
-        {
           "path": "masking",
           "overview": false,
           "title": "Masking",
@@ -9493,7 +9833,14 @@
     },
     {
       "slug": "web",
-      "label": "PotenFYR Studio Website",
+      "logo": "/showcase/web/assets/logo.png?v=672b95b88510",
+      "cover": "/showcase/web/assets/preview.png",
+      "gallery": [
+        "/showcase/web/assets/preview.png",
+        "/showcase/web/assets/detail.png"
+      ],
+      "branch": "master",
+      "label": "Studio Website",
       "description": "Official Website for PotenFYR Studios",
       "repo": "https://github.com/PotenFYR-Studios/.web",
       "stars": 1,
@@ -9504,15 +9851,123 @@
         "potenfyr",
         "website"
       ],
-      "pushedAt": "2026-12-06T04:30:45Z",
+      "pushedAt": "2027-01-01T22:57:53Z",
       "category": "Discord & Web",
-      "blurb": "Official PotenFYR Studios website",
+      "blurb": "The studio website lists public projects and reports GitHub activity and Modrinth downloads.",
       "default": "README",
       "pageList": [
         {
           "path": "README",
           "overview": true,
-          "title": "Overview",
+          "title": "PotenFYR Studios Website",
+          "headings": [
+            {
+              "id": "run-locally",
+              "level": 2,
+              "text": "Run locally"
+            },
+            {
+              "id": "how-the-catalog-works",
+              "level": 2,
+              "text": "How the catalog works"
+            },
+            {
+              "id": "check-a-change",
+              "level": 2,
+              "text": "Check a change"
+            },
+            {
+              "id": "architecture",
+              "level": 2,
+              "text": "Architecture"
+            },
+            {
+              "id": "configuration",
+              "level": 2,
+              "text": "Configuration"
+            },
+            {
+              "id": "verification",
+              "level": 2,
+              "text": "Verification"
+            },
+            {
+              "id": "workflows",
+              "level": 2,
+              "text": "Workflows"
+            }
+          ]
+        },
+        {
+          "path": "operator-guide",
+          "overview": false,
+          "title": "Preview the public directory",
+          "headings": [
+            {
+              "id": "before-you-start",
+              "level": 2,
+              "text": "Before you start"
+            },
+            {
+              "id": "first-run",
+              "level": 2,
+              "text": "First run"
+            },
+            {
+              "id": "check-the-result",
+              "level": 2,
+              "text": "Check the result"
+            }
+          ]
+        },
+        {
+          "path": "system-design",
+          "overview": false,
+          "title": "Architecture and settings",
+          "headings": [
+            {
+              "id": "how-the-parts-fit-together",
+              "level": 2,
+              "text": "How the parts fit together"
+            },
+            {
+              "id": "settings-and-behavior",
+              "level": 2,
+              "text": "Settings and behavior"
+            },
+            {
+              "id": "implementation-map",
+              "level": 2,
+              "text": "Implementation map"
+            }
+          ]
+        },
+        {
+          "path": "delivery-guide",
+          "overview": false,
+          "title": "Tests and delivery",
+          "headings": [
+            {
+              "id": "local-checks",
+              "level": 2,
+              "text": "Local checks"
+            },
+            {
+              "id": "automation-triggers",
+              "level": 2,
+              "text": "Automation triggers"
+            },
+            {
+              "id": "inspect-a-run",
+              "level": 2,
+              "text": "Inspect a run"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Project reference",
           "headings": [
             {
               "id": "potenfyr-studios-website",
@@ -9544,9 +9999,10 @@
       ]
     }
   ],
+  "branches": [],
   "stats": {
-    "repos": 19,
-    "pages": 194,
-    "bytes": 194
+    "repos": 20,
+    "pages": 254,
+    "bytes": 254
   }
 }

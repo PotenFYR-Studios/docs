@@ -4,15 +4,17 @@
  * file-tree sidebar, TOC rail, prev/next, and lazy-loaded content chunk.
  */
 import * as React from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowLeft, ArrowRight, BookOpen, ChevronRight, FileText, FolderTree,
-  ListTree, Search, Star,
+  ListTree, Search, Star, GitBranch, Tag, Copy, Images, X,
 } from "lucide-react";
 import { GithubMark } from "~/lib/icons";
-import { Link, useRouteParts, useRouter, RouterCtx } from "./router";
+import { Link, useRouteParts, RouterCtx } from "./router";
 import { registry, repoBySlug, loadRepoContent, type LoadedPage, type RepoEntry } from "~/data/types";
-import { BlurFade, BorderBeam, MagicCard, ScrollProgress } from "./magicui";
+import { BlurFade, MagicCard, ScrollProgress } from "./magicui";
+import { ServerIllustration } from "./server-illustration";
+import { ProjectIcon } from "./project-icon";
 import { DocBlocks } from "./doc-blocks";
 import { cn } from "~/lib/utils";
 import { useAppStore } from "./app-store";
@@ -66,10 +68,10 @@ export function ReposIndex(): React.ReactElement {
   return (
     <main className="relative mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6">
       <BlurFade>
-        <h1 className="text-3xl font-extrabold tracking-tight text-rog-ghost sm:text-4xl">
-          The <span className="pp-aurora-text">catalog</span>
+        <div className="relative"><ServerIllustration /><h1 className="text-3xl font-extrabold tracking-tight text-rog-ghost sm:text-4xl">
+          Project previews
         </h1>
-        <p className="mt-2 text-[14.5px] text-rog-dim">{registry.stats.pages} documentation pages across {registry.repos.length} repos.</p>
+        <p className="mt-2 text-[14.5px] text-rog-dim">{registry.stats.pages} documentation pages across {registry.repos.length} repos.</p></div>
       </BlurFade>
 
       <div className="mt-8 flex flex-wrap items-center gap-2.5">
@@ -78,7 +80,7 @@ export function ReposIndex(): React.ReactElement {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Filter repos…"
+            aria-label="Filter projects" placeholder="Filter projects…"
             className="w-64 rounded-xl border border-rog-line bg-rog-panel/60 py-2.5 pl-9 pr-3 text-[13.5px] text-rog-ghost outline-none backdrop-blur placeholder:text-rog-dim/70 focus:border-rog-sky/60"
           />
         </div>
@@ -93,8 +95,10 @@ export function ReposIndex(): React.ReactElement {
           <BlurFade key={r.slug} delay={Math.min(i * 0.04, 0.3)}>
             <MagicCard className="h-full rounded-2xl">
               <Link to={`/repo/${r.slug}`} className="group flex h-full flex-col rounded-2xl border border-rog-line bg-rog-panel/40 p-5 transition-all hover:border-rog-sky/40">
-                <div className="flex items-center justify-between">
-                  <span className="truncate text-[15px] font-bold text-rog-ghost">{r.label}</span>
+                {r.cover && <img src={r.cover} alt="" loading="lazy" className="mb-4 aspect-[8/5] w-full rounded-lg object-contain" />}
+                <div className="flex items-center gap-3">
+                  <ProjectIcon repo={r} />
+                  <span className="flex-1 truncate text-[15px] font-bold text-rog-ghost">{r.label}</span>
                   <span className="flex shrink-0 items-center gap-1 text-[11.5px] text-rog-dim"><Star className="h-3 w-3 text-rog-sky" />{r.stars}</span>
                 </div>
                 <p className="mt-2 line-clamp-2 text-[13px] text-rog-dim">{r.blurb || r.description}</p>
@@ -146,99 +150,142 @@ export function RepoDoc(): React.ReactElement {
       .then((data) => {
         if (dead) return;
         const target = pathTail ? data.pages.find((p) => p.path.toLowerCase() === pathTail.toLowerCase()) : data.pages.find((p) => p.path === repo.default);
-        const page = target ?? data.pages.find((p) => p.path === repo.default) ?? data.pages[0];
-        setState({ page, loading: false });
+        const page = target;
+        setState({ page, loading: false, notFound: !page });
       })
-      .catch(() => setState({ loading: false, notFound: true }));
+      .catch(() => { if (!dead) setState({ loading: false, notFound: true }); });
     return () => {
       dead = true;
     };
   }, [slug, pathTail]);
 
   if (!repo) return <RepoNotFound slug={slug} />;
-  return <RepoReader repo={repo} pathTail={pathTail} state={state} />;
+  return <RepoReader key={repo.slug} repo={repo} state={state} />;
 }
 
-function RepoReader({ repo, pathTail, state }: { repo: RepoEntry; pathTail: string; state: Loader }) {
+function Walkthrough({ repo }: { repo: RepoEntry }) {
+  const [index, setIndex] = React.useState(0);
+  const images = repo.gallery ?? [];
+  if (!images.length) return null;
+  return (
+    <figure className="overflow-hidden rounded-xl border border-rog-line bg-rog-black">
+      <div className="flex motion-safe:transition-transform motion-safe:duration-500" style={{ transform: `translateX(-${100 * index}%)` }}>
+        {images.map((image, i) => (
+          <a key={image} href={image} tabIndex={i === index ? 0 : -1} aria-hidden={i !== index} className="w-full shrink-0">
+            <img src={image} alt={`${repo.label} walkthrough, step ${i + 1}`} width="1280" height="800" className="aspect-[8/5] w-full object-contain"/>
+          </a>
+        ))}
+      </div>
+      <figcaption className="flex items-center justify-between gap-3 border-t border-rog-line px-4 py-2 text-sm text-rog-dim">
+        <span aria-live="polite">
+          {repo.pageList.some(p => p.path === "walkthrough")
+            ? <Link to={`/repo/${repo.slug}/walkthrough/`} className="text-rog-glow hover:underline">View walkthrough</Link>
+            : "Example walkthrough"} · {index + 1} of {images.length}
+        </span>
+        {images.length > 1 && <div className="flex gap-2">
+          <button aria-label="Previous image" className="rounded-lg p-3 text-rog-frost hover:bg-rog-panel" onClick={() => setIndex((index + images.length - 1) % images.length)}><ArrowLeft size={18}/></button>
+          <button aria-label="Next image" className="rounded-lg p-3 text-rog-frost hover:bg-rog-panel" onClick={() => setIndex((index + 1) % images.length)}><ArrowRight size={18}/></button>
+        </div>}
+      </figcaption>
+    </figure>
+  );
+}
+
+function RepoReader({ repo, state }: { repo: RepoEntry; state: Loader }) {
   const { navigate } = React.useContext(RouterCtx);
-  const scrollRef = React.useRef<HTMLElement | null>(null);
+  const [copy, setCopy] = React.useState("Copy link");
   const page = state.page;
-  const meta = registry.repos.find((r) => r.slug === repo.slug);
+  const tour = React.useRef<HTMLDialogElement>(null);
+  const [filter, setFilter] = React.useState("");
+  const versions = [...registry.repos, ...registry.branches].filter(r => r.repo === repo.repo);
+  const guides = repo.pageList.filter(p => !filter.trim() ||
+    [p.overview ? "Overview" : p.title, ...p.headings.map(h => h.text)].join(" ").toLowerCase().includes(filter.trim().toLowerCase()));
+  const source = repo.repo + "/tree/" + repo.branch.split("/").map(encodeURIComponent).join("/");
 
   React.useEffect(() => {
-    const h = window.location.hash;
-    if (h.includes("#", 1)) {
-      const id = h.slice(h.indexOf("#", 1) + 1);
-      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 240);
-    }
-  }, [page?.path]);
+    setFilter("");
+    setCopy("Copy link");
+    if (!page) return;
+    document.title = [page.overview ? "" : page.title, repo.label, repo.parent && repo.branch, "PotenFYR Docs"].filter(Boolean).join(" · ");
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, [page, repo.label]);
 
   const idx = page && repo.pageList.findIndex((p) => p.path === page.path);
   const prev = idx !== undefined && idx > 0 ? repo.pageList[idx - 1] : null;
   const next = idx !== undefined && idx >= 0 && idx < repo.pageList.length - 1 ? repo.pageList[idx + 1] : null;
 
   return (
-    <main className="relative mx-auto max-w-[1600px] px-4 pb-16 pt-24 sm:px-6">
+    <main className="pt-[61px] pb-20">
       <ScrollProgress />
-      {/* repo header */}
-      <div className="mb-8 border-b border-rog-line/70 pb-6">
-        <div className="flex flex-wrap items-center gap-3 text-[12px] text-rog-dim">
-          <Bread to="/">docs</Bread>
-          <ChevronRight className="h-3 w-3" />
-          <Bread to="/repos">repos</Bread>
-          <ChevronRight className="h-3 w-3" />
-          <span className="text-rog-frost">{repo.label}</span>
-          {page && !page.overview && (
-            <>
-              <ChevronRight className="h-3 w-3" />
-              <span className="max-w-[220px] truncate text-rog-frost">{page.title}</span>
-            </>
-          )}
-        </div>
-        <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h1 className="text-2xl font-extrabold tracking-tight text-rog-ghost sm:text-3xl">{repo.label}</h1>
-            <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-rog-dim">{repo.blurb || repo.description}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              {repo.topics.slice(0, 5).map((t) => (
-                <span key={t} className="rounded-full border border-rog-line bg-rog-panel/50 px-2.5 py-0.5 text-[11px] text-rog-dim">{t}</span>
-              ))}
-              {meta && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-rog-line bg-rog-panel/50 px-2.5 py-0.5 text-[11px] text-rog-dim">
-                  <Star className="h-3 w-3 text-rog-sky" /> {meta.stars}
-                </span>
-              )}
-            </div>
+      <section className="guide-banner">
+        <div className="relative mx-auto max-w-[1336px] px-5 py-9 sm:px-10 md:py-11">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-indigo-200">
+            <Bread to="/">Guides</Bread><ChevronRight size={13}/><Bread to="/repos">{repo.category}</Bread>
           </div>
-          <a
-            href={repo.repo}
-            target="_blank" rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-rog-line bg-rog-panel/70 px-4 py-2.5 text-[13px] font-semibold text-rog-frost/90 transition-colors hover:border-rog-sky/50"
-          >
-            <GithubMark className="h-4 w-4" /> source
-          </a>
-        </div>
-      </div>
-
-      <div className="flex gap-8 xl:gap-12">
-        {/* sidebar */}
-        <aside className="sticky top-24 hidden h-[calc(100vh-7rem)] w-64 shrink-0 overflow-y-auto pr-1 lg:block">
-          <div className="mb-2 flex items-center gap-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-rog-dim">
-            <FolderTree className="h-3.5 w-3.5" /> documentation
+          <div className="mt-5 flex items-center gap-4">
+            <ProjectIcon repo={repo}/>
+            {page?.overview ? <h1 className="text-[clamp(1.55rem,4vw,3.25rem)] leading-tight font-semibold tracking-[-.045em] text-white [overflow-wrap:anywhere]">{repo.label}</h1>
+              : <Link className="text-2xl font-semibold" to={"/repo/"+repo.slug}>{repo.label}</Link>}
           </div>
-          <nav className="space-y-0.5">
-            {repo.pageList.map((p) => {
+          <p className="mt-3 max-w-xl text-base leading-7 text-[#d5daec]">{repo.blurb}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-4 text-sm font-medium text-[#e4e7fa] sm:gap-6">
+            {repo.gallery?.length ? <button onClick={()=>tour.current?.showModal()} className="flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 font-semibold text-[#171633] hover:bg-indigo-100"><Images size={16}/>View walkthrough</button> : null}
+                      <a href={source} className="flex items-center gap-2 hover:text-white"><GithubMark className="size-4"/>Source</a>
+          <a href={repo.repo + "/releases"} className="flex items-center gap-2 hover:text-white"><Tag size={15}/>Releases</a>
+          <button className="flex items-center gap-2 hover:text-white" aria-live="polite" onClick={async () => {
+            try { await navigator.clipboard.writeText(location.href); setCopy("Copied"); }
+            catch { setCopy("Copy from address bar"); }
+          }}><Copy size={15}/>{copy}</button>
+          </div>
+          <dialog ref={tour} className="fixed inset-0 m-auto max-h-[90dvh] w-[min(94vw,960px)] rounded-2xl border border-rog-line bg-rog-black text-white backdrop:bg-black/80" aria-label="Project walkthrough">
+            <div className="flex items-center justify-between px-4 py-2 text-sm">{repo.label} walkthrough<button className="p-2" onClick={()=>tour.current?.close()} aria-label="Close walkthrough"><X size={18}/></button></div>
+            <Walkthrough key={repo.slug} repo={repo} />
+          </dialog>
+        </div>
+      </section>
+      <div className="mx-auto flex max-w-[1336px] flex-col gap-6 px-5 pt-8 sm:px-10 lg:flex-row lg:gap-10 xl:gap-14">
+        <aside className="sticky top-[60px] z-20 min-w-0 bg-rog-void py-2 lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:w-56 lg:shrink-0 lg:self-start lg:overflow-y-auto lg:py-0 lg:pr-1">
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+            <label className="flex min-w-0 items-center gap-2 rounded-lg border border-rog-line bg-rog-deep px-3 py-2 text-rog-frost">
+            <GitBranch size={15}/>
+            <select aria-label="Documentation branch" value={repo.slug} className="min-w-0 flex-1 bg-rog-deep" onChange={e => {
+              const next = versions.find(v => v.slug === e.target.value)!;
+              const keep = page && !page.overview && next.pageList.some(p => p.path === page.path);
+              navigate("/repo/" + next.slug + "/" + (keep ? page.path : ""));
+            }}>
+              {versions.map(v => <option key={v.slug} value={v.slug}>{v.branch}</option>)}
+            </select>
+          </label>
+            <label className="flex min-w-0 items-center gap-2 rounded-lg border border-rog-line bg-rog-deep px-3 py-2 text-rog-frost lg:hidden">
+              <BookOpen size={16}/>
+              <select aria-label="Choose guide" className="min-w-0 flex-1 bg-rog-deep" value={page?.path ?? repo.default ?? ""} onChange={e=>{
+                navigate("/repo/" + repo.slug + "/" + (e.target.value === repo.default ? "" : e.target.value));
+              }}>
+                {repo.pageList.map(p=><option key={p.path} value={p.path}>{p.overview ? "Overview" : p.title}</option>)}
+              </select>
+            </label>
+          </div>
+          <div className="hidden lg:block">
+          <div className="mt-7 mb-1 flex items-center gap-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-rog-dim">
+            <FolderTree className="h-3.5 w-3.5" /> Documentation
+          </div>
+          <input type="search" placeholder="Find a guide…" aria-label="Filter guides" value={filter} onChange={e=>setFilter(e.target.value)} className="my-3 w-full rounded-lg border border-rog-line bg-rog-black p-2 text-sm"/>
+          {!guides.length && <p className="p-2 text-sm text-rog-dim">No matching guides</p>}
+          <nav aria-label="Guides" className="space-y-0.5">
+            {guides.map((p) => {
               const active = page?.path === p.path;
               const depth = p.path.includes("/") ? 1 : 0;
               return (
                 <Link
                   key={p.path}
+                  aria-current={active ? "page" : undefined}
                   to={`/repo/${repo.slug}/${p.path === repo.default ? "" : p.path}`}
                   onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                   className={cn(
                     "relative flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[13px] transition-colors",
                     depth > 0 && "ml-3 text-[12.5px]",
-                    active ? "bg-rog-deep font-semibold text-rog-frost" : "text-rog-dim hover:bg-rog-panel/60 hover:text-rog-frost"
+                    active ? "bg-[#172c49] font-semibold text-rog-frost" : "text-rog-dim hover:bg-rog-panel/60 hover:text-rog-frost"
                   )}
                 >
                   {active && <motion.span layoutId="pp-side-active" className="absolute left-0 top-1/2 h-4 w-[2.5px] -translate-y-1/2 rounded-full bg-rog-sky" />}
@@ -248,41 +295,17 @@ function RepoReader({ repo, pathTail, state }: { repo: RepoEntry; pathTail: stri
               );
             })}
           </nav>
-          {/* mini TOC */}
-          {page && page.headings.filter((h) => h.level <= 3).length > 2 && (
-            <div className="mt-7 border-t border-rog-line/60 pt-4">
-              <div className="mb-2 flex items-center gap-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-rog-dim">
-                <ListTree className="h-3.5 w-3.5" /> on this page
-              </div>
-              <nav className="space-y-0.5">
-                {page.headings.filter((h) => h.level <= 3).map((h) => (
-                  <a
-                    key={h.id}
-                    href={`#${h.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      document.getElementById(h.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-                    }}
-                    className={cn("block truncate rounded-lg px-2.5 py-1 text-[12px] text-rog-dim transition-colors hover:text-rog-frost", h.level === 3 && "pl-6")}
-                  >
-                    {h.text}
-                  </a>
-                ))}
-              </nav>
-            </div>
-          )}
+          </div>
         </aside>
 
         {/* content */}
-        <article className="min-w-0 flex-1">
+        <article className="min-w-0 w-full max-w-[52rem] self-center lg:self-start lg:flex-1">
           {state.loading && <SkeletonDoc />}
           {state.notFound && <div className="rounded-2xl border border-dashed border-rog-line p-12 text-center text-rog-dim">This page failed to load. <button className="text-rog-sky underline" onClick={() => navigate(`/repo/${repo.slug}`)}>Back to overview</button></div>}
           {page && (
             <motion.div key={page.path} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28 }}>
-              {!page.overview && (
-                <h1 className="mb-1 text-3xl font-extrabold tracking-tight text-rog-ghost">{page.title}</h1>
-              )}
-              <DocBlocks blocks={page.blocks} suppressTitle={page.overview ? repo.label : page.title} />
+              {!page.overview && <h1 className="mb-5 text-3xl font-semibold tracking-tight text-white">{page.title}</h1>}
+              <DocBlocks blocks={page.overview && page.blocks[0]?.t === 2 && page.excerpt === repo.blurb ? page.blocks.slice(1) : page.blocks} suppressTitle={page.overview ? repo.label : page.title} />
               {/* prev / next */}
               <div className="mt-14 flex items-stretch justify-between gap-3">
                 {prev ? (
@@ -295,6 +318,31 @@ function RepoReader({ repo, pathTail, state }: { repo: RepoEntry; pathTail: stri
             </motion.div>
           )}
         </article>
+        <aside className="sticky top-24 hidden max-h-[calc(100vh-7rem)] w-44 shrink-0 self-start overflow-y-auto xl:flex xl:flex-col-reverse">
+          <div className="mt-6 flex flex-col gap-3 border-t border-rog-line px-2 pt-5 text-sm text-rog-dim">
+            <a className="hover:text-rog-frost" href={repo.repo + "/branches"}>All branches ↗</a>
+            <a className="hover:text-rog-frost" href={repo.repo + "/actions"}>GitHub Actions ↗</a>
+            <a className="hover:text-rog-frost" href={repo.repo + "/issues"}>Report an issue ↗</a>
+          </div>
+          {page && page.headings.filter((h) => h.level > 1 && h.level <= 3).length > 1 && (
+            <div>
+              <div className="mb-2 flex items-center gap-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-rog-dim">
+                <ListTree className="h-3.5 w-3.5" /> On this page
+              </div>
+              <nav className="space-y-1 border-l border-rog-line pl-2">
+                {page.headings.filter((h) => h.level > 1 && h.level <= 3).map((h) => (
+                  <a
+                    key={h.id}
+                    href={`#${h.id}`}
+                    className={cn("block rounded-lg px-2.5 py-1 text-[13px] text-rog-dim transition-colors hover:text-rog-frost", h.level === 3 && "pl-6")}
+                  >
+                    {h.text}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          )}
+        </aside>
       </div>
     </main>
   );
@@ -309,7 +357,7 @@ function DocNavCard({ dir, label, to }: { dir: "prev" | "next"; label: string; t
     <Link
       to={to}
       className={cn(
-        "group max-w-[46%] flex-1 rounded-2xl border border-rog-line bg-rog-panel/40 px-4 py-3.5 transition-colors hover:border-rog-sky/40",
+        "group min-w-0 max-w-[48%] flex-1 [overflow-wrap:anywhere] rounded-2xl border border-rog-line bg-rog-panel/40 px-4 py-3.5 transition-colors hover:border-rog-sky/40",
         dir === "next" && "text-right"
       )}
     >
@@ -346,37 +394,5 @@ function RepoNotFound({ slug }: { slug: string }) {
         </div>
       </div>
     </main>
-  );
-}
-
-/* mobile docs-nav sheet (bottom bar on small screens) */
-export function MobileDocBar({ repo }: { repo: RepoEntry }): React.ReactElement {
-  const [open, setOpen] = React.useState(false);
-  const { path } = useRouter();
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden">
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 30 }}
-            className="mx-3 mb-14 max-h-[50vh] overflow-y-auto rounded-2xl border border-rog-line bg-rog-deep/95 p-3 shadow-2xl backdrop-blur-xl"
-          >
-            {repo.pageList.map((p) => (
-              <Link key={p.path} to={`/repo/${repo.slug}/${p.path === repo.default ? "" : p.path}`} onClick={() => setOpen(false)} className={cn("block rounded-lg px-3 py-2 text-[13px]", path.includes(p.path) ? "bg-rog-panel text-rog-frost" : "text-rog-dim")}>
-                {p.overview ? "Overview" : p.title}
-              </Link>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <div className="mx-auto mb-4 w-fit">
-        <button onClick={() => setOpen(!open)} className="flex items-center gap-2 rounded-full border border-rog-line bg-rog-deep/90 px-5 py-3 text-[12.5px] font-semibold text-rog-frost shadow-xl backdrop-blur">
-          <BookOpen className="h-4 w-4 text-rog-sky" /> pages
-          <BorderBeam size={40} duration={7} />
-        </button>
-      </div>
-    </div>
   );
 }

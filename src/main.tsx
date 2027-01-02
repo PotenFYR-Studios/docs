@@ -14,7 +14,6 @@ import { Deck, useDeckHotkey } from "./deck";
 import { Home } from "./home";
 import { ReposIndex, RepoDoc } from "./repos";
 import { NotFound } from "./notfound";
-import { MobileDocBar } from "./repos";
 import { repoBySlug } from "~/data/types";
 
 function DeckHotkey(): React.ReactElement {
@@ -39,6 +38,10 @@ function App(): React.ReactElement {
 
   const isRepoDoc = parts[0] === "repo" && repoBySlug(parts[1] ?? "");
 
+  React.useEffect(() => {
+    if (!isRepoDoc) document.title = (parts[0] === "repos" ? "Project directory" : parts[0] ? "Page not found" : "Documentation") + " · PotenFYR Docs";
+  }, [router.path]);
+
   return (
     <RouterCtx.Provider value={router}>
       <AppProvider>
@@ -47,7 +50,6 @@ function App(): React.ReactElement {
           <Navbar />
           <div className="flex-1">
             {page}
-            {isRepoDoc ? <MobileDocBar repo={repoBySlug(parts[1] ?? "")!} /> : null}
           </div>
           <Footer />
         </div>

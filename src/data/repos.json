@@ -11,25 +11,25 @@
       "discord",
       "discord-botlists"
     ],
-    "pushedAt": "2026-12-06T10:11:40Z",
+    "pushedAt": "2027-01-01T23:28:10Z",
     "defaultBranch": "master"
   },
   "authcore": {
     "name": "authcore",
     "label": "AuthCore",
     "repo": "https://github.com/PotenFYR-Studios/AuthCore",
-    "description": "AuthCore is a lightweight, server-side authentication framework for Fabric servers, enabling secure player registration and login workflows on offline-mode servers with modular, configurable, and version-safe design.",
-    "stars": 6,
+    "description": "Server-side Minecraft authentication for Fabric, Forge and NeoForge. Add player registration, password login, verified Java sessions, TOTP 2FA and Redis single sign-on for Velocity and BungeeCord.",
+    "stars": 7,
     "language": "Java",
     "topics": [
       "authentication",
+      "bungeecord",
       "fabric",
       "fabric-mod",
       "forge",
-      "minecraft",
-      "modrinth"
+      "forge-mod"
     ],
-    "pushedAt": "2026-11-13T07:15:08Z",
+    "pushedAt": "2027-01-02T01:32:53Z",
     "defaultBranch": "master"
   },
   "statfyr": {
@@ -47,12 +47,12 @@
       "minecraft-plugin",
       "minecraft-server"
     ],
-    "pushedAt": "2026-10-09T09:27:57Z",
+    "pushedAt": "2026-12-31T11:23:46Z",
     "defaultBranch": "master"
   },
   "web": {
     "name": "web",
-    "label": "PotenFYR Studio Website",
+    "label": "Studio Website",
     "repo": "https://github.com/PotenFYR-Studios/.web",
     "description": "Official Website for PotenFYR Studios",
     "stars": 1,
@@ -63,7 +63,7 @@
       "potenfyr",
       "website"
     ],
-    "pushedAt": "2026-12-06T04:30:45Z",
+    "pushedAt": "2027-01-01T22:57:53Z",
     "defaultBranch": "master"
   },
   "ojaj": {
@@ -80,7 +80,7 @@
       "plugin-development",
       "potenfyr"
     ],
-    "pushedAt": "2026-10-09T09:27:43Z",
+    "pushedAt": "2026-12-31T08:47:57Z",
     "defaultBranch": "master"
   },
   "echoingdeaths": {
@@ -97,8 +97,26 @@
       "plugin",
       "potenfyr"
     ],
-    "pushedAt": "2026-10-09T09:27:31Z",
+    "pushedAt": "2026-12-31T08:47:57Z",
     "defaultBranch": "master"
+  },
+  "github": {
+    "name": "github",
+    "label": "Organization Profile",
+    "repo": "https://github.com/PotenFYR-Studios/.github",
+    "description": "Official GitHub profile and resources for PotenFYR Studios.",
+    "stars": 1,
+    "language": "Python",
+    "topics": [
+      "development",
+      "minecraft",
+      "minecraft-mod",
+      "minecraft-mod-suite",
+      "minecraft-plugin",
+      "organisation"
+    ],
+    "pushedAt": "2027-01-01T23:55:44Z",
+    "defaultBranch": "main"
   },
   "customdamagenumbers": {
     "name": "customdamagenumbers",
@@ -115,7 +133,7 @@
       "minecraft-serverside",
       "plguin"
     ],
-    "pushedAt": "2026-10-09T09:28:02Z",
+    "pushedAt": "2026-12-31T08:47:58Z",
     "defaultBranch": "master"
   },
   "minecraft-eggs": {
@@ -133,7 +151,7 @@
       "forge",
       "minecraft"
     ],
-    "pushedAt": "2026-10-13T19:12:49Z",
+    "pushedAt": "2026-12-31T08:48:11Z",
     "defaultBranch": "master"
   },
   "prog-language-eggs": {
@@ -151,7 +169,7 @@
       "featherpanel",
       "multi-egg"
     ],
-    "pushedAt": "2026-10-23T21:18:35Z",
+    "pushedAt": "2026-12-31T08:48:16Z",
     "defaultBranch": "master"
   },
   "database-eggs": {
@@ -169,7 +187,7 @@
       "mongo-db-egg",
       "nest"
     ],
-    "pushedAt": "2026-10-31T15:03:50Z",
+    "pushedAt": "2026-12-31T08:48:17Z",
     "defaultBranch": "master"
   },
   "potenfyr-nest": {
@@ -187,7 +205,7 @@
       "pterodactyl",
       "pterodactyl-egg"
     ],
-    "pushedAt": "2026-11-13T15:37:26Z",
+    "pushedAt": "2026-12-31T10:32:05Z",
     "defaultBranch": "master"
   },
   "shell-eggs": {
@@ -205,7 +223,7 @@
       "pterdoactyl",
       "reverse-shell"
     ],
-    "pushedAt": "2026-10-13T19:12:47Z",
+    "pushedAt": "2026-12-06T11:10:13Z",
     "defaultBranch": "master"
   },
   "vigilfyr": {
@@ -223,7 +241,7 @@
       "ai-security",
       "ai-security-tool"
     ],
-    "pushedAt": "2026-12-06T00:26:37Z",
+    "pushedAt": "2026-12-31T08:48:33Z",
     "defaultBranch": "master"
   },
   "fyrwall": {
@@ -241,26 +259,8 @@
       "linux-app",
       "linux-distribution"
     ],
-    "pushedAt": "2026-12-06T00:26:34Z",
+    "pushedAt": "2026-12-31T08:48:34Z",
     "defaultBranch": "master"
-  },
-  "orbynode": {
-    "name": "orbynode",
-    "label": "OrbyNode",
-    "repo": "https://github.com/PotenFYR-Studios/OrbyNode",
-    "description": "OrbyNode is the self-hosted control plane for coding agents. It runs persistent terminal agents, owns their PTYs, files, tasks, Git workflows, services and machine state in one daemon, and reconnects your browser without interrupting the work.",
-    "stars": 1,
-    "language": "Rust",
-    "topics": [
-      "agentic-ai",
-      "cli",
-      "daemon",
-      "orbynode",
-      "web",
-      "webapp"
-    ],
-    "pushedAt": "2026-10-12T18:35:07Z",
-    "defaultBranch": "main"
   },
   "hbs-tool": {
     "name": "hbs-tool",
@@ -270,7 +270,7 @@
     "stars": 1,
     "language": "TypeScript",
     "topics": [],
-    "pushedAt": "2026-10-12T18:20:32Z",
+    "pushedAt": "2026-12-31T08:48:46Z",
     "defaultBranch": "main"
   },
   "pteroops-mcp": {
@@ -288,7 +288,7 @@
       "mcp-server",
       "mcp-tools"
     ],
-    "pushedAt": "2026-10-12T18:14:47Z",
+    "pushedAt": "2026-12-31T08:48:51Z",
     "defaultBranch": "main"
   },
   "linkfyr": {
@@ -306,7 +306,18 @@
       "traffic",
       "vpn"
     ],
-    "pushedAt": "2026-12-06T00:22:51Z",
+    "pushedAt": "2026-12-31T08:48:53Z",
+    "defaultBranch": "main"
+  },
+  "docs": {
+    "name": "docs",
+    "label": "Docs Hub",
+    "repo": "https://github.com/PotenFYR-Studios/docs",
+    "description": "Unified docs hub for every public PotenFYR Studios project, served on docs.potenfyr.in",
+    "stars": 1,
+    "language": "HTML",
+    "topics": [],
+    "pushedAt": "2026-12-31T08:49:09Z",
     "defaultBranch": "main"
   },
   "fyrdrop": {
@@ -324,18 +335,7 @@
       "file-management",
       "file-manager"
     ],
-    "pushedAt": "2026-12-06T05:36:46Z",
-    "defaultBranch": "main"
-  },
-  "fablescope": {
-    "name": "fablescope",
-    "label": "FableScope",
-    "repo": "https://github.com/PotenFYR-Studios/FableScope",
-    "description": "",
-    "stars": 0,
-    "language": "Rust",
-    "topics": [],
-    "pushedAt": "2026-11-25T16:41:57Z",
+    "pushedAt": "2026-12-31T08:49:27Z",
     "defaultBranch": "main"
   }
 }

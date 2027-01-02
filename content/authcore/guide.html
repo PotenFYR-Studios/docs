@@ -1,10 +1,7 @@
  <main> <article> <div align="center" style="font-family: 'Clash of Clans', 'Comic Sans MS', 'Comic Sans', cursive;"><p></p>
 </div><hr>
 <h1>AuthCore Server Admin Guide</h1>
-<p>A step-by-step guide for server owners, from first install to a fully secured server.
-AuthCore is an <strong>authentication framework for offline/cracked servers</strong>: it forces every
-player to register with a password and log in before they can play, with 2FA/MFA, a web
-admin panel, a honeypot, anti-bot protection and network-wide single sign-on.</p>
+<p>AuthCore supports verified Java accounts and password sign-in. Direct online-mode servers default to verified accounts. Review the login policy in <code>config/authcore/session.conf</code> before inviting players.</p>
 <blockquote>
 <p>✨ AuthCore runs <strong>out of the box with zero configuration</strong> (SQLite database, no Redis, no
 email). Every database and service below is <em>optional</em>, enable only what you need.</p>
@@ -58,66 +55,32 @@ proxy plugin</strong>, install it once wherever AuthCore should run.</p>
 <p>AuthCore ships <strong>range jars</strong>, one jar covers a whole Minecraft version range. Pick the
 row matching your server's <strong>Minecraft version AND loader</strong>:</p>
 <table>
-<thead>
-<tr>
-<th align="left">Jar</th>
-<th align="left">Minecraft versions</th>
-<th align="left">Loader</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><code>authcore-1.16-1.18-fabric-&lt;v&gt;.jar</code></td>
-<td align="left">1.16.0 - 1.18.2</td>
-<td align="left">Fabric</td>
-</tr>
-<tr>
-<td align="left"><code>authcore-1.16-1.18-forge-&lt;v&gt;.jar</code></td>
-<td align="left">1.16.0 - 1.18.2</td>
-<td align="left">Forge</td>
-</tr>
-<tr>
-<td align="left"><code>authcore-1.19-1.21-fabric-&lt;v&gt;.jar</code></td>
-<td align="left">1.19.0 - 1.21.11</td>
-<td align="left">Fabric</td>
-</tr>
-<tr>
-<td align="left"><code>authcore-1.19-1.21-forge-&lt;v&gt;.jar</code></td>
-<td align="left">1.19.0 - 1.21.11</td>
-<td align="left">Forge</td>
-</tr>
-<tr>
-<td align="left"><code>authcore-1.19-1.21-neoforge-&lt;v&gt;.jar</code></td>
-<td align="left">1.19.0 - 1.21.11</td>
-<td align="left">NeoForge</td>
-</tr>
-<tr>
-<td align="left"><code>authcore-26.1-26.3-fabric-&lt;v&gt;.jar</code></td>
-<td align="left">26.1 - 26.3</td>
-<td align="left">Fabric</td>
-</tr>
-<tr>
-<td align="left"><code>authcore-26.1-26.3-neoforge-&lt;v&gt;.jar</code></td>
-<td align="left">26.1 - 26.3</td>
-<td align="left">NeoForge</td>
-</tr>
+<thead><tr><th>Jar</th><th>Minecraft</th><th>Loader</th><th>Java</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>authcore-1.16-1.18-fabric-&lt;v&gt;.jar</td><td>1.16.0 – 1.18.2</td><td>Fabric</td><td>17</td><td>Intermediary mappings era</td></tr>
+<tr><td>authcore-1.16.5-forge-&lt;v&gt;.jar</td><td>1.16.5</td><td>Forge</td><td>17</td><td>Experimental, use Forge 36.2.42 and the JVM flags in the linked instructions</td></tr>
+<tr><td>authcore-1.16-1.18-forge-&lt;v&gt;.jar</td><td>1.17.1 – 1.18.2</td><td>Forge</td><td>17</td><td>Use Forge 37.1.1 on 1.17.1</td></tr>
+<tr><td>authcore-1.19-1.20-fabric-&lt;v&gt;.jar</td><td>1.19.0 – 1.20.1</td><td>Fabric</td><td>17</td><td>Intermediary mappings era</td></tr>
+<tr><td>authcore-1.19-1.20-forge-&lt;v&gt;.jar</td><td>1.19 – 1.20.1</td><td>Forge</td><td>17</td><td>Use Forge 41.1.0 on 1.19</td></tr>
+<tr><td>authcore-1.20.2-1.20.4-forge-&lt;v&gt;.jar</td><td>1.20.2 – 1.20.4</td><td>Forge</td><td>17</td><td>Last SRG-named Forge line</td></tr>
+<tr><td>authcore-1.20.2-1.21-fabric-&lt;v&gt;.jar</td><td>1.20.2 – 1.21.11</td><td>Fabric</td><td>21</td><td>Intermediary mappings era</td></tr>
+<tr><td>authcore-1.20.6-1.21-forge-&lt;v&gt;.jar</td><td>1.20.6 – 1.21.11</td><td>Forge</td><td>21</td><td>Forge has no 1.20.5 or 1.21.2 build.</td></tr>
+<tr><td>authcore-1.20.2-1.21-neoforge-&lt;v&gt;.jar</td><td>1.20.2 – 1.21.11</td><td>NeoForge</td><td>21</td><td>Mojang names at runtime</td></tr>
+<tr><td>authcore-26.1-26.3-fabric-&lt;v&gt;.jar</td><td>26.1 – 26.3</td><td>Fabric</td><td>25</td><td>Official Mojang names</td></tr>
+<tr><td>authcore-26.1-26.3-forge-&lt;v&gt;.jar</td><td>26.1 – 26.3</td><td>Forge</td><td>25</td><td>Official Mojang names</td></tr>
+<tr><td>authcore-26.1-26.3-neoforge-&lt;v&gt;.jar</td><td>26.1 – 26.3</td><td>NeoForge</td><td>25</td><td>Official Mojang names</td></tr>
+<tr><td>authcore-26.4.1-fabric-&lt;v&gt;.jar</td><td>26.4 and 26.4.1</td><td>Fabric</td><td>25</td><td>Experimental</td></tr>
+<tr><td>authcore-26.4.1-forge-&lt;v&gt;.jar</td><td>26.4 and 26.4.1</td><td>Forge</td><td>25</td><td>Experimental</td></tr>
+<tr><td>authcore-26.4.1-neoforge-&lt;v&gt;.jar</td><td>26.4 and 26.4.1</td><td>NeoForge</td><td>25</td><td>Experimental</td></tr>
 </tbody></table>
-<blockquote>
-<p>💡 <strong>Which loader?</strong> Use the loader your server already runs, every range ships all
-supported loaders. Fabric needs <strong>Fabric API</strong> installed alongside the jar; Forge and
-NeoForge need nothing extra. All three drop the jar into <code>mods/</code>.</p>
-</blockquote>
-<p><strong>Download from:</strong> <a href="https://modrinth.com/mod/authCore">Modrinth</a> or
-<a href="https://github.com/PotenFYR-Studios/AuthCore/releases">GitHub Releases</a>.</p>
-<blockquote>
-<p>🧠 <em>Newbie question: "why are there so many jars?"</em>, Because Minecraft changed its code
-format at 26.1, one jar cannot work on every version. Each range jar is tested on every
-version of its range before release. More background: <a href="26x.html">docs/26x.md</a>.</p>
-</blockquote>
+<p>Replace <code>&lt;v&gt;</code> with the release version. Fabric also requires Fabric API. For experimental Forge 1.16.5, follow the <a href="https://github.com/PotenFYR-Studios/AuthCore#experimental-forge-1165">JVM setup instructions</a>.</p>
+<p>Download from <a href="https://modrinth.com/mod/authcore/versions">Modrinth</a> or <a href="https://github.com/PotenFYR-Studios/AuthCore/releases">GitHub Releases</a>.</p>
 <h2 id="2-install">2. Install</h2>
 <ol>
 <li>Download the jar that matches your <strong>Minecraft version and loader</strong> (Fabric/Forge/NeoForge).</li>
 <li>Put it in the <code>mods/</code> folder of your server.</li>
 <li>Start the server once. AuthCore creates its files automatically:<pre><code>config/authcore/
+├── session.conf ← authentication and session policy
 ├── settings.conf ← the main configuration (explained in section 4)
 ├── messages.conf ← every message players see (translations included)
 ├── ip-rules.conf ← per-IP allow/deny rules
@@ -609,4 +572,4 @@ premium verification → skim <a href="config.html">CONFIG.md</a> once → then 
 <li><strong>Discord / webhook alerts:</strong> see section 4.6 and <a href="webpanel.html">WEBPANEL.md</a></li>
 <li><strong>When reporting a bug:</strong> include the console <strong>error code</strong> (<code>AC-...</code>) and the version
 from the startup banner, it pinpoints the failure without exposing internals.</li>
-</ul> </article> </main> <button id="toTop" aria-label="Back to top">↑</button> 
+</ul> </article> </main> <button id="toTop" aria-label="Back to top">↑</button>

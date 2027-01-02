@@ -4,29 +4,26 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url)).replace(/[\\/]$/, "");
-// Argument array, no shell: the jq filter is passed identically on Windows and POSIX.
+// Collect all pages before replacing the public snapshot.
 const raw = execFileSync(
   "gh",
   [
     "api",
-    "orgs/PotenFYR-Studios/repos?per_page=100",
-    "--jq",
-    "[.[] | {name, description, stargazers_count, language, topics, homepage_url: .homepage, archived, fork, default_branch, pushed_at, private}]",
+    "orgs/PotenFYR-Studios/repos?type=public&per_page=100",
+    "--paginate", "--slurp",
   ],
-  { encoding: "utf8" }
+  { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }
 );
 // Public, non-fork repos only: an org member's token also returns private repos,
 // and this file is committed to a public repository.
-const repos = JSON.parse(raw).filter((r: any) => !r.fork && !r.private);
-const meta: Record<string, any> = {};
+const repos = JSON.parse(raw).flat().filter((r: any) => !r.fork && r.private === false && r.visibility === "public" && r.owner?.login === "PotenFYR-Studios");
+const meta: Record<string, any> = Object.create(null);
 const slug = (n: string) => n.toLowerCase().replace(/^\./, "").replace(/-studios$/, "");
-// .github => treat as org-profile, skip; map homepages/domains
-const skip = new Set([".github", "docs"]);
 for (const r of repos) {
-  if (skip.has(r.name)) continue;
+  if (!/^[a-z0-9_-][a-z0-9_.-]*$/.test(slug(r.name)) || Object.hasOwn(meta, slug(r.name))) throw Error("Invalid or duplicate project slug");
   meta[slug(r.name)] = {
     name: slug(r.name),
-    label: r.name === ".web" ? "PotenFYR Studio Website" : r.name,
+    label: ({ ".web": "Studio Website", ".github": "Organization Profile", docs: "Docs Hub" } as Record<string, string>)[r.name] ?? r.name,
     repo: `https://github.com/PotenFYR-Studios/${r.name}`,
     description: r.description ?? "",
     stars: r.stargazers_count,
@@ -36,6 +33,7 @@ for (const r of repos) {
     defaultBranch: r.default_branch,
   };
 }
+if (!Object.keys(meta).length) throw Error("Empty public catalog");
 mkdirSync(join(ROOT, "src/data"), { recursive: true });
 writeFileSync(join(ROOT, "src/data/repos.json"), JSON.stringify(meta, null, 2));
 console.log("repos.json written:", Object.keys(meta).length, "repos");

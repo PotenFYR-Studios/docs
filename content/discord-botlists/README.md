@@ -8,13 +8,26 @@ The universal multi-botlist SDK for Discord bots: post server and shard stats to
 - **Fully typed** - strict TypeScript, generic event emitter, and autocomplete for every option.
 ## The idea
 Posting stats and handling every list's webhook format yourself means weeks of glue code. This SDK does it with no runtime dependencies and no framework lock-in.
-## Getting started
-1. `npm install @potenfyrstudios/discord-botlists` (or `bun add`, `pnpm add`).
-2. With a Discord client: pass `client` and the SDK reads `guilds.cache.size` and shard info automatically. Without a framework: pass `statsProvider` and compute stats yourself.
-3. Call `botlists.post()` on an interval or after each shard-ready event.
-4. For votes: start the built-in server and point each list's webhook URL at `https://your-domain:8080/discord-botlists/<list-id>`.
-## Where the detail lives
-The docs pages carry the full API reference (per-module), theme configuration for the webhook server, and webhook security (signature verification for every offending list plus example verification strategies).
+## Post a server count
+
+Install `@potenfyrstudios/discord-botlists` with npm, pnpm or Bun. Set `TOPGG_TOKEN` in the bot process environment.
+
+```js
+import { Botlists } from '@potenfyrstudios/discord-botlists'
+
+const lists = new Botlists({
+  tokens: { 'top.gg': process.env.TOPGG_TOKEN }
+})
+const report = await lists.postStats({ serverCount: 42 })
+console.log(report)
+```
+
+Replace 42 with the guild count across all shards. To collect counts automatically, pass a supported bot client or a `statsProvider` to the constructor. Call `startAutoPost()` for periodic updates after the bot is ready.
+
+## Receive votes
+
+Use the built-in server or mount an adapter. An Express route at `/votes/:list` receives Top.gg events at `/votes/top.gg`. Configure a separate secret per list and preserve the raw request body for verification. See the [SDK examples](https://github.com/PotenFYR-Studios/discord-botlists#readme) for Express and Fetch handlers.
+
 ## Works everywhere
 discord.js, Eris, Oceanic, or anything with a `guilds` cache - or no framework at all. Node 18+ or Bun 1.1+.
 ## Links

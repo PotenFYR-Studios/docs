@@ -1,0 +1,346 @@
+{
+  "$schema": "https://docs.potenfyr.in/docs.schema.json",
+  "category": "Discord & Web",
+  "pages": [
+    {
+      "slug": "overview",
+      "title": "Docs Hub",
+      "summary": "Search project guides and publish new documentation from a public studio repository.",
+      "blocks": [
+        {
+          "type": "source",
+          "text": "Authoring manual and JSON schemas",
+          "path": "USAGE.md"
+        },
+        {
+          "type": "heading",
+          "text": "Update a project"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Place the project icon in docs/assets/logo.png. Set the logo field in docs/docs.json to assets/logo.png.",
+            "Add pages to docs/docs.json and write separate summaries in docs/github.json and docs/website.json.",
+            "Publish the changes on the default branch. The next successful docs build updates the catalog for the website and GitHub profile."
+          ]
+        },
+        {
+          "type": "link",
+          "href": "https://docs.potenfyr.in/docs.schema.json",
+          "text": "View the JSON schema"
+        },
+        {
+          "type": "heading",
+          "text": "Architecture"
+        },
+        {
+          "type": "architecture",
+          "stages": [
+            "Public repository JSON",
+            "Schema validation and highlighting",
+            "Guides and catalog"
+          ]
+        },
+        {
+          "type": "source",
+          "path": "scripts/project-docs.ts",
+          "text": "Explore the implementation"
+        },
+        {
+          "type": "heading",
+          "text": "Configuration"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Setting",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "docs/docs.json",
+              "Define pages, sections and local PNG references."
+            ],
+            [
+              "docs/assets/logo.png",
+              "Supply a project icon for docs and the public catalog."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Build against sibling checkouts to preview changes before publication."
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "text": "bun run build:local\nbun run preview"
+        },
+        {
+          "type": "source",
+          "path": "public/docs.schema.json",
+          "text": "Configuration reference"
+        },
+        {
+          "type": "heading",
+          "text": "Verification"
+        },
+        {
+          "type": "details",
+          "title": "How do I check the result?",
+          "text": "Open the generated guide and follow its source links. Verify that the new heading also appears in search."
+        },
+        {
+          "type": "heading",
+          "text": "Workflows"
+        },
+        {
+          "type": "source",
+          "path": ".github/workflows/deploy.yml",
+          "text": "Deploy docs hub to GitHub Pages"
+        },
+        {
+          "type": "source",
+          "path": ".github/workflows/refresh-stars.yml",
+          "text": "Refresh public project guides and catalog"
+        }
+      ]
+    },
+    {
+      "slug": "operator-guide",
+      "title": "Publish a new project guide",
+      "summary": "Follow a first run, verify the result and diagnose a common failure in Docs Hub.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Before you start"
+        },
+        {
+          "type": "paragraph",
+          "text": "Place the public project and docs hub side by side. Read USAGE.md, then add docs/docs.json to the project. Give it one overview page and at least one task-specific page."
+        },
+        {
+          "type": "heading",
+          "text": "First run"
+        },
+        {
+          "type": "paragraph",
+          "text": "Run the commands below in the hub checkout. If a new public repository is absent from the metadata, refresh it with bun run sync first. The local build reads the checked-out working files and additional origin branches."
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "text": "bun install --frozen-lockfile\nbun run build:local\nbun run preview --host 127.0.0.1 --port 4173"
+        },
+        {
+          "type": "heading",
+          "text": "Check the result"
+        },
+        {
+          "type": "paragraph",
+          "text": "Open the preview at 127.0.0.1:4173. Search a heading, switch pages and follow a source link. Inspect the generated catalog entry and direct HTML route before publishing."
+        },
+        {
+          "type": "details",
+          "title": "A branch is missing from the picker",
+          "text": "Check the remote tracking ref, case of docs/docs.json, overview, required images and validation log. A branch with only a README or a tag does not create a selectable guide."
+        },
+        {
+          "type": "source",
+          "path": "public/docs.schema.json",
+          "text": "Configuration reference"
+        }
+      ]
+    },
+    {
+      "slug": "system-design",
+      "title": "Architecture and settings",
+      "summary": "Trace Docs Hub through its implementation and identify the settings that change the result.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "How the parts fit together"
+        },
+        {
+          "type": "architecture",
+          "stages": [
+            "Public discovery",
+            "Manifest validation",
+            "Typed blocks",
+            "Static pages and catalog"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The publisher builds one content bundle per project version. Additional branch guides come from commit snapshots. The default branch supplies cards. Branch-specific URLs isolate version assets. The reader keeps the current page when it also exists on the target branch and otherwise opens that branch's overview."
+        },
+        {
+          "type": "heading",
+          "text": "Settings and behavior"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Control",
+            "What to check"
+          ],
+          "rows": [
+            [
+              "docs.json",
+              "Use section headings for search and the desktop outline."
+            ],
+            [
+              "website.json",
+              "Supply the studio description and tags independently of the article."
+            ],
+            [
+              "github.json",
+              "Keep the profile summary within 110 characters."
+            ],
+            [
+              "assets/preview.png",
+              "Use a real PNG and remove private data from the capture."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Implementation map"
+        },
+        {
+          "type": "source",
+          "text": "Public repository discovery",
+          "path": "scripts/gen-meta.ts"
+        },
+        {
+          "type": "source",
+          "text": "Version and page assembly",
+          "path": "scripts/build-content.ts"
+        },
+        {
+          "type": "source",
+          "text": "Share pages and sitemap",
+          "path": "scripts/previews.ts"
+        },
+        {
+          "type": "source",
+          "text": "Reader components",
+          "path": "src/doc-blocks.tsx"
+        }
+      ]
+    },
+    {
+      "slug": "delivery-guide",
+      "title": "Tests and delivery",
+      "summary": "Run local checks and understand how changes to Docs Hub reach users.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Local checks"
+        },
+        {
+          "type": "paragraph",
+          "text": "Run from the repository root in a clean checkout with the project toolchain installed."
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "text": "bun run typecheck\nbun test scripts/project-docs.test.ts\nbun scripts/ssr-smoke.tsx"
+        },
+        {
+          "type": "paragraph",
+          "text": "Run the local build before the smoke check when content changes. The schema test compares the authoring manual with all three validators."
+        },
+        {
+          "type": "source",
+          "text": "Inspect the check or its implementation",
+          "path": "scripts/project-docs.test.ts"
+        },
+        {
+          "type": "heading",
+          "text": "Automation triggers"
+        },
+        {
+          "type": "paragraph",
+          "text": "The scheduled refresh calls the same deployment workflow as a main push. The builder reads the current public repositories, validates guides and produces one Pages artifact. Verify the catalog and direct guide routes after deployment."
+        },
+        {
+          "type": "source",
+          "text": "Deploy docs hub to GitHub Pages",
+          "path": ".github/workflows/deploy.yml"
+        },
+        {
+          "type": "paragraph",
+          "text": "Triggered by push (branches main) · workflow dispatch · workflow call."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Job",
+            "Requires",
+            "Selected steps or reusable workflow"
+          ],
+          "rows": [
+            [
+              "build",
+              "No prerequisite job",
+              "Check rendered pages / Generate 404.html (SPA deep-link redirector) / Upload artifact"
+            ],
+            [
+              "deploy",
+              "build",
+              "Deploy the Pages artifact"
+            ]
+          ]
+        },
+        {
+          "type": "source",
+          "text": "Refresh public project guides and catalog",
+          "path": ".github/workflows/refresh-stars.yml"
+        },
+        {
+          "type": "paragraph",
+          "text": "Triggered by 7,22,37,52 * * * * UTC · workflow dispatch."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Job",
+            "Requires",
+            "Selected steps or reusable workflow"
+          ],
+          "rows": [
+            [
+              "refresh",
+              "No prerequisite job",
+              "./.github/workflows/deploy.yml"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Inspect a run"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open Actions and match the branch and commit to the change you are checking.",
+            "Inspect the first failed job and its prerequisites. A skipped job may have a branch filter or a failed dependency.",
+            "For published artifacts, compare the revision and filename with the release or deployment record before distributing it."
+          ]
+        },
+        {
+          "type": "link",
+          "text": "View workflow runs",
+          "href": "https://github.com/PotenFYR-Studios/docs/actions"
+        },
+        {
+          "type": "link",
+          "text": "Browse release history",
+          "href": "https://github.com/PotenFYR-Studios/docs/releases"
+        }
+      ]
+    }
+  ],
+  "logo": "assets/logo.png"
+}

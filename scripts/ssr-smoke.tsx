@@ -12,7 +12,7 @@ import { ReposIndex } from "~/repos";
 import { NotFound } from "~/notfound";
 import { Deck } from "~/deck";
 import { Navbar, Footer } from "~/chrome";
-import { repoBySlug, registry } from "~/data/types";
+import { repoBySlug, registry, reposMeta } from "~/data/types";
 
 function Shell({ path, children }: { path: string; children: React.ReactNode }) {
   const router = { path, navigate: () => {} };
@@ -31,9 +31,6 @@ const cases: Array<[string, () => React.ReactElement]> = [
   ["Deck", () => <Shell path="/"><Deck /></Shell>],
 ];
 
-for (const r of ["authcore", "statfyr", "ojaj", "echoingdeaths", "minecraft-eggs", "database-eggs", "shell-eggs", "discord-botlists", "linkfyr", "hbs-tool", "vigilfyr", "fyrwall", "orbynode", "pteroops-mcp", "customdamagenumbers", "potenfyr-nest", "web"]) {
-  void r;
-}
 
 let ok = 0, fail = 0;
 for (const [name, fn] of cases) {
@@ -50,9 +47,10 @@ for (const [name, fn] of cases) {
 // data-layer sanity instead of full RepoDoc (which lazy-imports JSON chunks)
 for (const slug of registry.repos.map(r => r.slug)) {
   const repo = repoBySlug(slug);
-  if (!repo || !repo.pageList.length || !repo.default) { fail++; console.error(`✗ data(${slug}) incomplete entries`); continue; }
+  if (!Object.hasOwn(reposMeta, slug) || !repo || !repo.pageList.length || !repo.default) { fail++; console.error(`✗ data(${slug}) incomplete entries`); continue; }
   ok++;
 }
 console.log(`✓ data(${registry.repos.length} repos wired)`)
 
 console.log(`\nSSR smoke: ${ok} ok, ${fail} failed`);
+if (fail) process.exitCode = 1;

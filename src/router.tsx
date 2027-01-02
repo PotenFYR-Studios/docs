@@ -15,7 +15,7 @@ function normalize(h: string): string {
   if (p.startsWith("#")) p = p.slice(1);
   if (!p.startsWith("/")) p = "/" + p;
   // queries never belong to the route path; they stay in location.search
-  const q = p.indexOf("?");
+  const q = p.search(/[?#]/);
   if (q !== -1) p = p.slice(0, q);
   if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
   return p || "/";
@@ -24,16 +24,16 @@ function normalize(h: string): string {
 export function useRouter(): { path: string; navigate: (to: string, replace?: boolean) => void } {
   const [path, setPath] = React.useState(() => {
     const hash = normalize(window.location.hash);
-    if (hash !== "/") {
+    if (window.location.hash.startsWith("#/") && hash !== "/") {
       history.replaceState(null, "", hash);
       return hash;
     }
-    return normalize(window.location.pathname.replace(/\/docs(?=\/)/, "")) || "/";
+    return normalize(window.location.pathname.replace(/^\/docs(?=\/)/, "")) || "/";
   });
 
   React.useEffect(() => {
     const onPop = () => {
-      const pn = window.location.pathname.replace(/\/docs(?=\/)/, "");
+      const pn = window.location.pathname.replace(/^\/docs(?=\/)/, "");
       setPath(normalize((pn || "") + window.location.search + window.location.hash));
     };
     window.addEventListener("popstate", onPop);
@@ -72,17 +72,17 @@ export function Link({
   ...rest
 }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }) {
   const { navigate } = React.useContext(RouterCtx);
-  const href = to.startsWith("#") ? to : to;
+  const href = /^\/repo(s|\/[^?#]+)$/.test(to) && !to.endsWith("/") && !to.endsWith(".html") ? to + "/" : to;
   return (
     <a
       href={href}
       className={className}
       onClick={(e) => {
         onClick?.(e);
-        if (e.defaultPrevented) return;
+        if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         if (to.startsWith("#") && !to.startsWith("#/")) return; // plain anchor
         e.preventDefault();
-        navigate(to);
+        navigate(href);
       }}
       {...rest}
     >

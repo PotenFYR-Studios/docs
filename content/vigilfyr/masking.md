@@ -32,7 +32,7 @@ paths = ["**/config/**", "**/.env*"]
 action = "mask"
 severity = "high"
 ```
-Canonical pattern source: [`rules/patterns.toml`](../rules/patterns.toml).
+Canonical pattern source: [`rules/patterns.toml`](https://github.com/PotenFYR-Studios/VigilFYR/blob/master/rules/patterns.toml).
 Custom pattern families are added via [Extensions](extensions.md)
 (`patterns/*.toml` next to your `manifest.toml`).
 ## Interplay with other rules First match wins.

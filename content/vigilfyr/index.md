@@ -16,4 +16,4 @@ blocks Claude Code, Codex, Gemini CLI, Cursor, OpenCode, and Hermes from reading
 curl -fsSL https://raw.githubusercontent.com/PotenFYR-Studios/VigilFYR/master/install.sh | sh
 vigil setup
 ```
-> This content is also served by the [docs site](web/) built with Vite, React, TypeScript, Bun and Magic UI. Portable archives cover Linux (GNU/musl on x86_64, ARM64, ARMv7, RISC-V64), macOS (x86_64/ARM64), and Windows (x64/ARM64). Two installers are published on every release: the `curl`/PowerShell one-line installers and native installers (`.deb`, `.pkg`, and `.msi`).
+> This content is also served by the [docs site](/repo/vigilfyr/) built with Vite, React, TypeScript, Bun and Magic UI. Portable archives cover Linux (GNU/musl on x86_64, ARM64, ARMv7, RISC-V64), macOS (x86_64/ARM64), and Windows (x64/ARM64). Two installers are published on every release: the `curl`/PowerShell one-line installers and native installers (`.deb`, `.pkg`, and `.msi`).

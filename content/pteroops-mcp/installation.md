@@ -147,7 +147,7 @@ Or do it manually into any prefix:
 npm install --omit=dev --prefix /opt/pteroops \ https://github.com/PotenFYR-Studios/PteroOps-MCP/releases/download/v0.1.0/pteroops-mcp-0.1.0.tgz
 node /opt/pteroops/node_modules/pteroops-mcp/dist/index.js --version
 ```
-Release tarballs are produced by [`.github/workflows/release.yml`](../.github/workflows/release.yml),
+Release tarballs are produced by [`.github/workflows/release.yml`](https://github.com/PotenFYR-Studios/PteroOps-MCP/blob/main/.github/workflows/release.yml),
 which runs every quality gate before attaching the tarball and (when an `NPM_TOKEN` secret is
 configured) publishing to npm. ---
 ## D. Build from source
@@ -284,8 +284,8 @@ Finish by removing the `pteroops` entry from your AI app's MCP config and deleti
 your panel (Account → API Credentials).
 ## Remote access (TLS reverse proxy) `--transport http` enforces `Authorization:
 Bearer <PTERO_HTTP_TOKEN>` on non-loopback binds, but
-it speaks plain HTTP, put TLS in front: - nginx: [`deploy/nginx.conf.example`](../deploy/nginx.conf.example) (SSE-safe buffering off for `/mcp`)
-- Caddy: [`deploy/Caddyfile.example`](../deploy/Caddyfile.example) (automatic certificates) Then point clients at `https://your-host/mcp` with the bearer token; the console is at `/ui`
+it speaks plain HTTP, put TLS in front: - nginx: [`deploy/nginx.conf.example`](https://github.com/PotenFYR-Studios/PteroOps-MCP/blob/main/deploy/nginx.conf.example) (SSE-safe buffering off for `/mcp`)
+- Caddy: [`deploy/Caddyfile.example`](https://github.com/PotenFYR-Studios/PteroOps-MCP/blob/main/deploy/Caddyfile.example) (automatic certificates) Then point clients at `https://your-host/mcp` with the bearer token; the console is at `/ui`
 (append `?token=…` once). See [integrations.md](integrations.md) for each client's syntax.
 ## Security notes
 - Piping a remote script into a shell deserves suspicion, read it first: `curl -fsSL …/scripts/install.sh | less`. Both scripts are short, use no `sudo` unless you opt in with `PTEROOPS_INSTALL_NODE=1`/`-InstallNode`, and only write inside your prefix/bin directories plus a clearly marked PATH line they remove on uninstall.

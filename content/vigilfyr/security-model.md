@@ -37,7 +37,7 @@ Rationale: - Vigil sits in the critical path of every agent tool call. A guard t
 
 First matching rule wins; file order is priority; no match allows (rule `default`). In audit mode every `deny` demotes to `warn`.
 ## Known limitations
-- **Rule matching is pattern-based.** Globs and regexes can be evaded by exotic path encodings or command obfuscation. The exec rules accept known false negatives (e.g. `rm --help /`) and some read-overblocking (`sudo cat /etc/passwd` matches the sudo-write rule) - documented trade-offs in [`rules/core.toml`](../rules/core.toml).
+- **Rule matching is pattern-based.** Globs and regexes can be evaded by exotic path encodings or command obfuscation. The exec rules accept known false negatives (e.g. `rm --help /`) and some read-overblocking (`sudo cat /etc/passwd` matches the sudo-write rule) - documented trade-offs in [`rules/core.toml`](https://github.com/PotenFYR-Studios/VigilFYR/blob/master/rules/core.toml).
 - **Masking is best-effort content filtering**, not a DLP product. Novel secret formats not covered by the six pattern families pass through; custom patterns and extensions narrow the gap.
 - **`net` scope is command-line level** (e.g. metadata endpoint hosts, curl-pipe-shell), not a firewall. It does not intercept arbitrary network syscalls.
 - **Agent coverage is only as good as hook support.** A future agent without hooks gets audit + shim, which record and wrap but cannot block mid-flight.

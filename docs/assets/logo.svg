@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="base" x2=".35" y2="1"><stop stop-color="#4fa8ff" stop-opacity=".24"/><stop offset="1" stop-color="#4fa8ff" stop-opacity=".035"/></linearGradient>
+    <linearGradient id="face" x2=".55" y2="1"><stop stop-color="white"/><stop offset=".42" stop-color="#4fa8ff"/><stop offset="1" stop-color="#4fa8ff" stop-opacity=".76"/></linearGradient>
+    <linearGradient id="edge" x2=".8" y2="1"><stop stop-color="#4fa8ff"/><stop offset=".9" stop-color="#4fa8ff" stop-opacity=".18"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="98" height="98" rx="23" fill="#090f20"/>
+  <rect x="1" y="1" width="98" height="98" rx="23" fill="url(#base)" stroke="url(#edge)" stroke-width="1.6"/>
+  <g transform="translate(6 6) scale(.88)">
+    <path fill="url(#face)" d="M10 22 46 33V86L10 74ZM54 33 90 22V74L54 86Z"/>
+    <path fill="#4fa8ff" d="M18 12 50 21 82 12V20L50 29 18 20ZM54 33 90 22 54 86Z"/>
+    <path fill="#091125" d="M20 37 39 43V51L20 45ZM20 52 35 57V65L20 60ZM63 39 81 33V54L72 51 63 60Z"/>
+  </g>
+</svg>

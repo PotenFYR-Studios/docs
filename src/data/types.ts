@@ -16,9 +16,17 @@ export type Block =
   | { t: 6; html: string }
   | { t: 7; src: string; alt: string }
   | { t: 8 }
-  | { t: 9; html: string };
+  | { t: 9; html: string }
+  | { t: 10; stages: string[] }
+  | { t: 11; title: string; text: string }
+  | { t: 12; href: string; path: string; text: string };
 
 export type RepoEntry = {
+  branch: string;
+  parent?: string;
+  logo?: string;
+  cover?: string;
+  gallery?: string[];
   slug: string;
   label: string;
   description: string;
@@ -37,6 +45,7 @@ export type Registry = {
   categories: string[];
   categoryPitch: Record<string, string>;
   repos: RepoEntry[];
+  branches: RepoEntry[];
   stats: { repos: number; pages: number };
 };
 export type RepoMeta = { name: string; label: string; repo: string; description: string; stars: number; language: string; topics: string[]; pushedAt: string | null; defaultBranch: string };
@@ -45,7 +54,7 @@ export type LoadedPage = { path: string; overview: boolean; title: string; headi
 export const registry = registryRaw as unknown as Registry;
 export const reposMeta = reposRaw as unknown as Record<string, RepoMeta>;
 export function repoBySlug(slug: string): RepoEntry | undefined {
-  return registry.repos.find((r) => r.slug === slug);
+  return registry.repos.find((r) => r.slug === slug) ?? registry.branches.find(r => r.slug === slug);
 }
 
 export async function loadRepoContent(slug: string): Promise<{ slug: string; pages: LoadedPage[] }> {

@@ -1,228 +1,104 @@
-/*
- * home.tsx-docs.potenfyr.in landing: hero (Meteors + OrbitingCircles +
- * AuroraText + TypingAnimation), org stats with NumberTicker, category
- * bento, full repo grid with MagicCard + BorderBeam, marquee footer.
- */
 import * as React from "react";
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  BookOpen,
-  Boxes,
-  Flame,
-  Gamepad2,
-  ShieldCheck,
-  Star,
-  TerminalSquare,
-  MessagesSquare,
-  Wrench,
-} from "lucide-react";
-import { GithubMark } from "~/lib/icons";
-import { Link } from "./router";
+import { ArrowRight, Boxes, Gamepad2, MessagesSquare, Search, ShieldCheck, LayoutGrid, FileText, BookOpen } from "lucide-react";
+import { Link, RouterCtx } from "./router";
+import { BorderBeam, MagicCard } from "./magicui";
+import { ProjectIcon } from "./project-icon";
 import { registry } from "~/data/types";
-import { AuroraText, BlurFade, BorderBeam, FlickeringGrid, MagicCard, Marquee, NumberTicker, ShimmerButton, TypingAnimation, AnimatedShinyText, ScrollProgress } from "./magicui";
-import { RogLogo } from "./rog-logo";
-import { cn } from "~/lib/utils";
-import { useAppStore } from "./app-store";
 
-const CATEGORY_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
-  "Minecraft Tooling": Gamepad2,
-  "Hosting Eggs": Boxes,
-  "Security & APIs": ShieldCheck,
-  "Discord & Web": MessagesSquare,
-};
+const categories = [
+  { icon: Gamepad2, color: "#77d6bf" },
+  { icon: Boxes, color: "#81bfff" },
+  { icon: ShieldCheck, color: "#c3a6ff" },
+  { icon: MessagesSquare, color: "#f8b77d" },
+];
 
-export function Home(): React.ReactElement {
-  const repos = registry.repos;
-  const totalStars = repos.reduce((a, r) => a + (r.stars ?? 0), 0);
+export function Home() {
+  const { navigate } = React.useContext(RouterCtx);
+  const input = React.useRef<HTMLInputElement>(null);
+  React.useEffect(() => {
+    const focusSearch = (event: KeyboardEvent) => {
+      if (event.key === "/" && !event.ctrlKey && !event.metaKey && !(event.target instanceof HTMLInputElement)) {
+        event.preventDefault();
+        input.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", focusSearch);
+    return () => window.removeEventListener("keydown", focusSearch);
+  }, []);
+  const [query, setQuery] = React.useState("");
+  const [category, setCategory] = React.useState("");
+  const terms = query.trim().toLowerCase().split(/\s+/);
+  const matches = (text: string) => terms.every(term => text.toLowerCase().includes(term));
+  const results = registry.repos.flatMap(repo => {
+    if (category && category !== repo.category) return [];
+    const root = `/repo/${repo.slug}`;
+    const project = matches([repo.label, repo.description, repo.blurb, ...repo.topics].join(" "));
+    const titleMatches = (title: string) => Number(matches(repo.label + " " + title));
+    const pages = query.trim() ? repo.pageList
+      .filter(p => p.path !== repo.default && matches([repo.label, p.title, ...p.headings.map(h => h.text)].join(" ")))
+      .sort((a, b) => titleMatches(b.title) - titleMatches(a.title)) : [];
+    if (!project && !pages.length) return [];
+    return [{ repo, pages, root, first: project ? root : root + "/" + pages[0]!.path }];
+  });
+
   return (
-    <main className="relative">
-      <ScrollProgress />
+    <main>
+      <section className="guide-banner docs-home">
+        <div className="relative mx-auto max-w-[1336px] px-5 pt-32 pb-10 sm:px-10 md:pt-32 md:pb-14">
+          <div className="relative z-10 md:w-[53%]">
+            <p className="flex items-center gap-2 text-sm font-medium text-rog-glow"><BookOpen size={17}/> PotenFYR Studios</p>
+            <h1 className="mt-4 text-[clamp(2rem,10vw,4.25rem)] md:text-[clamp(2rem,5.2vw,4.25rem)] leading-none font-semibold tracking-[-.055em] text-white">Documentation<span className="text-rog-sky">.</span></h1>
+            <p className="mt-4 text-base leading-7 text-slate-200">Setup guides, configuration and API references for {registry.stats.repos} projects.</p>
+            <form role="search" onSubmit={e => { e.preventDefault(); if (results[0]) navigate(results[0].first); }}
+              className="relative mt-7 flex max-w-xl items-center gap-3 rounded-xl border border-[#414f70] bg-[#11152c]/95 px-4 shadow-xl focus-within:ring-2 focus-within:ring-rog-glow">
+              <BorderBeam size={110} duration={9} className="motion-reduce:hidden" />
+              <Search size={20} className="shrink-0 text-rog-glow" />
+              <input ref={input} type="search" aria-keyshortcuts="/" aria-label="Search projects, guides and sections" value={query} onChange={e => setQuery(e.target.value)}
+                placeholder={`Search ${registry.stats.pages} pages…`} className="h-14 min-w-0 flex-1 bg-transparent outline-none placeholder:text-rog-dim"/>
+              {query ? <button disabled={!results.length} className="text-sm text-rog-frost disabled:opacity-40">Open ↵</button> :
+                <kbd className="hidden sm:block rounded-md border border-white/15 bg-white/5 px-2 text-sm leading-6 text-rog-dim">/</kbd>}
+            </form>
+          </div>
 
-      {/* ============ HERO ============ */}
-      <section className="relative overflow-hidden pb-16 pt-32 sm:pt-36">
-        <FlickeringGrid opacity={0.6} />
-        <div className="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-rog-void via-transparent to-transparent" aria-hidden />
-
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-          {/* hero logo with a soft breathing ring */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.88 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
-            className="relative mx-auto mb-9 h-44 w-44 sm:h-56 sm:w-56"
-          >
-            <div className="pp-glow-ring absolute inset-6 rounded-full" aria-hidden />
-            <div className="absolute inset-10 grid place-items-center rounded-full bg-gradient-to-br from-rog-sky/[0.14] to-transparent">
-              <RogLogo size={86} glow />
-            </div>
-          </motion.div>
-
-          <BlurFade className="text-center" delay={0.1}>
-            <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-rog-line bg-rog-panel/60 px-3.5 py-1.5 text-[12.5px] text-rog-dim backdrop-blur">
-              <AnimatedShinyText>{registry.stats.repos} open-source projects · one documentation hub</AnimatedShinyText>
-            </div>
-          </BlurFade>
-
-          <BlurFade delay={0.18} className="text-center">
-            <h1 className="text-balance text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-6xl md:text-7xl">
-              Every repo.
-              <br />
-              <AuroraText>One docs engine.</AuroraText>
-            </h1>
-          </BlurFade>
-
-          <BlurFade delay={0.3} className="mx-auto mt-6 max-w-2xl text-center text-base leading-relaxed text-rog-dim sm:text-lg">
-            <p>
-              Hosting eggs, AuthCore & Statfyr, FYRwall,
-              Vigil, OrbyNode and the rest of the fleet, documented in one place
-              with a consistent dark, sky-blue experience.
-            </p>
-          </BlurFade>
-
-          <BlurFade delay={0.42} className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <ShimmerButton onClick={() => {}}>
-              <BookOpen className="h-4 w-4" /> Browse the docs
-            </ShimmerButton>
-            <a
-              href="https://github.com/PotenFYR-Studios"
-              target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-rog-line bg-rog-panel/70 px-6 py-3 text-sm font-semibold text-rog-frost/90 transition-all hover:border-rog-sky/60 hover:shadow-[0_0_18px_rgba(79,163,236,0.2)]"
-            >
-              <GithubMark className="h-4 w-4" /> GitHub org
-            </a>
-          </BlurFade>
-
-          <BlurFade delay={0.5} className="mt-8 text-center font-mono text-[13px] text-rog-dim">
-            <TypingAnimation text="docs.potenfyr.in - every repo, every page, one place." />
-          </BlurFade>
-
-          {/* stats strip */}
-          <BlurFade delay={0.56} className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
-            {[
-              { label: "repos", value: registry.stats.repos, icon: Boxes },
-              { label: "doc pages", value: registry.stats.pages, icon: BookOpen },
-              { label: "stars", value: totalStars, icon: Star },
-              { label: "categories", value: 4, icon: Flame },
-            ].map((s, i) => (
-              <div key={i} className="rounded-2xl border border-rog-line bg-rog-panel/50 px-4 py-5 text-center backdrop-blur">
-                <div className="flex items-center justify-center gap-2 text-2xl font-bold text-rog-ghost">
-                  <NumberTicker value={s.value} />
-                </div>
-                <div className="mt-1 text-[11.5px] font-medium uppercase tracking-wider text-rog-dim">{s.label}</div>
-              </div>
-            ))}
-          </BlurFade>
         </div>
       </section>
-
-      {/* ============ MARQUEE ============ */}
-      <section className="relative border-y border-rog-line/60 bg-rog-panel/25 py-4">
-        <Marquee duration={52}>
-          {repos.map((r) => (
-            <span key={r.slug} className="mx-4 inline-flex items-center gap-2 text-[13px] font-medium text-rog-dim">
-              <span className="h-1.5 w-1.5 rounded-full bg-rog-sky" />
-              {r.label}
-            </span>
-          ))}
-        </Marquee>
-      </section>
-
-      {/* ============ CATEGORY BENTO ============ */}
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <BlurFade>
-          <h2 className="mb-1.5 text-2xl font-bold tracking-tight text-rog-ghost sm:text-3xl">Browse by category</h2>
-          <p className="mb-9 text-[14.5px] text-rog-dim">{`Four categories, one for every part of the fleet.`}</p>
-        </BlurFade>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {registry.categories.map((cat, i) => {
-            const Icon = CATEGORY_ICON[cat] ?? Wrench;
-            const list = repos.filter((r) => r.category === cat);
-            return (
-              <BlurFade key={cat} delay={i * 0.08}>
-                <MagicCard className="h-full rounded-2xl">
-                  <Link
-                    to={`/repos?cat=${encodeURIComponent(cat)}`}
-                    className="block h-full rounded-2xl border border-rog-line bg-rog-deep/60 p-5 transition-colors hover:border-rog-sky/40"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="grid h-10 w-10 place-items-center rounded-xl border border-rog-line bg-rog-panel text-rog-sky">
-                        {React.createElement(Icon, { className: "h-5 w-5" })}
-                      </span>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-rog-dim">{list.length} repos</span>
-                    </div>
-                    <div className="mt-4 text-[15.5px] font-bold text-rog-ghost">{cat}</div>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-rog-dim">{registry.categoryPitch[cat]}</p>
-                  </Link>
-                </MagicCard>
-              </BlurFade>
-            );
+      <div className="mx-auto max-w-[1336px] px-5 pb-20 sm:px-10">
+        <nav aria-label="Project categories" className="flex flex-wrap items-center justify-between gap-1 border-b border-rog-line py-4 sm:justify-start md:gap-3 md:py-6">
+          <select aria-label="Project category" className="max-w-[58%] rounded-lg border border-rog-line bg-rog-deep px-2 py-2 text-sm sm:hidden" value={category} onChange={e => setCategory(e.target.value)}>
+            <option value="">All projects</option>
+            {registry.categories.map(c => <option key={c}>{c}</option>)}
+          </select>
+          <Link to="/repos" className="flex items-center gap-2 text-sm text-rog-glow sm:hidden">Previews <ArrowRight size={15}/></Link>
+          {["", ...registry.categories].map((c,i) => {
+            const Icon = categories[i-1]?.icon ?? LayoutGrid;
+            return <button key={c} onClick={() => setCategory(c)} aria-pressed={category === c}
+              className="hidden items-center gap-2 rounded-lg px-2 sm:flex py-2 text-xs font-medium text-rog-dim transition-colors hover:bg-rog-panel aria-pressed:bg-[#1b3051] aria-pressed:text-[#aedaff] sm:px-3 sm:text-sm">
+              <Icon size={16} color={categories[i-1]?.color}/>{c || "All projects"}
+            </button>;
           })}
-        </div>
-      </section>
-
-      {/* ============ FULL REPO GRID ============ */}
-      <section id="repos" className="relative mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-        <BlurFade>
-          <h2 className="mb-1.5 text-2xl font-bold tracking-tight text-rog-ghost sm:text-3xl">Every repo, every page</h2>
-          <p className="mb-9 text-[14.5px] text-rog-dim">Straight into each repo's docs, overview page first.</p>
-        </BlurFade>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {repos.map((r, i) => (
-            <BlurFade key={r.slug} delay={(i % 3) * 0.07}>
-              <MagicCard className="h-full rounded-2xl" glowColor="#4fa3ec">
-                <Link
-                  to={`/repo/${r.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-rog-line bg-rog-panel/40 p-5 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-rog-sky/40 hover:shadow-[0_10px_40px_-12px_rgba(79,163,236,0.28)]"
-                >
-                  <BorderBeam size={70} duration={9 + (i % 5) * 2} delay={(i % 4) * 1.3} />
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <div className="truncate text-[15.5px] font-bold text-rog-ghost group-hover:text-rog-frost">{r.label}</div>
-                      <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-rog-sky/80">{r.category}</div>
-                    </div>
-                    <span className="flex shrink-0 items-center gap-1 rounded-full border border-rog-line px-2 py-0.5 text-[11.5px] text-rog-dim">
-                      <Star className="h-3 w-3 text-rog-sky" /> {r.stars}
-                    </span>
-                  </div>
-                  <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-rog-dim">{r.blurb || r.description}</p>
-                  <div className="mt-auto flex items-center justify-between pt-4 text-[11.5px] text-rog-dim">
-                    <span className="inline-flex items-center gap-1.5">
-                      <BookOpen className="h-3.5 w-3.5 text-rog-sky/80" />
-                      {r.pageList.length} page{r.pageList.length === 1 ? "" : "s"}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-rog-frost/80 transition-transform group-hover:translate-x-1">
-                      read <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-                </Link>
-              </MagicCard>
-            </BlurFade>
+        </nav>
+        <p role="status" className="sr-only">{results.length} matching projects</p>
+        {!results.length && <p className="py-12">No matching guides. <button className="text-rog-glow underline" onClick={() => { setQuery(""); setCategory(""); }}>Clear filters</button></p>}
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {results.map(({ repo, pages, root }) => (
+            <MagicCard key={repo.slug} className="group flex flex-col rounded-2xl border border-rog-line bg-rog-black transition-colors hover:border-rog-sky/60 focus-within:border-rog-sky">
+              <Link to={root} className="relative flex flex-1 flex-col gap-4 p-5 focus-visible:-outline-offset-4">
+                <div className="flex items-center gap-3">
+                  <ProjectIcon repo={repo} />
+                  <h2 className="min-w-0 text-[17px] font-semibold tracking-tight text-rog-ghost [overflow-wrap:anywhere]">{repo.label}</h2>
+                  <ArrowRight size={17} className="ml-auto shrink-0 text-rog-dim transition-transform group-hover:translate-x-1 group-hover:text-rog-glow"/>
+                </div>
+                <p className="line-clamp-2 text-sm leading-[1.6] text-rog-dim">{repo.blurb || repo.description}</p>
+                <div className="mt-auto flex items-center gap-2 text-xs text-rog-dim">
+                  <FileText size={14}/>{repo.pageList.length} {repo.pageList.length === 1 ? "page" : "pages"}
+                  <span className="ml-auto">{repo.category}</span>
+                </div>
+              </Link>
+              {pages.map(p => <Link className="relative border-t border-rog-line px-5 py-3 text-sm text-rog-glow hover:underline" key={p.path} to={root + "/" + p.path}>{p.title}</Link>)}
+            </MagicCard>
           ))}
         </div>
-      </section>
-
-      {/* ============ CLOSING ============ */}
-      <section className="relative border-t border-rog-line/60 py-20">
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center px-4 text-center sm:px-6">
-          <BlurFade className="flex flex-col items-center">
-            <RogLogo size={44} glow />
-            <h3 className="mt-6 text-xl font-bold text-rog-ghost">Documentation that stays current.</h3>
-            <p className="mt-3 max-w-md text-[13.5px] leading-relaxed text-rog-dim">
-              Pages here are rebuilt from each repository's README and docs on every sync, so what
-              you read matches what ships.
-            </p>
-          </BlurFade>
-          <BlurFade delay={0.12} className="mt-8 flex flex-col items-center">
-            <Link
-              to="/repos"
-              className="inline-flex items-center gap-2 rounded-full border border-rog-line bg-rog-panel/70 px-6 py-3 text-sm font-semibold text-rog-frost/90 transition-all hover:border-rog-sky/60 hover:shadow-[0_0_18px_rgba(79,163,236,0.2)]"
-            >
-              Browse all repos <ArrowRight className="h-4 w-4" />
-            </Link>
-          </BlurFade>
-        </div>
-      </section>
+      </div>
     </main>
   );
 }

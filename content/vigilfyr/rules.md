@@ -165,6 +165,6 @@ visible without blocking normal Git workflows. Representative groups:
 | `deny-net-metadata-services` | `169.254.169.254`, `metadata.google.internal` | deny / critical |
 | `warn-net-curl-pipe-shell` | `curl … \| sh` | warn / high |
 
-Canonical source: [`rules/core.toml`](../rules/core.toml). Run `vigil rules list`
+Canonical source: [`rules/core.toml`](https://github.com/PotenFYR-Studios/VigilFYR/blob/master/rules/core.toml). Run `vigil rules list`
 for the exact merged policy. Remote feed rules arrive via sync and appear in the
 same list.

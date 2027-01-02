@@ -4,9 +4,8 @@
  * sticky key-value chips and wide tables. No markdown output is rendered.
  */
 import * as React from "react";
-import { useInView } from "framer-motion";
 import {
-  AlertTriangle, Check, ChevronRight, CircleDot, Copy, Info, Lightbulb,
+  Monitor, Server, Layers, ArrowRight, FileCode2, ArrowUpRight, AlertTriangle, Check, ChevronRight, CircleDot, Copy, Info, Lightbulb,
 } from "lucide-react";
 import type { Block } from "~/data/types";
 import { cn } from "~/lib/utils";
@@ -20,27 +19,29 @@ function Inline({ html, className }: { html: string; className?: string }) {
 
 function CodeCard({ block }: { block: Extract<Block, { t: 4 }> }) {
   const ref = React.useRef<HTMLDivElement>(null);
-  const [ok, setOk] = React.useState(false);
+  const [status, setStatus] = React.useState("Copy");
+  const [wrap, setWrap] = React.useState(false);
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(ref.current?.querySelector("code")?.innerText ?? "");
-      setOk(true);
-      setTimeout(() => setOk(false), 1400);
-    } catch { /* ignore */ }
+      await navigator.clipboard.writeText(ref.current?.querySelector("code")?.textContent ?? "");
+      setStatus("Copied");
+    } catch { setStatus("Select to copy"); }
+    setTimeout(() => setStatus("Copy"), 1800);
   };
   return (
-    <div className="group relative my-6 overflow-hidden rounded-2xl border border-rog-line bg-[#0b0e17] shadow-[0_8px_40px_-16px_rgba(79,163,236,0.25)]">
+    <div className="group relative my-4 overflow-hidden rounded-xl border border-rog-line bg-[#0e1320]">
       <div className="flex items-center justify-between border-b border-rog-line/70 bg-rog-deep/70 px-4 py-2">
         <span className="flex items-center gap-2">
           <span className={cn("h-2 w-2 rounded-full bg-rog-sky/80", block.lang !== "text" && "shadow-[0_0_8px_rgba(79,163,236,0.8)]")} />
           <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-rog-dim">{block.lang}</span>
         </span>
-        <button onClick={copy} className="flex items-center gap-1.5 rounded-lg border border-rog-line px-2.5 py-1 text-[11px] text-rog-dim transition-colors hover:border-rog-sky/50 hover:text-rog-frost">
-          {ok ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
-          {ok ? "copied" : "copy"}
+        <button className="ml-auto mr-3 text-xs text-rog-glow" aria-pressed={wrap} onClick={() => setWrap(!wrap)}>{wrap ? "Unwrap" : "Wrap"}</button>
+        <button aria-live="polite" onClick={copy} className="flex items-center gap-1.5 rounded-lg border border-rog-line px-2.5 py-1 text-[11px] text-rog-dim transition-colors hover:border-rog-sky/50 hover:text-rog-frost">
+          {status === "Copied" ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+          {status}
         </button>
       </div>
-      <div ref={ref} className="overflow-x-auto p-4 text-[13px] leading-relaxed" dangerouslySetInnerHTML={{ __html: block.html }} />
+      <div ref={ref} data-wrap={wrap} className="overflow-x-auto p-4 text-[13px] leading-relaxed" dangerouslySetInnerHTML={{ __html: block.html }} />
     </div>
   );
 }
@@ -95,13 +96,13 @@ function TableBlock({ block }: { block: Extract<Block, { t: 5 }> }) {
   }
   return (
     <div className="pp-table-wrap my-6 overflow-hidden rounded-2xl border border-rog-line">
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" role="region" aria-label={block.head.join(", ") || "Table"} tabIndex={0}>
         <table className="w-full text-[13.5px]">
           {block.head.length > 0 && (
             <thead>
               <tr className="bg-rog-deep">
                 {block.head.map((h, i) => (
-                  <th key={i} className="whitespace-nowrap px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-rog-sky">{h}</th>
+                  <th scope="col" key={i} className="whitespace-nowrap px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-rog-sky">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -136,22 +137,20 @@ function SectionHeading({ block }: { block: Extract<Block, { t: 1 }> }) {
   if (block.level === 1) {
     return <h1 className="mb-6 mt-2 text-3xl font-extrabold tracking-tight text-rog-ghost">{block.text}</h1>;
   }
-  const size = block.level === 2 ? "text-[1.6rem]" : block.level === 3 ? "text-[1.25rem]" : "text-[1.05rem]";
+  const size = block.level === 2 ? "text-[1.35rem]" : block.level === 3 ? "text-[1.25rem]" : "text-[1.05rem]";
   return (
     <h2
       id={block.id}
       data-doc-heading
       className={cn(
-        "group relative mt-12 scroll-mt-28 first:mt-6",
+        "group relative mt-9 scroll-mt-28 first:mt-6",
         size,
         "font-bold tracking-tight text-rog-ghost"
       )}
     >
-      <span className="absolute -left-4 top-1/2 hidden h-2 w-2 -translate-y-1/2 rounded-full bg-rog-sky/60 lg:block" aria-hidden />
-      <a href={`#${block.id}`} onClick={(e) => e.preventDefault()} className="outline-none">
+      <a href={`#${block.id}`}>
         {block.text}
       </a>
-      <span className="absolute bottom-0 left-0 -mb-1 h-[2px] w-12 rounded-full bg-gradient-to-r from-rog-sky to-transparent" aria-hidden />
     </h2>
   );
 }
@@ -168,6 +167,26 @@ function BlockNode({ block, i }: { block: Block; i: number }) {
     case 6: return <Callout key={i} block={block} />;
     case 7: return <ImageBlock key={i} block={block} />;
     case 8: return <hr key={i} className="my-10 border-rog-line/70" />;
+    case 10: return (
+      <ol aria-label="Architecture" className="flow" data-long={block.stages.length > 4}>
+        {block.stages.map((stage, index) => {
+          const Icon = index === 0 ? Monitor : index === block.stages.length - 1 ? Layers : Server;
+          return <li key={index}>
+            <span className="flow-icon"><Icon size={24} aria-hidden /></span>
+            <span>{stage}</span>
+            {index < block.stages.length-1 && <span className="flow-edge" aria-hidden><ArrowRight size={16}/></span>}
+          </li>;
+        })}
+      </ol>
+    );
+    case 11: return <details className="my-3 rounded-xl border border-rog-line bg-rog-black px-4 py-3 text-sm">
+      <summary className="cursor-pointer font-medium text-rog-frost">{block.title}</summary>
+      <p className="mt-3 whitespace-pre-line leading-6 text-rog-dim">{block.text}</p>
+    </details>;
+    case 12: return <a href={block.href} className="source-link">
+      <FileCode2 className="shrink-0" size={19}/><span className="min-w-0">{block.text}<code>{block.path}</code></span>
+      <ArrowUpRight className="shrink-0" size={16}/>
+    </a>;
     case 9: return <Cardish key={i} html={block.html} />;
     default: return null;
   }
@@ -182,14 +201,14 @@ function Cardish({ html }: { html: string }) {
 /** dominated by reading-time estimate + progress */
 export function DocBlocks({ blocks, suppressTitle }: { blocks: Block[]; suppressTitle?: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true });
-  void inView;
+
   // On overview pages the reader header already shows the repo name; drop a
   // leading H1 that would duplicate it.
   let start = 0;
   if (suppressTitle) {
     while (start < blocks.length) {
       const b = blocks[start]!;
+      if (b.t === 8) { start++; continue; }
       const norm = (v: string) => v.replace(/[*_`]/g, "").trim().toLowerCase();
       if (b.t === 1 && b.level === 1 && norm(b.text) === norm(suppressTitle)) {
         start += 1;

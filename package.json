@@ -8,8 +8,9 @@
     "sync": "bun run scripts/gen-meta.ts",
     "build:content": "bun run scripts/build-content.ts",
     "dev": "vite",
-    "build": "bun run sync && bun run build:content && vite build",
-    "build:offline": "bun run build:content && vite build",
+    "build": "bun run sync && bun scripts/build-content.ts --public && vite build && bun scripts/previews.ts",
+    "build:local": "bun scripts/build-content.ts --local && vite build && bun scripts/previews.ts",
+    "build:offline": "bun run build:content && vite build && bun scripts/previews.ts",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
@@ -32,8 +33,10 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "ajv": "8",
     "happy-dom": "^20.14.5",
     "playwright": "1.49.1",
+    "sharp": "0.34.5",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.0",
     "vite": "^8.3.4"
