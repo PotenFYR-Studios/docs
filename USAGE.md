@@ -1,6 +1,6 @@
 # Publishing project guides for PotenFYR
 
-Give this guide to the person or AI maintaining a public project. Work in **the project repository**, on the branch whose behavior you are documenting. The docs hub reads structured JSON and renders HTML. This file is the authoring manual. A Markdown file in the project's `docs/` directory does not create a new guide.
+Give this guide to the person or AI maintaining a public project. Work in **the project repository**, on the branch whose behavior you are documenting. The docs hub reads the `docs/` directory of every public PotenFYR-Studios repository and renders HTML. Structured guides live in `docs/docs.json`; additional Markdown files under `docs/` (including subfolders) are discovered automatically and rendered as pages. The legacy `content/` mirror in the hub has been removed, so the repository's own `docs/` directory is the single source of truth.
 
 ## Instructions for an AI author
 
@@ -20,6 +20,9 @@ your-project/
     ├── docs.json
     ├── website.json
     ├── github.json
+    ├── guide.md                # optional Markdown page, discovered automatically
+    ├── reference/
+    │   └── api.md              # optional nested Markdown page
     └── assets/
         ├── logo.svg
         ├── logo.png
@@ -30,7 +33,8 @@ your-project/
 
 | File | Where it appears |
 | --- | --- |
-| `docs.json` | Required for new JSON guides. Supplies the category, sidebar, page text, headings, references and optional image paths. |
+| `docs.json` | Main JSON guide manifest. Supplies the category, sidebar, page text, headings, references and optional image paths. |
+| `docs/**/*.md` | Every Markdown file under `docs/` is parsed into an additional page. The slug comes from the relative path, the title from the first `#` heading and the summary from the first paragraph. |
 | `website.json` | Optional branch-specific project card copy, tags, category and featured preference. |
 | `github.json` | Optional branch-specific summary and category for the organization profile table. |
 | `assets/logo.png` | Shared project icon in docs, website and profile. Link the same file from your repository README. |
@@ -39,7 +43,7 @@ your-project/
 | `assets/detail.png` | Second walkthrough frame. Supply the first frame as well. |
 | `assets/walkthrough.gif` | Optional README animation, generated separately from the two stills. |
 
-Only `docs/docs.json` is needed to start. Explicitly referencing an image makes that file required. A repository needs to be public, owned by PotenFYR-Studios and a non-fork for automatic discovery. The profile and studio project directory exclude `.github` itself.
+`docs/docs.json` is needed for structured pages and the repository category; a repository that only has Markdown files under `docs/` is still published with a default category. Explicitly referencing an image makes that file required. A repository needs to be public, owned by PotenFYR-Studios and a non-fork for automatic discovery. The profile and studio project directory exclude `.github` itself. Every Markdown page keeps its headings, lists, code blocks, quotes, tables and links; `docs/assets/*.png` images referenced from Markdown are resolved too.
 
 ## Minimal docs.json
 
@@ -102,8 +106,10 @@ This replaces the minimal example. The image and source paths refer to FYRDrop. 
         { "type": "code", "language": "dotenv", "text": "PORT=3000\nDATA_DIR=./data" },
         { "type": "source", "text": "Compare the sample environment", "path": ".env.example" },
         { "type": "note", "text": "Do not publish the populated environment file." },
+        { "type": "bullets", "items": ["Keep the data directory on persistent storage.", "Back up the database before upgrading."] },
+        { "type": "quote", "text": "Every device pairs once with its own PIN." },
         { "type": "details", "title": "Why is my note missing after a restart?", "text": "Check that the server is still using the same data directory and that its volume is mounted." },
-        { "type": "heading", "text": "Automation" },
+        { "type": "heading", "text": "Automation", "level": 3 },
         { "type": "source", "text": "Inspect the CI checks", "path": ".github/workflows/ci.yml" },
         { "type": "link", "text": "Browse releases", "href": "https://github.com/PotenFYR-Studios/FYRDrop/releases" }
       ]
@@ -125,10 +131,12 @@ This replaces the minimal example. The image and source paths refer to FYRDrop. 
 
 | Type | Fields beyond `type` | Result |
 | --- | --- | --- |
-| `heading` | `text` | Section heading with a fragment link. Use distinct descriptive titles. |
+| `heading` | `text`, optional `level` | Section heading with a fragment link. Use distinct descriptive titles. `level` is `2`, `3` or `4` (default `2`) and renders nested headings. |
 | `paragraph` | `text` | Plain reading text. Split long passages into separate blocks. |
 | `note` | `text` | Callout. Phrases such as “Tip” and “Warning” influence the tone automatically. |
 | `steps` | `items` | Numbered list of nonempty strings. |
+| `bullets` | `items` | Unordered list of nonempty strings. |
+| `quote` | `text` | Blockquote rendered with a left rule; line breaks are preserved. |
 | `architecture` | `stages` | Ordered diagram with connecting arrows. Use 2–12 short strings of at most 180 characters each. Narrow diagrams and flows with more than four stages stack vertically. For a branching topology use a labeled PNG and explanatory text. |
 | `table` | `columns`, `rows` | Header and data rows. Use strings for every cell, including numeric values. Each row must match the header width. Wide tables scroll inside the article. |
 | `code` | `language`, `text` | Highlighted preview with line numbers, wrap and copy controls. Valid JSON objects and arrays are indented automatically, including unlabeled examples. Numeric spelling and duplicate keys are preserved. Use lowercase Shiki identifiers such as `bash`, `ts`, `json`, `yaml`, `rust` or `java`. Unknown languages use plain text. Escape line breaks as `\n` and quotes as `\"`. Code never runs. |
@@ -193,21 +201,21 @@ Keep the project and hub checkouts as siblings. Run these commands inside the **
 ```sh
 bun install --frozen-lockfile
 bun run typecheck
-bun test scripts/project-docs.test.ts
+bun run test
 bun run build:local
 bun scripts/ssr-smoke.tsx
 bun run preview --host 127.0.0.1 --port 4173
 ```
 
-For a newly public repository missing from the local metadata, run `bun run sync` with GitHub CLI access before building. `bun run build` reads published GitHub data. Use `build:local` for unpublished edits.
+For a newly public repository missing from the local metadata, run `bun run sync` with GitHub CLI access before building. `bun run build` runs `sync` and reads published GitHub data; `bun run build:public` skips the metadata sync and builds from the current `repos.json` plus live public `docs/` directories. Use `build:local` for unpublished edits. The scheduled workflow refreshes `repos.json`, removes deleted or now-private repositories from the build and commits the refreshed snapshot back to the hub.
 
 Check the directory, the direct guide URL, the page selector, source links, branch switch, table scrolling, code copy, walkthrough and narrow phone view. Compare `dist/catalog.json` with the expected slug, versions, logo, cover and page count. If a page is missing, check the branch, file case, schema and build output first.
 
-The authoritative formats are [docs.schema.json](public/docs.schema.json), [website.schema.json](public/website.schema.json) and [github.schema.json](public/github.schema.json). The [project parser](scripts/project-docs.ts) adds checks for duplicate slugs, table width, asset validity and safe links.
+The authoritative formats are [docs.schema.json](public/docs.schema.json), [website.schema.json](public/website.schema.json), [github.schema.json](public/github.schema.json) and [catalog.schema.json](public/catalog.schema.json). The [project parser](scripts/project-docs.ts) adds checks for duplicate slugs, table width, asset validity and safe links, and the build validates the generated catalog against the catalog schema.
 
 ## Schema reference for automated authors
 
-The following are the complete Draft 7 schemas used by the hub. The three JSON blocks labeled with local filenames below are **validators**. Do not copy them into the project's content files. Use the examples above as instances and validate each instance against its matching schema. In a checkout, prefer the files under `public/` as the source of truth.
+The following are the complete Draft 7 schemas used by the hub. The four JSON blocks labeled with local filenames below are **validators**. Do not copy them into the project's content files. Use the examples above as instances and validate each instance against its matching schema. In a checkout, prefer the files under `public/` as the source of truth.
 
 ### Field and path rules
 
@@ -215,21 +223,24 @@ The following are the complete Draft 7 schemas used by the hub. The three JSON b
 | --- | --- | --- | --- |
 | Guide manifest | `category`, `pages` | `$schema`, `logo`, `cover` | A string schema URL is an editor hint. The build chooses its validator from the filename. |
 | Page | `slug`, `title`, `summary`, `blocks` | None | Every page must have a title, a summary and at least one block. |
-| Block | `type` and every field listed in the block table | None | Choose exactly one of the eleven shapes. Extra fields fail validation. |
+| Block | `type` and every required field listed in the block table | Optional `heading.level` | Choose exactly one of the thirteen shapes. Extra fields fail validation. |
 | Website card | `summary` | `$schema`, `category`, `tags`, `featured` | A missing featured flag leaves the website free to apply its own selection. |
 | GitHub card | `summary` | `$schema`, `category` | A plain-text summary without badges or embedded links works best. |
+| Catalog (generated) | `slug`, `versions`, `repo`, `files`, `pages` | `website`, `github`, `logo`, `cover`, `category`, `summary` | Output file written to `dist/catalog.json`; never hand-edit it. |
 
 The project label, slug, public URL, default branch, stars, language and topics come from public repository metadata. The hub normalizes the repository name to lowercase, removes one leading dot and removes a trailing `-studios`. Do not add `repo`, `branch`, `versions`, `releases`, `stars`, `gallery` or `pagesCount` to the input files. Branch lists, GitHub links, gallery entries, asset URLs, page counts and search metadata are derived. An arbitrary asset placed under `docs/assets/` is not automatically a gallery frame.
 
 ### Checks beyond JSON Schema
 
 - Supply a single JSON object per file. The parser checks duplicate and reserved page slugs, overview availability, table row widths, link credentials and source path traversal. It does not fetch every linked file to check that it exists. Verify links yourself on the selected branch.
+- Every `docs/**/*.md` or `.markdown` file is discovered automatically in addition to the pages in `docs.json`. Its slug comes from the relative path (slashes become hyphens, `README.md` becomes `project-reference`, `index.md` becomes `documentation-index`), its title comes from the first `#` heading, and its summary comes from the first paragraph. Colliding slugs get a numeric suffix. Markdown is converted to the same block schema: headings, paragraphs, lists, quotes, tables, fenced code and local `assets/*.png` images. HTML blocks from badges are ignored.
+- `docs.json` is optional for a Markdown-only repository; it receives the default `Security & APIs` category and no `logo`/`cover` unless one is set. All public repos in this organization should still provide `docs/docs.json` for category, sidebar ordering and detailed guide pages.
 - Source links refer to files in the same repository. For a directory, external reference, issue, comparison or release, use an HTTPS `link` block. Do not paste shell commands into a URL. Line fragments use GitHub's one-based line numbers.
 - The asset loader checks the PNG signature, size and header dimensions. Open every image to verify that it decodes and is readable. File paths are relative to `docs/` and case sensitive on the publishing host.
-- Named headings are converted to lowercase dash-separated anchors. Repeated headings get a numeric suffix. Use descriptive text instead of depending on a generated suffix.
+- Named headings are converted to lowercase dash-separated anchors. Repeated headings get a numeric suffix. Use descriptive text instead of depending on a generated suffix. `heading.level` can be `2`, `3` or `4`; levels deeper than 4 are clamped in Markdown imports.
 - If a field is unavailable, omit the optional property. Empty arrays for pages or blocks, `null` values, numeric table cells and string booleans such as `"false"` are invalid.
 - HTML, scripts, arbitrary embeds, Mermaid source, executable widgets and nested block arrays are not supported content types. Use `code` for literal snippets, `architecture` for a linear flow or `image` for a complex diagram.
-- The docs refresh workflow is scheduled at minutes 07, 22, 37 and 52 of each hour. Scheduling, build time and downstream caches can delay updates. The website reads the deployed catalog at runtime. The organization profile checks it at minutes 12, 27, 42 and 57. For immediate verification run **Refresh public project guides and catalog** in the docs repository, wait for deployment, then run **Update Org Profile README** in `.github`. Check `https://docs.potenfyr.in/catalog.json` for the project and its `versions`. Deleting a branch or its manifest removes that version on the next successful refresh. Only supported manifests and referenced assets are published.
+- The scheduled **Refresh public project docs and catalog** workflow runs at minutes 07, 22, 37 and 52 of each hour (manual dispatch and `repository_dispatch` types `refresh-docs`, `repo-update` and `release` also work). It runs `bun run sync` to replace `src/data/repos.json` with the current public non-fork repositories — adding new repos and deleting entries for removed/private ones — then builds from every repository's `docs/` directory, validates the config JSON schemas and `.vite/catalog.json`, and commits the changed `repos.json`/`registry.json`/`index.ts` snapshot with `[skip ci]`. Build automatically deletes content chunks and registry pages for guides that disappeared. Scheduling, build time and downstream caches can delay updates. The website reads the deployed catalog at runtime. The organization profile checks it at minutes 12, 27, 42 and 57. For immediate verification run **Refresh public project docs and catalog** in the docs repository, wait for deployment, then run **Update Org Profile README** in `.github`. Check `https://docs.potenfyr.in/catalog.json` for the project and its `versions`. Deleting a branch, repository or manifest removes that version/project on the next successful refresh. Only supported manifests, Markdown pages and referenced assets are published.
 
 ### Example validation failures
 
@@ -241,10 +252,13 @@ The project label, slug, public URL, default branch, stars, language and topics 
 | `"path": "../config.yml"` | Use the exact repository-relative path, for example `"path": "src/main/resources/config.yml"`. |
 | `"type": "warning"` | Use `"type": "note"` with text beginning with “Warning”. |
 | `"type": "code", "lang": "TS"` | Use `"type": "code", "language": "ts"` and supply `text`. |
+| `"type": "heading", "level": 6` | Use `level` `2`, `3` or `4`; headings default to `2`. |
+| `"type": "bullets", "items": []` | Supply at least one nonempty item. |
+| `"type": "quote", "text": ""` | Supply nonempty quote text. |
 
 ### Complete schemas
 
-The checks in `scripts/project-docs.test.ts` compare these copies with the source files and validate the four example documents. If a schema changes, update its copy here and the affected examples in the same change.
+The checks in `scripts/project-docs.test.ts` compare these copies with the source files and validate the example documents. If a schema changes, update its copy here and the affected examples in the same change.
 
 <details>
 <summary><code>public/docs.schema.json</code></summary>
@@ -254,11 +268,22 @@ The checks in `scripts/project-docs.test.ts` compare these copies with the sourc
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "additionalProperties": false,
-  "required": ["category","pages"],
+  "required": [
+    "category",
+    "pages"
+  ],
   "properties": {
-    "$schema": {"type":"string","minLength":1},
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
     "category": {
-      "enum": ["Minecraft Tooling","Hosting Eggs","Security & APIs","Discord & Web"]
+      "enum": [
+        "Minecraft Tooling",
+        "Hosting Eggs",
+        "Security & APIs",
+        "Discord & Web"
+      ]
     },
     "pages": {
       "type": "array",
@@ -266,14 +291,26 @@ The checks in `scripts/project-docs.test.ts` compare these copies with the sourc
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["slug","title","summary","blocks"],
+        "required": [
+          "slug",
+          "title",
+          "summary",
+          "blocks"
+        ],
         "properties": {
           "slug": {
             "type": "string",
             "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.html)?$"
           },
-          "title": {"type":"string","minLength":1},
-          "summary": {"type":"string","minLength":1,"maxLength":500},
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
           "blocks": {
             "type": "array",
             "minItems": 1,
@@ -282,74 +319,96 @@ The checks in `scripts/project-docs.test.ts` compare these copies with the sourc
                 {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["type","text"],
+                  "required": [
+                    "type",
+                    "text"
+                  ],
                   "properties": {
-                    "type": {"const":"heading"},
-                    "text": {"type":"string","minLength":1}
-                  }
-                },
-                {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": ["type","text"],
-                  "properties": {
-                    "type": {"const":"paragraph"},
-                    "text": {"type":"string","minLength":1}
-                  }
-                },
-                {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": ["type","text"],
-                  "properties": {
-                    "type": {"const":"note"},
-                    "text": {"type":"string","minLength":1}
-                  }
-                },
-                {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": ["type","items"],
-                  "properties": {
-                    "type": {"const":"steps"},
-                    "items": {
-                      "type": "array",
-                      "minItems": 1,
-                      "items": {"type":"string","minLength":1}
+                    "type": {
+                      "const": "heading"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "level": {
+                      "type": "integer",
+                      "enum": [
+                        2,
+                        3,
+                        4
+                      ]
                     }
                   }
                 },
                 {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["type","language","text"],
+                  "required": [
+                    "type",
+                    "text"
+                  ],
                   "properties": {
-                    "type": {"const":"code"},
-                    "language": {
-                      "type": "string",
-                      "pattern": "^[a-z0-9_+-]+$"
+                    "type": {
+                      "const": "paragraph"
                     },
-                    "text": {"type":"string","minLength":1}
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    }
                   }
                 },
                 {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["type","columns","rows"],
+                  "required": [
+                    "type",
+                    "text"
+                  ],
                   "properties": {
-                    "type": {"const":"table"},
-                    "columns": {
-                      "type": "array",
-                      "minItems": 1,
-                      "items": {"type":"string","minLength":1}
+                    "type": {
+                      "const": "note"
                     },
-                    "rows": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "text"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "quote"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "items"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "steps"
+                    },
+                    "items": {
                       "type": "array",
                       "minItems": 1,
                       "items": {
-                        "type": "array",
-                        "minItems": 1,
-                        "items": {"type":"string"}
+                        "type": "string",
+                        "minLength": 1
                       }
                     }
                   }
@@ -357,10 +416,95 @@ The checks in `scripts/project-docs.test.ts` compare these copies with the sourc
                 {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["type","text","href"],
+                  "required": [
+                    "type",
+                    "items"
+                  ],
                   "properties": {
-                    "type": {"const":"link"},
-                    "text": {"type":"string","minLength":1},
+                    "type": {
+                      "const": "bullets"
+                    },
+                    "items": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "language",
+                    "text"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "code"
+                    },
+                    "language": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_+-]+$"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "columns",
+                    "rows"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "table"
+                    },
+                    "columns": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "rows": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "text",
+                    "href"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "link"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
                     "href": {
                       "type": "string",
                       "pattern": "^(https://|/repo/[a-z0-9_-]+/)"
@@ -370,47 +514,89 @@ The checks in `scripts/project-docs.test.ts` compare these copies with the sourc
                 {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["type","src","alt"],
+                  "required": [
+                    "type",
+                    "src",
+                    "alt"
+                  ],
                   "properties": {
-                    "type": {"const":"image"},
+                    "type": {
+                      "const": "image"
+                    },
                     "src": {
                       "type": "string",
                       "pattern": "^assets/[a-z0-9_-]+\\.png$"
                     },
-                    "alt": {"type":"string","minLength":1}
-                  }
-                },
-                {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": ["type","stages"],
-                  "properties": {
-                    "type": {"const":"architecture"},
-                    "stages": {
-                      "type": "array",
-                      "minItems": 2,
-                      "maxItems": 12,
-                      "items": {"type":"string","minLength":1,"maxLength":180}
+                    "alt": {
+                      "type": "string",
+                      "minLength": 1
                     }
                   }
                 },
                 {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["type","title","text"],
+                  "required": [
+                    "type",
+                    "stages"
+                  ],
                   "properties": {
-                    "type": {"const":"details"},
-                    "title": {"type":"string","minLength":1,"maxLength":180},
-                    "text": {"type":"string","minLength":1,"maxLength":6000}
+                    "type": {
+                      "const": "architecture"
+                    },
+                    "stages": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 12,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 180
+                      }
+                    }
                   }
                 },
                 {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["type","text","path"],
+                  "required": [
+                    "type",
+                    "title",
+                    "text"
+                  ],
                   "properties": {
-                    "type": {"const":"source"},
-                    "text": {"type":"string","minLength":1,"maxLength":180},
+                    "type": {
+                      "const": "details"
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 180
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 6000
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "text",
+                    "path"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "source"
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 180
+                    },
                     "path": {
                       "type": "string",
                       "maxLength": 350,
@@ -446,20 +632,39 @@ The checks in `scripts/project-docs.test.ts` compare these copies with the sourc
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "additionalProperties": false,
-  "required": ["summary"],
+  "required": [
+    "summary"
+  ],
   "properties": {
-    "$schema": {"type":"string"},
-    "summary": {"type":"string","pattern":"\\S","maxLength":280},
+    "$schema": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 280
+    },
     "category": {
-      "enum": ["Minecraft Tooling","Hosting Eggs","Security & APIs","Discord & Web"]
+      "enum": [
+        "Minecraft Tooling",
+        "Hosting Eggs",
+        "Security & APIs",
+        "Discord & Web"
+      ]
     },
     "tags": {
       "type": "array",
       "maxItems": 5,
       "uniqueItems": true,
-      "items": {"type":"string","minLength":1,"maxLength":28}
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 28
+      }
     },
-    "featured": {"type":"boolean"}
+    "featured": {
+      "type": "boolean"
+    }
   }
 }
 ```
@@ -474,12 +679,126 @@ The checks in `scripts/project-docs.test.ts` compare these copies with the sourc
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "additionalProperties": false,
-  "required": ["summary"],
+  "required": [
+    "summary"
+  ],
   "properties": {
-    "$schema": {"type":"string"},
-    "summary": {"type":"string","pattern":"\\S","maxLength":110},
+    "$schema": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 110
+    },
     "category": {
-      "enum": ["Minecraft Tooling","Hosting Eggs","Security & APIs","Discord & Web"]
+      "enum": [
+        "Minecraft Tooling",
+        "Hosting Eggs",
+        "Security & APIs",
+        "Discord & Web"
+      ]
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><code>public/catalog.schema.json</code></summary>
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "slug",
+      "versions",
+      "repo",
+      "files",
+      "pages"
+    ],
+    "properties": {
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "versions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "slug"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "website": {
+              "type": "object"
+            },
+            "github": {
+              "type": "object"
+            },
+            "logo": {
+              "type": "string"
+            },
+            "cover": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "repo": {
+        "type": "string",
+        "pattern": "^https://github\\.com/PotenFYR-Studios/[^/]+$"
+      },
+      "website": {
+        "type": "object"
+      },
+      "github": {
+        "type": "object"
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "logo": {
+        "type": "string"
+      },
+      "cover": {
+        "type": "string"
+      },
+      "category": {
+        "type": "string"
+      },
+      "summary": {
+        "type": "string"
+      },
+      "pages": {
+        "type": "integer",
+        "minimum": 0
+      }
     }
   }
 }

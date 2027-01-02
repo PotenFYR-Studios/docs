@@ -7,7 +7,7 @@ on:
   workflow_call:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -20,13 +20,18 @@ jobs:
     if: github.event.repository.private != true
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
 
       - name: Configure Pages (picks up docs.potenfyr.in from repo settings / CNAME)
         id: pages
@@ -36,18 +41,46 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Validate the JSON renderer
-        run: bun test scripts/project-docs.test.ts
+        run: bun run test
 
-      - name: Build from current public metadata
+      - name: Refresh public repository metadata
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bun run build
+        run: bun run sync
+
+      - name: Build from live public docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bun run build:public
 
       - name: Typecheck
         run: bun run typecheck
 
       - name: Check rendered pages
         run: bun scripts/ssr-smoke.tsx
+
+      - name: Persist refreshed repository and guide snapshot
+        shell: bash
+        run: |
+          git config user.name "potenfyr-bot"
+          git config user.email "actions@github.com"
+          git add -A src/data/repos.json src/data/registry.json src/data/index.ts
+          if git diff --cached --quiet; then
+            echo "Public repository snapshot unchanged."
+            exit 0
+          fi
+          git commit -m "chore(catalog): sync public repos and docs [skip ci]"
+          branch="${GITHUB_REF_NAME:-main}"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${branch}"; then
+              echo "Committed refreshed snapshot to ${branch}."
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; rebasing on origin/${branch}..."
+            git pull --rebase --autostash origin "${branch}"
+          done
+          echo "Unable to push refreshed snapshot after 3 attempts." >&2
+          exit 1
 
       - name: Generate 404.html (SPA deep-link redirector)
         run: |

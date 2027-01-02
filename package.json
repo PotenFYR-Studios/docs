@@ -6,12 +6,12 @@
   "description": "Unified vanity docs hub for all public PotenFYR-Studios repositories, served on docs.potenfyr.in",
   "scripts": {
     "sync": "bun run scripts/gen-meta.ts",
-    "build:content": "bun run scripts/build-content.ts",
     "dev": "vite",
-    "build": "bun run sync && bun scripts/build-content.ts --public && vite build && bun scripts/previews.ts",
+    "build": "bun run sync && bun run build:public",
+    "build:public": "bun scripts/build-content.ts --public && vite build && bun scripts/previews.ts",
     "build:local": "bun scripts/build-content.ts --local && vite build && bun scripts/previews.ts",
-    "build:offline": "bun run build:content && vite build && bun scripts/previews.ts",
     "preview": "vite preview",
+    "test": "bun test scripts/project-docs.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {

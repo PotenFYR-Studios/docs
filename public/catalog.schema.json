@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "slug",
+      "versions",
+      "repo",
+      "files",
+      "pages"
+    ],
+    "properties": {
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "versions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "slug"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "website": {
+              "type": "object"
+            },
+            "github": {
+              "type": "object"
+            },
+            "logo": {
+              "type": "string"
+            },
+            "cover": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "repo": {
+        "type": "string",
+        "pattern": "^https://github\\.com/PotenFYR-Studios/[^/]+$"
+      },
+      "website": {
+        "type": "object"
+      },
+      "github": {
+        "type": "object"
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "logo": {
+        "type": "string"
+      },
+      "cover": {
+        "type": "string"
+      },
+      "category": {
+        "type": "string"
+      },
+      "summary": {
+        "type": "string"
+      },
+      "pages": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  }
+}

@@ -20,14 +20,19 @@
           "type": "steps",
           "items": [
             "Place the project icon in docs/assets/logo.png. Set the logo field in docs/docs.json to assets/logo.png.",
-            "Add pages to docs/docs.json and write separate summaries in docs/github.json and docs/website.json.",
-            "Publish the changes on the branch you are documenting. The next successful docs build updates the catalog for the website and GitHub profile."
+            "Add pages to docs/docs.json or drop Markdown files under docs/ (nested folders work too) and write separate summaries in docs/github.json and docs/website.json.",
+            "Publish the changes on the branch you are documenting. The next successful docs build reads the repository docs/ directory and updates the catalog for the website and GitHub profile."
           ]
         },
         {
           "type": "link",
           "href": "https://docs.potenfyr.in/docs.schema.json",
-          "text": "View the JSON schema"
+          "text": "View the docs JSON schema"
+        },
+        {
+          "type": "link",
+          "href": "https://docs.potenfyr.in/catalog.schema.json",
+          "text": "View the catalog JSON schema"
         },
         {
           "type": "heading",
@@ -36,7 +41,7 @@
         {
           "type": "architecture",
           "stages": [
-            "Public repository JSON",
+            "Public docs/ directory (JSON + Markdown)",
             "Schema validation and highlighting",
             "Guides and catalog"
           ]
@@ -60,6 +65,10 @@
             [
               "docs/docs.json",
               "Define pages, sections and local PNG references."
+            ],
+            [
+              "docs/**/*.md",
+              "Markdown pages are parsed automatically; headings, lists, quotes, code, tables and assets images become blocks."
             ],
             [
               "docs/assets/logo.png",
@@ -117,7 +126,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Place the public project and docs hub side by side. Read USAGE.md, then add docs/docs.json to the project. Give it one overview page and at least one task-specific page."
+          "text": "Place the public project and docs hub side by side. Read USAGE.md, then add docs/docs.json to the project or add Markdown files under docs/. Give the JSON guide one overview page and at least one task-specific page."
         },
         {
           "type": "heading",
@@ -172,7 +181,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The publisher builds one content bundle per project version. Additional branch guides come from commit snapshots. Every documented branch can supply website and profile cards. Branch-specific URLs isolate version assets. The reader keeps the current page when it also exists on the target branch and otherwise opens that branch's overview."
+          "text": "The publisher builds one content bundle per project version from docs/docs.json plus auto-discovered Markdown files under docs/. Additional branch guides come from commit snapshots. Every documented branch can supply website and profile cards. Branch-specific URLs isolate version assets. The reader keeps the current page when it also exists on the target branch and otherwise opens that branch's overview."
         },
         {
           "type": "heading",
@@ -245,11 +254,11 @@
         {
           "type": "code",
           "language": "bash",
-          "text": "bun run typecheck\nbun test scripts/project-docs.test.ts\nbun scripts/ssr-smoke.tsx"
+          "text": "bun run typecheck\nbun run test\nbun scripts/ssr-smoke.tsx"
         },
         {
           "type": "paragraph",
-          "text": "Run the local build before the smoke check when content changes. The schema test compares the authoring manual with all three validators."
+          "text": "Run the local build before the smoke check when content changes. The schema test compares the authoring manual with all four validators."
         },
         {
           "type": "source",
@@ -262,7 +271,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The scheduled refresh calls the same deployment workflow as a main push. The builder reads the current public repositories, validates guides and produces one Pages artifact. Verify the catalog and direct guide routes after deployment."
+          "text": "The scheduled refresh calls the same deployment workflow as a main push. The builder replaces the public repo list from GitHub, removes deleted or now-private repositories and stale guide pages, reads every docs/ directory, validates guides and the catalog schema, and commits the changed snapshot with [skip ci]. Verify the catalog and direct guide routes after deployment."
         },
         {
           "type": "source",

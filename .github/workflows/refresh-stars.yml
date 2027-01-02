@@ -1,15 +1,29 @@
-name: Refresh public project guides and catalog
+name: Refresh public project docs and catalog
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *" # every 15 minutes
+    # Refresh every 15 minutes. Each run reloads the public repo list (adding new
+    # repos and dropping removed/private ones), re-reads every docs/ directory
+    # (including deleting stale guide pages) and redeploys the catalog.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [refresh-docs, repo-update, release]
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   refresh:
     uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    secrets: inherit

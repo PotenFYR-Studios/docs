@@ -34,11 +34,12 @@ Search the documentation directory and open the AuthCore server guide with secti
 
 ## Publish from a project
 
-Start with [USAGE.md](USAGE.md) for AI authoring instructions, working examples, block rendering, branch discovery and the complete JSON schemas. The hub reads public non-fork repositories in PotenFYR-Studios. Publish a complete guide on each documented branch. Include optional website and GitHub cards there to customize that version.
+Start with [USAGE.md](USAGE.md) for AI authoring instructions, working examples, block rendering, branch discovery and the complete JSON schemas. The hub reads the `docs/` directory of every public non-fork repository in PotenFYR-Studios: structured pages from `docs/docs.json` plus every Markdown file under `docs/` (including nested folders), discovered automatically. The legacy `content/` mirror has been removed, so each repository's own `docs/` directory is the single source of truth. Publish a complete guide on each documented branch. Include optional website and GitHub cards there to customize that version.
 
 | File | Used by | Format |
 | --- | --- | --- |
 | `docs/docs.json` | Guide directory, article pages, search and social previews | [Guide schema](public/docs.schema.json) |
+| `docs/**/*.md` | Auto-discovered extra pages rendered from Markdown | No extra manifest needed |
 | `docs/website.json` | Website description, category, tags and optional featured status | [Website schema](public/website.schema.json) |
 | `docs/github.json` | Organization profile table and highlights | [GitHub schema](public/github.schema.json) |
 | `docs/assets/preview.png` | First gallery frame, website, profile and default share image | PNG up to 4 MB |
@@ -111,20 +112,19 @@ bun install --frozen-lockfile
 bun run sync
 bun run build:local
 bun run typecheck
-bun test scripts/project-docs.test.ts
+bun run test
 bun scripts/ssr-smoke.tsx
 bun run preview
 ```
 
 - `build:local` previews files in sibling checkouts listed in the public metadata snapshot. It can include unpublished local changes. Use it for review only.
-- `build` refreshes GitHub metadata and discovers public branches and reads project content without credentials. Each documented branch can supply its own cards. Missing default guides fall back to existing bundled guides where available. Invalid default data stops the build. Additional branches without guides are skipped, and invalid additional guides produce a warning.
-- `build:offline` uses only the existing hub content and saved project metadata.
-- The Pages workflow runs on pushes to main, manual dispatch and a 15-minute schedule. GitHub can delay scheduled runs. The website checks visible sessions every five minutes and the profile workflow runs every 15 minutes.
+- `build` runs `sync`, refreshes public repository metadata from GitHub, deletes entries for removed or now-private repos, discovers public branches, and reads every repository's `docs/` directory (JSON manifests plus Markdown pages). `build:public` skips the metadata sync and builds from the current `repos.json`. Each documented branch can supply its own cards. Invalid default data stops the build. Additional branches without guides are skipped, and invalid additional guides produce a warning.
+- The Pages workflow runs on pushes to main, manual dispatch and a 15-minute schedule (`refresh-stars.yml`). Each run refreshes `repos.json`, rebuilds from live docs, validates `catalog.schema.json`, and commits the changed `repos.json`/`registry.json`/`index.ts` snapshot back to main with `[skip ci]`. GitHub can delay scheduled runs. The website checks visible sessions every five minutes and the profile workflow runs every 15 minutes.
 - The generated [catalog](https://docs.potenfyr.in/catalog.json) contains display data and asset paths. The website and profile verify each repository against their own public GitHub lists. Guide pages have static HTML, canonical links, Open Graph metadata, Twitter cards and a [sitemap](https://docs.potenfyr.in/sitemap.xml).
 
 ## Implementation
 
-React renders the same structured content for static HTML and browser navigation. Ajv validates the input before publication. The older Markdown and HTML under `content/` supply fallback guides. The site builds a separate content bundle for each project. Use the search field or press `/` to find matching projects, titles and section headings.
+React renders the same structured content for static HTML and browser navigation. Ajv validates every `docs/docs.json`, `website.json`, `github.json` and the generated catalog before publication. Each repository's `docs/` directory supplies all guide content: `docs.json` pages plus auto-discovered Markdown files. The site builds a separate content bundle for each project. Use the search field or press `/` to find matching projects, titles and section headings.
 
 ## 📜 License
 

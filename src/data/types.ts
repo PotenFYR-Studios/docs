@@ -19,7 +19,8 @@ export type Block =
   | { t: 9; html: string }
   | { t: 10; stages: string[] }
   | { t: 11; title: string; text: string }
-  | { t: 12; href: string; path: string; text: string };
+  | { t: 12; href: string; path: string; text: string }
+  | { t: 13; html: string };
 
 export type RepoEntry = {
   branch: string;

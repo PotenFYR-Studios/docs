@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T02:23:16.437Z",
+  "generatedAt": "2027-01-02T03:04:26.538Z",
   "categories": [
     "Minecraft Tooling",
     "Hosting Eggs",
@@ -16,10 +16,10 @@
     {
       "slug": "authcore",
       "logo": "/showcase/authcore/assets/logo.png?v=03b4fc6d3e1f",
-      "cover": "/showcase/authcore/assets/preview.png",
+      "cover": "/showcase/authcore/assets/preview.png?v=c6782c15f055",
       "gallery": [
-        "/showcase/authcore/assets/preview.png",
-        "/showcase/authcore/assets/detail.png"
+        "/showcase/authcore/assets/preview.png?v=c6782c15f055",
+        "/showcase/authcore/assets/detail.png?v=0067eb79b223"
       ],
       "branch": "master",
       "label": "AuthCore",
@@ -144,15 +144,10 @@
           ]
         },
         {
-          "path": "26x.html",
+          "path": "26x",
           "overview": false,
           "title": "Building AuthCore for every version (1.16.x - 26.1-26.3)",
           "headings": [
-            {
-              "id": "building-authcore-for-every-version-116x-261-263",
-              "level": 1,
-              "text": "Building AuthCore for every version (1.16.x - 26.1-26.3)"
-            },
             {
               "id": "source-layout",
               "level": 2,
@@ -169,7 +164,7 @@
               "text": "Version-specific code (Stonecutter conditionals)"
             },
             {
-              "id": "how-to-find-262-api-ground-truth",
+              "id": "how-to-find-26-3-api-ground-truth",
               "level": 3,
               "text": "How to find 26.3 API ground truth"
             },
@@ -181,37 +176,10 @@
           ]
         },
         {
-          "path": "project-reference",
-          "overview": false,
-          "title": "Project reference",
-          "headings": [
-            {
-              "id": "authcore",
-              "level": 1,
-              "text": "AuthCore"
-            },
-            {
-              "id": "choose-a-build",
-              "level": 2,
-              "text": "Choose a build"
-            },
-            {
-              "id": "install-on-a-server",
-              "level": 2,
-              "text": "Install on a server"
-            }
-          ]
-        },
-        {
-          "path": "api.html",
+          "path": "api",
           "overview": false,
           "title": "AuthCore Developer API",
           "headings": [
-            {
-              "id": "authcore-developer-api",
-              "level": 1,
-              "text": "AuthCore Developer API"
-            },
             {
               "id": "overview",
               "level": 2,
@@ -223,7 +191,7 @@
               "text": "Method Reference"
             },
             {
-              "id": "player-list--statistics-api-netded3ecmodelsuser",
+              "id": "player-list-statistics-api-in-potenfyr-authcore-models-user",
               "level": 3,
               "text": "🗂️ Player List & Statistics API (in.potenfyr.authcore.models.User)"
             },
@@ -248,12 +216,12 @@
               "text": "Lazy Loading for 100k+ Users"
             },
             {
-              "id": "database-migration-suspension-databasemigrationblocked",
+              "id": "database-migration-suspension-database-migrationblocked",
               "level": 3,
               "text": "🛑 Database Migration Suspension (Database.migrationBlocked)"
             },
             {
-              "id": "encrypter--argon2id-fallback-behavior",
+              "id": "encrypter-argon2id-fallback-behavior",
               "level": 3,
               "text": "Encrypter, Argon2id Fallback Behavior"
             },
@@ -283,7 +251,7 @@
               "text": "USERS table"
             },
             {
-              "id": "login_history-table",
+              "id": "login-history-table",
               "level": 3,
               "text": "LOGIN_HISTORY table"
             },
@@ -293,7 +261,7 @@
               "text": "Placeholder Tokens"
             },
             {
-              "id": "new-admin-commands-100",
+              "id": "new-admin-commands-1-0-0",
               "level": 2,
               "text": "New Admin Commands (1.0.0)"
             },
@@ -318,7 +286,7 @@
               "text": "In-game commands"
             },
             {
-              "id": "completing-the-link-discord-bot--web-panel-api",
+              "id": "completing-the-link-discord-bot-web-panel-api",
               "level": 3,
               "text": "Completing the link (Discord bot → web panel API)"
             },
@@ -328,7 +296,7 @@
               "text": "Bot integration rules"
             },
             {
-              "id": "cross-server-security-event-bus-redis-pubsub",
+              "id": "cross-server-security-event-bus-redis-pub-sub",
               "level": 2,
               "text": "Cross-Server Security Event Bus (Redis pub/sub)"
             },
@@ -353,29 +321,24 @@
               "text": "Security Test Suite"
             },
             {
-              "id": "interop--network-events",
+              "id": "interop-network-events",
               "level": 2,
               "text": "Interop & Network Events"
             }
           ]
         },
         {
-          "path": "changelog.html",
+          "path": "changelog",
           "overview": false,
           "title": "AuthCore Changelog",
           "headings": [
             {
-              "id": "authcore-changelog",
-              "level": 1,
-              "text": "AuthCore Changelog"
-            },
-            {
-              "id": "100---2026-08-15",
+              "id": "1-0-0-2026-08-15",
               "level": 2,
               "text": "[1.0.0] - 2026-08-15"
             },
             {
-              "id": "build-mixin-proxy-gate-hardening-latest",
+              "id": "build-mixin-proxy-gate-hardening-2026-09-06-latest",
               "level": 3,
               "text": "Build, mixin & proxy-gate hardening (2026-09-06, latest)"
             },
@@ -385,32 +348,32 @@
               "text": "Detection hardening & bypass resistance (2026-09-05)"
             },
             {
-              "id": "hybrid-mode-per-account-login-style--release-hardening",
+              "id": "hybrid-mode-per-account-login-style-release-hardening",
               "level": 3,
               "text": "Hybrid mode, per-account login style & release hardening"
             },
             {
-              "id": "limbo-performance--configuration-overhaul",
+              "id": "limbo-performance-configuration-overhaul",
               "level": 3,
               "text": "Limbo, performance & configuration overhaul"
             },
             {
-              "id": "119-121-backward-compatibility-neoforge-211x",
+              "id": "1-19-1-21-backward-compatibility-neoforge-21-1-x",
               "level": 3,
               "text": "1.19-1.21 backward compatibility (NeoForge 21.1.x)"
             },
             {
-              "id": "out-of-the-box-experience--hardening-2026-08-14",
+              "id": "out-of-the-box-experience-hardening-2026-08-14",
               "level": 3,
               "text": "Out-of-the-box experience & hardening (2026-08-14)"
             },
             {
-              "id": "universal-single-jar-architecture-116x---261-262-2026-08-11",
+              "id": "universal-single-jar-architecture-1-16-x-26-1-26-2-2026-08-11",
               "level": 3,
               "text": "Universal single-jar architecture (1.16.x - 26.1-26.2) (2026-08-11)"
             },
             {
-              "id": "multi-loader--multi-version-workspace-stonecutter--stonecraft",
+              "id": "multi-loader-multi-version-workspace-stonecutter-stonecraft",
               "level": 3,
               "text": "Multi-loader & multi-version workspace (Stonecutter / Stonecraft)"
             },
@@ -420,7 +383,7 @@
               "text": "Modrinth version range fix"
             },
             {
-              "id": "security--anti-bypass",
+              "id": "security-anti-bypass",
               "level": 3,
               "text": "Security & anti-bypass"
             },
@@ -450,7 +413,7 @@
               "text": "Quality"
             },
             {
-              "id": "bot--backend-separation",
+              "id": "bot-backend-separation",
               "level": 3,
               "text": "Bot / backend separation"
             },
@@ -465,54 +428,49 @@
               "text": "Cleanup"
             },
             {
-              "id": "single-human-verification-map-captcha--gui-removal-intelligence-overhaul-2026-08-16",
+              "id": "single-human-verification-map-captcha-gui-removal-intelligence-overhaul-2026-08-16",
               "level": 3,
               "text": "Single human verification (map captcha & GUI removal, intelligence overhaul) (2026-08-16)"
             },
             {
-              "id": "100-alpha5---2026-08-08",
+              "id": "1-0-0-alpha-5-2026-08-08",
               "level": 2,
               "text": "[1.0.0-alpha.5] - 2026-08-08"
             },
             {
-              "id": "100-alpha4---2026-08-08",
+              "id": "1-0-0-alpha-4-2026-08-08",
               "level": 2,
               "text": "[1.0.0-alpha.4] - 2026-08-08"
             },
             {
-              "id": "100-alpha3---2026-08-08",
+              "id": "1-0-0-alpha-3-2026-08-08",
               "level": 2,
               "text": "[1.0.0-alpha.3] - 2026-08-08"
             },
             {
-              "id": "100-alpha2---2026-08-08",
+              "id": "1-0-0-alpha-2-2026-08-08",
               "level": 2,
               "text": "[1.0.0-alpha.2] - 2026-08-08"
             },
             {
-              "id": "100-alpha1---2026-01-01",
+              "id": "1-0-0-alpha-1-2026-01-01",
               "level": 2,
               "text": "[1.0.0-alpha.1] - 2026-01-01"
             }
           ]
         },
         {
-          "path": "config.html",
+          "path": "config",
           "overview": false,
           "title": "AuthCore Configuration Reference",
           "headings": [
-            {
-              "id": "authcore-configuration-reference",
-              "level": 1,
-              "text": "AuthCore Configuration Reference"
-            },
             {
               "id": "root-settings",
               "level": 2,
               "text": "Root Settings"
             },
             {
-              "id": "logging--startup-output",
+              "id": "logging-startup-output",
               "level": 3,
               "text": "logging 📣 (startup output)"
             },
@@ -602,7 +560,7 @@
               "text": "backup 💾"
             },
             {
-              "id": "sessionauthentication",
+              "id": "session-authentication",
               "level": 2,
               "text": "🔐 session.authentication"
             },
@@ -617,17 +575,17 @@
               "text": "🗄️ database"
             },
             {
-              "id": "databasemysql",
+              "id": "database-mysql",
               "level": 3,
               "text": "database.mysql"
             },
             {
-              "id": "databasepostgres",
+              "id": "database-postgres",
               "level": 3,
               "text": "database.postgres"
             },
             {
-              "id": "databaseredis",
+              "id": "database-redis",
               "level": 3,
               "text": "database.redis"
             },
@@ -652,12 +610,12 @@
               "text": "Lobby Behavior"
             },
             {
-              "id": "announcements--rotating",
+              "id": "announcements-rotating",
               "level": 3,
               "text": "announcements 📢 (rotating)"
             },
             {
-              "id": "announcement--join",
+              "id": "announcement-join",
               "level": 3,
               "text": "announcement 📢 (join)"
             },
@@ -702,27 +660,22 @@
               "text": "Security Testing"
             },
             {
-              "id": "proxy-interop--per-role-configs",
+              "id": "proxy-interop-per-role-configs",
               "level": 3,
               "text": "Proxy, Interop & per-role configs"
             },
             {
-              "id": "proxy-plugin-full-auth-keys-configauthcore-proxyproperties",
+              "id": "proxy-plugin-full-auth-keys-config-authcore-proxy-properties",
               "level": 3,
               "text": "🛡️ Proxy plugin full-auth keys (config/authcore-proxy.properties)"
             }
           ]
         },
         {
-          "path": "development.html",
+          "path": "development",
           "overview": false,
           "title": "AuthCore, Development & Architecture",
           "headings": [
-            {
-              "id": "authcore-development-architecture",
-              "level": 1,
-              "text": "AuthCore, Development & Architecture"
-            },
             {
               "id": "1-overview",
               "level": 2,
@@ -759,22 +712,22 @@
               "text": "4. Managing multiple Minecraft versions"
             },
             {
-              "id": "41-version-groups",
+              "id": "4-1-version-groups",
               "level": 3,
               "text": "4.1 Version groups"
             },
             {
-              "id": "42-why-the-ranges-are-where-they-are",
+              "id": "4-2-why-the-ranges-are-where-they-are",
               "level": 3,
               "text": "4.2 Why the ranges are where they are"
             },
             {
-              "id": "43-stonecutter-conditionals",
+              "id": "4-3-stonecutter-conditionals",
               "level": 3,
               "text": "4.3 Stonecutter conditionals"
             },
             {
-              "id": "44-discipline-what-keeps-the-promise-alive",
+              "id": "4-4-discipline-what-keeps-the-promise-alive",
               "level": 3,
               "text": "4.4 Discipline (what keeps the promise alive)"
             },
@@ -789,17 +742,17 @@
               "text": "6. Testing"
             },
             {
-              "id": "61-unit--security-tests-test-security",
+              "id": "6-1-unit-security-tests-test",
               "level": 3,
               "text": "6.1 Unit / security tests (test/)"
             },
             {
-              "id": "62-host-compatibility-harness-testdocker",
+              "id": "6-2-host-compatibility-harness-test-docker",
               "level": 3,
               "text": "6.2 Host-compatibility harness (test/docker)"
             },
             {
-              "id": "63-mfa--sso-verification",
+              "id": "6-3-mfa-sso-verification",
               "level": 3,
               "text": "6.3 MFA / SSO verification"
             },
@@ -811,15 +764,10 @@
           ]
         },
         {
-          "path": "flows.html",
+          "path": "flows",
           "overview": false,
           "title": "Authentication Flows",
           "headings": [
-            {
-              "id": "authentication-flows",
-              "level": 1,
-              "text": "Authentication Flows"
-            },
             {
               "id": "how-to-read-this-page",
               "level": 2,
@@ -871,24 +819,19 @@
               "text": "Failure safety guarantees"
             },
             {
-              "id": "scale--concurrency-guarantees",
+              "id": "scale-concurrency-guarantees",
               "level": 2,
               "text": "Scale & concurrency guarantees"
             }
           ]
         },
         {
-          "path": "guide.html",
+          "path": "guide",
           "overview": false,
           "title": "AuthCore Server Admin Guide",
           "headings": [
             {
-              "id": "authcore-server-admin-guide",
-              "level": 1,
-              "text": "AuthCore Server Admin Guide"
-            },
-            {
-              "id": "what-youll-learn-here",
+              "id": "what-you-ll-learn-here",
               "level": 2,
               "text": "What you'll learn here"
             },
@@ -908,107 +851,107 @@
               "text": "3. The first player experience (how it works)"
             },
             {
-              "id": "4-settingsconf--the-important-parts",
+              "id": "4-settings-conf-the-important-parts",
               "level": 2,
               "text": "4. settings.conf, the important parts"
             },
             {
-              "id": "41-server-mode--authentication",
+              "id": "4-1-server-mode-authentication",
               "level": 3,
               "text": "4.1 Server mode & authentication"
             },
             {
-              "id": "42-lobby-the-waiting-area",
+              "id": "4-2-lobby-the-waiting-area",
               "level": 3,
               "text": "4.2 Lobby (the waiting area)"
             },
             {
-              "id": "43-clientguard-anti-bot--anti-bypass",
+              "id": "4-3-clientguard-anti-bot-anti-bypass",
               "level": 3,
               "text": "4.3 ClientGuard (anti-bot / anti-bypass)"
             },
             {
-              "id": "44-network-wide-single-sign-on-sso",
+              "id": "4-4-network-wide-single-sign-on-sso",
               "level": 3,
               "text": "4.4 Network-wide single sign-on (SSO)"
             },
             {
-              "id": "45-email-for-email-2fa--recovery",
+              "id": "4-5-email-for-email-2fa-recovery",
               "level": 3,
               "text": "4.5 Email (for email 2FA + recovery)"
             },
             {
-              "id": "46-web-admin-panel",
+              "id": "4-6-web-admin-panel",
               "level": 3,
               "text": "4.6 Web admin panel"
             },
             {
-              "id": "47-databases-all-optional",
+              "id": "4-7-databases-all-optional",
               "level": 3,
               "text": "4.7 Databases (all optional)"
             },
             {
-              "id": "48-feature-by-feature-setup",
+              "id": "4-8-feature-by-feature-setup-every-feature-with-scenarios",
               "level": 2,
               "text": "4.8 Feature-by-feature setup (every feature, with scenarios)"
             },
             {
-              "id": "481-human-verification-action-captcha",
+              "id": "4-8-1-human-verification-action-captcha",
               "level": 3,
               "text": "4.8.1 Human verification (action captcha)"
             },
             {
-              "id": "482-mfa-two-factor",
+              "id": "4-8-2-mfa-2fa-totp-email-otp-recovery-codes",
               "level": 3,
               "text": "4.8.2 MFA / 2FA (TOTP, email OTP, recovery codes)"
             },
             {
-              "id": "483-brute-force-and-account-lock",
+              "id": "4-8-3-brute-force-account-lock",
               "level": 3,
               "text": "4.8.3 Brute force & account lock"
             },
             {
-              "id": "484-sessions-and-trusted-players",
+              "id": "4-8-4-sessions-trusted-players",
               "level": 3,
               "text": "4.8.4 Sessions & trusted players"
             },
             {
-              "id": "485-clientguard",
+              "id": "4-8-5-clientguard-anti-bot-anti-bypass",
               "level": 3,
               "text": "4.8.5 ClientGuard (anti-bot / anti-bypass)"
             },
             {
-              "id": "486-authintelligence-login-intelligence",
+              "id": "4-8-6-authintelligence-login-intelligence",
               "level": 3,
               "text": "4.8.6 AuthIntelligence (login intelligence)"
             },
             {
-              "id": "487-rate-limits-and-ip-rules",
+              "id": "4-8-7-rate-limits-ip-rules",
               "level": 3,
               "text": "4.8.7 Rate limits & IP rules"
             },
             {
-              "id": "488-sso-and-redis",
+              "id": "4-8-8-sso-redis-network-features",
               "level": 3,
               "text": "4.8.8 SSO & Redis network features"
             },
             {
-              "id": "489-web-panel-and-honeypot",
+              "id": "4-8-9-web-panel-honeypot",
               "level": 3,
               "text": "4.8.9 Web panel & honeypot"
             },
             {
-              "id": "4810-premium-and-proxy-support",
+              "id": "4-8-10-online-mode-accounts-proxy-support",
               "level": 3,
               "text": "4.8.10 Online-mode accounts & proxy support"
             },
             {
-              "id": "4811-maintenance-shadowban-whitelist-announcements",
+              "id": "4-8-11-maintenance-shadow-ban-auto-whitelist-announcements",
               "level": 3,
               "text": "4.8.11 Maintenance, shadow-ban, auto-whitelist & announcements"
             },
             {
-              "id": "4812-backups-discord-linking-locales",
+              "id": "4-8-12-backups-discord-linking-locales",
               "level": 3,
               "text": "4.8.12 Backups, Discord linking & locales"
             },
@@ -1028,7 +971,7 @@
               "text": "7. Troubleshooting"
             },
             {
-              "id": "8-learning-path--go-deeper",
+              "id": "8-learning-path-go-deeper",
               "level": 2,
               "text": "8. Learning path, go deeper"
             },
@@ -1040,15 +983,10 @@
           ]
         },
         {
-          "path": "license.html",
+          "path": "license",
           "overview": false,
           "title": "License",
           "headings": [
-            {
-              "id": "license",
-              "level": 1,
-              "text": "License"
-            },
             {
               "id": "in-short",
               "level": 2,
@@ -1077,15 +1015,10 @@
           ]
         },
         {
-          "path": "proxy.html",
+          "path": "proxy",
           "overview": false,
           "title": "AuthCore Proxy Support (BungeeCord / Velocity)",
           "headings": [
-            {
-              "id": "authcore-proxy-support-bungeecord-velocity",
-              "level": 1,
-              "text": "AuthCore Proxy Support (BungeeCord / Velocity)"
-            },
             {
               "id": "how-ip-forwarding-works",
               "level": 2,
@@ -1127,7 +1060,7 @@
               "text": "Velocity"
             },
             {
-              "id": "using-protocol--auto",
+              "id": "using-protocol-auto",
               "level": 3,
               "text": "Using protocol = \"auto\""
             },
@@ -1152,12 +1085,12 @@
               "text": "FULL Proxy-Side Auth (block before any backend)"
             },
             {
-              "id": "resilience--build-notes",
+              "id": "resilience-build-notes",
               "level": 2,
               "text": "Resilience & Build Notes"
             },
             {
-              "id": "version-fragile-mixins-requiredfalse",
+              "id": "version-fragile-mixins-required-false",
               "level": 3,
               "text": "🧩 Version-Fragile Mixins (required:false)"
             },
@@ -1172,7 +1105,7 @@
               "text": "Encrypter Argon2 Fallback"
             },
             {
-              "id": "multi-version-workspace--host-compatibility-matrix",
+              "id": "multi-version-workspace-host-compatibility-matrix",
               "level": 3,
               "text": "Multi-Version Workspace & Host-Compatibility Matrix"
             },
@@ -1184,15 +1117,27 @@
           ]
         },
         {
-          "path": "security.html",
+          "path": "project-reference",
+          "overview": false,
+          "title": "AuthCore reference",
+          "headings": [
+            {
+              "id": "choose-a-build",
+              "level": 2,
+              "text": "Choose a build"
+            },
+            {
+              "id": "install-on-a-server",
+              "level": 2,
+              "text": "Install on a server"
+            }
+          ]
+        },
+        {
+          "path": "security",
           "overview": false,
           "title": "AuthCore Security Model",
           "headings": [
-            {
-              "id": "authcore-security-model",
-              "level": 1,
-              "text": "AuthCore Security Model"
-            },
             {
               "id": "password-hashing",
               "level": 2,
@@ -1209,7 +1154,7 @@
               "text": "Password Reuse Blocking"
             },
             {
-              "id": "trusted-players-captcha-bypass",
+              "id": "trusted-players-verification-bypass",
               "level": 3,
               "text": "Trusted Players (verification bypass)"
             },
@@ -1219,7 +1164,7 @@
               "text": "Network Device Fingerprint"
             },
             {
-              "id": "ip-allowdeny-rules",
+              "id": "ip-allow-deny-rules",
               "level": 3,
               "text": "IP Allow/Deny Rules"
             },
@@ -1294,7 +1239,7 @@
               "text": "Limbo Isolation"
             },
             {
-              "id": "ssrf--https-only-outbound",
+              "id": "ssrf-https-only-outbound",
               "level": 2,
               "text": "SSRF & HTTPS-Only Outbound"
             },
@@ -1304,12 +1249,12 @@
               "text": "Resource Safety"
             },
             {
-              "id": "webhook--email-alerting",
+              "id": "webhook-email-alerting",
               "level": 2,
               "text": "Webhook & Email Alerting"
             },
             {
-              "id": "multi-version--build-compatibility",
+              "id": "multi-version-build-compatibility",
               "level": 2,
               "text": "Multi-Version & Build Compatibility"
             },
@@ -1319,7 +1264,7 @@
               "text": "Threat Model"
             },
             {
-              "id": "proxy--forwarding",
+              "id": "proxy-forwarding",
               "level": 3,
               "text": "Proxy & forwarding"
             },
@@ -1341,15 +1286,10 @@
           ]
         },
         {
-          "path": "webpanel.html",
+          "path": "webpanel",
           "overview": false,
           "title": "AuthCore Web Panel",
           "headings": [
-            {
-              "id": "authcore-web-panel",
-              "level": 1,
-              "text": "AuthCore Web Panel"
-            },
             {
               "id": "features",
               "level": 2,
@@ -1386,7 +1326,7 @@
               "text": "1. Generate a token"
             },
             {
-              "id": "2-configure-settingsconf",
+              "id": "2-configure-settings-conf",
               "level": 3,
               "text": "2. Configure settings.conf"
             },
@@ -1426,32 +1366,32 @@
               "text": "API Reference"
             },
             {
-              "id": "get---dashboard",
+              "id": "get-dashboard",
               "level": 3,
               "text": "GET /, Dashboard"
             },
             {
-              "id": "get-metrics--prometheus-metrics",
+              "id": "get-metrics-prometheus-metrics",
               "level": 3,
               "text": "GET /metrics, Prometheus Metrics"
             },
             {
-              "id": "get-apioverview--overview",
+              "id": "get-api-overview-overview",
               "level": 3,
               "text": "GET /api/overview, Overview"
             },
             {
-              "id": "get-apiplayers--player-list",
+              "id": "get-api-players-player-list",
               "level": 3,
               "text": "GET /api/players, Player List"
             },
             {
-              "id": "get-apihistoryuuid--login-history",
+              "id": "get-api-history-uuid-uuid-login-history",
               "level": 3,
               "text": "GET /api/history?uuid=<uuid>, Login History"
             },
             {
-              "id": "post-apiaction--admin-actions",
+              "id": "post-api-action-admin-actions",
               "level": 3,
               "text": "POST /api/action, Admin Actions"
             },
@@ -1461,7 +1401,7 @@
               "text": "Per-action curl examples"
             },
             {
-              "id": "behavior-notes--compatibility",
+              "id": "behavior-notes-compatibility",
               "level": 2,
               "text": "Behavior Notes & Compatibility"
             },
@@ -1476,12 +1416,12 @@
               "text": "Encrypter Argon2 Fallback"
             },
             {
-              "id": "version-fragile-mixins-requiredfalse",
+              "id": "version-fragile-mixins-required-false",
               "level": 3,
               "text": "🧩 Version-Fragile Mixins (required:false)"
             },
             {
-              "id": "multi-version-workspace--host-compatibility-matrix",
+              "id": "multi-version-workspace-host-compatibility-matrix",
               "level": 3,
               "text": "Multi-Version Workspace & Host-Compatibility Matrix"
             },
@@ -1502,10 +1442,10 @@
     {
       "slug": "customdamagenumbers",
       "logo": "/showcase/customdamagenumbers/assets/logo.png?v=6b1972912626",
-      "cover": "/showcase/customdamagenumbers/assets/preview.png",
+      "cover": "/showcase/customdamagenumbers/assets/preview.png?v=5d0ebd808f92",
       "gallery": [
-        "/showcase/customdamagenumbers/assets/preview.png",
-        "/showcase/customdamagenumbers/assets/detail.png"
+        "/showcase/customdamagenumbers/assets/preview.png?v=5d0ebd808f92",
+        "/showcase/customdamagenumbers/assets/detail.png?v=10e0f3a8ba2c"
       ],
       "branch": "master",
       "label": "CustomDamageNumbers",
@@ -1699,47 +1639,10 @@
           ]
         },
         {
-          "path": "project-reference",
-          "overview": false,
-          "title": "Project reference",
-          "headings": [
-            {
-              "id": "customdamagenumbers",
-              "level": 1,
-              "text": "CustomDamageNumbers"
-            },
-            {
-              "id": "what-it-does",
-              "level": 2,
-              "text": "What it does"
-            },
-            {
-              "id": "getting-started",
-              "level": 2,
-              "text": "Getting started"
-            },
-            {
-              "id": "the-deep-dive",
-              "level": 2,
-              "text": "The deep dive"
-            },
-            {
-              "id": "links",
-              "level": 2,
-              "text": "Links"
-            }
-          ]
-        },
-        {
-          "path": "docs.html",
+          "path": "documentation",
           "overview": false,
           "title": "Documentation",
           "headings": [
-            {
-              "id": "documentation",
-              "level": 1,
-              "text": "Documentation"
-            },
             {
               "id": "introduction",
               "level": 2,
@@ -1866,22 +1769,17 @@
               "text": "The plugin disables itself with a message about the jar"
             },
             {
-              "id": "migrating-from-02x",
+              "id": "migrating-from-0-2-x",
               "level": 2,
               "text": "Migrating from 0.2.x"
             }
           ]
         },
         {
-          "path": "examples.html",
+          "path": "examples",
           "overview": false,
           "title": "Examples",
           "headings": [
-            {
-              "id": "examples",
-              "level": 1,
-              "text": "Examples"
-            },
             {
               "id": "install-the-right-jar",
               "level": 2,
@@ -1930,15 +1828,10 @@
           ]
         },
         {
-          "path": "license.html",
+          "path": "license",
           "overview": false,
           "title": "License",
           "headings": [
-            {
-              "id": "license",
-              "level": 1,
-              "text": "License"
-            },
             {
               "id": "what-you-can-do",
               "level": 2,
@@ -1960,16 +1853,43 @@
               "text": "The document that rules"
             }
           ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "CustomDamageNumbers reference",
+          "headings": [
+            {
+              "id": "what-it-does",
+              "level": 2,
+              "text": "What it does"
+            },
+            {
+              "id": "getting-started",
+              "level": 2,
+              "text": "Getting started"
+            },
+            {
+              "id": "the-deep-dive",
+              "level": 2,
+              "text": "The deep dive"
+            },
+            {
+              "id": "links",
+              "level": 2,
+              "text": "Links"
+            }
+          ]
         }
       ]
     },
     {
       "slug": "database-eggs",
       "logo": "/showcase/database-eggs/assets/logo.png?v=a0c9c36a47f9",
-      "cover": "/showcase/database-eggs/assets/preview.png",
+      "cover": "/showcase/database-eggs/assets/preview.png?v=bff077b2264b",
       "gallery": [
-        "/showcase/database-eggs/assets/preview.png",
-        "/showcase/database-eggs/assets/detail.png"
+        "/showcase/database-eggs/assets/preview.png?v=bff077b2264b",
+        "/showcase/database-eggs/assets/detail.png?v=96386d2cf014"
       ],
       "branch": "master",
       "label": "Database-Eggs",
@@ -2133,15 +2053,136 @@
           ]
         },
         {
-          "path": "project-reference",
+          "path": "documentation",
           "overview": false,
-          "title": "Project reference",
+          "title": "Install an egg",
           "headings": [
             {
-              "id": "database-eggs",
-              "level": 1,
-              "text": "Database-Eggs"
+              "id": "requirements",
+              "level": 2,
+              "text": "Requirements"
             },
+            {
+              "id": "import-the-egg",
+              "level": 2,
+              "text": "Import the egg"
+            },
+            {
+              "id": "create-a-server-set-variables",
+              "level": 2,
+              "text": "Create a server & set variables"
+            },
+            {
+              "id": "first-boot-credentials",
+              "level": 2,
+              "text": "First boot & credentials"
+            },
+            {
+              "id": "updating-the-egg",
+              "level": 2,
+              "text": "Updating the egg"
+            },
+            {
+              "id": "troubleshooting",
+              "level": 2,
+              "text": "Troubleshooting"
+            }
+          ]
+        },
+        {
+          "path": "eggs",
+          "overview": false,
+          "title": "Egg catalog",
+          "headings": [
+            {
+              "id": "multi-database",
+              "level": 2,
+              "text": "Multi Database"
+            },
+            {
+              "id": "docker-image-tags",
+              "level": 2,
+              "text": "Docker image tags"
+            },
+            {
+              "id": "databases-included",
+              "level": 2,
+              "text": "Databases included"
+            },
+            {
+              "id": "sql",
+              "level": 3,
+              "text": "SQL"
+            },
+            {
+              "id": "nosql",
+              "level": 3,
+              "text": "NoSQL"
+            },
+            {
+              "id": "in-memory-kv",
+              "level": 3,
+              "text": "In-Memory/KV"
+            },
+            {
+              "id": "vector-search",
+              "level": 3,
+              "text": "Vector/Search"
+            },
+            {
+              "id": "time-series-storage",
+              "level": 3,
+              "text": "Time-Series/Storage"
+            },
+            {
+              "id": "graph-ledger-events",
+              "level": 3,
+              "text": "Graph/Ledger/Events"
+            },
+            {
+              "id": "misc",
+              "level": 3,
+              "text": "Misc"
+            },
+            {
+              "id": "all-exported-variables",
+              "level": 2,
+              "text": "All exported variables"
+            },
+            {
+              "id": "startup-command",
+              "level": 3,
+              "text": "Startup command"
+            }
+          ]
+        },
+        {
+          "path": "examples",
+          "overview": false,
+          "title": "Examples",
+          "headings": [
+            {
+              "id": "1-egg-json-excerpt",
+              "level": 2,
+              "text": "1 · Egg JSON excerpt"
+            },
+            {
+              "id": "2-docker-compose",
+              "level": 2,
+              "text": "2 · Docker Compose"
+            },
+            {
+              "id": "3-panel-import",
+              "level": 2,
+              "text": "3 · Panel import"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Database-Eggs reference",
+          "headings": [
             {
               "id": "the-idea",
               "level": 2,
@@ -2168,157 +2209,16 @@
               "text": "Links"
             }
           ]
-        },
-        {
-          "path": "docs.html",
-          "overview": false,
-          "title": "Install an egg",
-          "headings": [
-            {
-              "id": "install-an-egg",
-              "level": 1,
-              "text": "Install an egg"
-            },
-            {
-              "id": "requirements",
-              "level": 2,
-              "text": "Requirements"
-            },
-            {
-              "id": "import",
-              "level": 2,
-              "text": "Import the egg"
-            },
-            {
-              "id": "server",
-              "level": 2,
-              "text": "Create a server & set variables"
-            },
-            {
-              "id": "first-boot",
-              "level": 2,
-              "text": "First boot & credentials"
-            },
-            {
-              "id": "updating",
-              "level": 2,
-              "text": "Updating the egg"
-            },
-            {
-              "id": "troubleshooting",
-              "level": 2,
-              "text": "Troubleshooting"
-            }
-          ]
-        },
-        {
-          "path": "eggs.html",
-          "overview": false,
-          "title": "Egg catalog",
-          "headings": [
-            {
-              "id": "egg-catalog",
-              "level": 1,
-              "text": "Egg catalog"
-            },
-            {
-              "id": "multi-database",
-              "level": 2,
-              "text": "Multi Database"
-            },
-            {
-              "id": "docker-images",
-              "level": 2,
-              "text": "Docker image tags"
-            },
-            {
-              "id": "engines",
-              "level": 2,
-              "text": "Databases included"
-            },
-            {
-              "id": "sql",
-              "level": 3,
-              "text": "SQL"
-            },
-            {
-              "id": "nosql",
-              "level": 3,
-              "text": "NoSQL"
-            },
-            {
-              "id": "in-memorykv",
-              "level": 3,
-              "text": "In-Memory/KV"
-            },
-            {
-              "id": "vectorsearch",
-              "level": 3,
-              "text": "Vector/Search"
-            },
-            {
-              "id": "time-seriesstorage",
-              "level": 3,
-              "text": "Time-Series/Storage"
-            },
-            {
-              "id": "graphledgerevents",
-              "level": 3,
-              "text": "Graph/Ledger/Events"
-            },
-            {
-              "id": "misc",
-              "level": 3,
-              "text": "Misc"
-            },
-            {
-              "id": "variables",
-              "level": 2,
-              "text": "All exported variables"
-            },
-            {
-              "id": "startup-command",
-              "level": 3,
-              "text": "Startup command"
-            }
-          ]
-        },
-        {
-          "path": "examples.html",
-          "overview": false,
-          "title": "Examples",
-          "headings": [
-            {
-              "id": "examples",
-              "level": 1,
-              "text": "Examples"
-            },
-            {
-              "id": "egg-json",
-              "level": 2,
-              "text": "1 · Egg JSON excerpt"
-            },
-            {
-              "id": "compose",
-              "level": 2,
-              "text": "2 · Docker Compose"
-            },
-            {
-              "id": "panel-import",
-              "level": 2,
-              "text": "3 · Panel import"
-            }
-          ]
         }
       ]
     },
     {
       "slug": "discord-botlists",
       "logo": "/showcase/discord-botlists/assets/logo.png?v=c6c200aa72c1",
-      "cover": "/showcase/discord-botlists/assets/preview.png",
+      "cover": "/showcase/discord-botlists/assets/preview.png?v=9b75340fbe57",
       "gallery": [
-        "/showcase/discord-botlists/assets/preview.png",
-        "/showcase/discord-botlists/assets/detail.png"
+        "/showcase/discord-botlists/assets/preview.png?v=9b75340fbe57",
+        "/showcase/discord-botlists/assets/detail.png?v=11db45928100"
       ],
       "branch": "master",
       "label": "discord-botlists",
@@ -2440,57 +2340,10 @@
           ]
         },
         {
-          "path": "project-reference",
-          "overview": false,
-          "title": "Project reference",
-          "headings": [
-            {
-              "id": "discord-botlists",
-              "level": 1,
-              "text": "discord-botlists"
-            },
-            {
-              "id": "what-it-does",
-              "level": 2,
-              "text": "What it does"
-            },
-            {
-              "id": "the-idea",
-              "level": 2,
-              "text": "The idea"
-            },
-            {
-              "id": "post-a-server-count",
-              "level": 2,
-              "text": "Post a server count"
-            },
-            {
-              "id": "receive-votes",
-              "level": 2,
-              "text": "Receive votes"
-            },
-            {
-              "id": "works-everywhere",
-              "level": 2,
-              "text": "Works everywhere"
-            },
-            {
-              "id": "links",
-              "level": 2,
-              "text": "Links"
-            }
-          ]
-        },
-        {
-          "path": "docs-api-reference.html",
+          "path": "api-reference",
           "overview": false,
           "title": "API Reference",
           "headings": [
-            {
-              "id": "api-reference",
-              "level": 1,
-              "text": "API Reference"
-            },
             {
               "id": "class-botlists-extends-eventemitter",
               "level": 3,
@@ -2524,87 +2377,46 @@
           ]
         },
         {
-          "path": "docs-custom-lists.html",
+          "path": "custom-lists",
           "overview": false,
           "title": "Custom lists",
-          "headings": [
-            {
-              "id": "custom-lists",
-              "level": 1,
-              "text": "Custom lists"
-            }
-          ]
+          "headings": []
         },
         {
-          "path": "docs-fetching-data.html",
+          "path": "fetching-data",
           "overview": false,
           "title": "Fetching data",
-          "headings": [
-            {
-              "id": "fetching-data",
-              "level": 1,
-              "text": "Fetching data"
-            }
-          ]
+          "headings": []
         },
         {
-          "path": "docs-frameworks.html",
+          "path": "frameworks",
           "overview": false,
           "title": "Framework support",
-          "headings": [
-            {
-              "id": "framework-support",
-              "level": 1,
-              "text": "Framework support"
-            }
-          ]
+          "headings": []
         },
         {
-          "path": "docs-installation.html",
+          "path": "installation",
           "overview": false,
           "title": "Installation",
-          "headings": [
-            {
-              "id": "installation",
-              "level": 1,
-              "text": "Installation"
-            }
-          ]
+          "headings": []
         },
         {
-          "path": "docs-introduction.html",
+          "path": "introduction",
           "overview": false,
           "title": "Introduction",
-          "headings": [
-            {
-              "id": "introduction",
-              "level": 1,
-              "text": "Introduction"
-            }
-          ]
+          "headings": []
         },
         {
-          "path": "docs-migration-v1.html",
+          "path": "migration-v1",
           "overview": false,
           "title": "Migrating from v1",
-          "headings": [
-            {
-              "id": "migrating-from-v1",
-              "level": 1,
-              "text": "Migrating from v1"
-            }
-          ]
+          "headings": []
         },
         {
-          "path": "docs-posting-stats.html",
+          "path": "posting-stats",
           "overview": false,
           "title": "Posting stats",
           "headings": [
-            {
-              "id": "posting-stats",
-              "level": 1,
-              "text": "Posting stats"
-            },
             {
               "id": "wire-format-mapping",
               "level": 3,
@@ -2613,27 +2425,16 @@
           ]
         },
         {
-          "path": "docs-rate-limits.html",
+          "path": "rate-limits",
           "overview": false,
           "title": "Rate limit safety",
-          "headings": [
-            {
-              "id": "rate-limit-safety",
-              "level": 1,
-              "text": "Rate limit safety"
-            }
-          ]
+          "headings": []
         },
         {
-          "path": "docs-realtime-events.html",
+          "path": "realtime-events",
           "overview": false,
           "title": "Realtime events",
           "headings": [
-            {
-              "id": "realtime-events",
-              "level": 1,
-              "text": "Realtime events"
-            },
             {
               "id": "using-your-own-http-framework",
               "level": 3,
@@ -2642,15 +2443,10 @@
           ]
         },
         {
-          "path": "docs-setup.html",
+          "path": "setup",
           "overview": false,
           "title": "Setup and tokens",
           "headings": [
-            {
-              "id": "setup-and-tokens",
-              "level": 1,
-              "text": "Setup and tokens"
-            },
             {
               "id": "token-resolution-order",
               "level": 3,
@@ -2659,80 +2455,46 @@
           ]
         },
         {
-          "path": "docs-status-checking.html",
+          "path": "status-checking",
           "overview": false,
           "title": "Status checking",
-          "headings": [
-            {
-              "id": "status-checking",
-              "level": 1,
-              "text": "Status checking"
-            }
-          ]
+          "headings": []
         },
         {
-          "path": "docs-universal-parser.html",
+          "path": "universal-parser",
           "overview": false,
           "title": "Universal parser",
-          "headings": [
-            {
-              "id": "universal-parser",
-              "level": 1,
-              "text": "Universal parser"
-            }
-          ]
+          "headings": []
         },
         {
-          "path": "docs-vote-announcer.html",
+          "path": "vote-announcer",
           "overview": false,
           "title": "Vote announcements",
-          "headings": [
-            {
-              "id": "vote-announcements",
-              "level": 1,
-              "text": "Vote announcements"
-            }
-          ]
+          "headings": []
         },
         {
-          "path": "docs-webhook-security.html",
+          "path": "webhook-security",
           "overview": false,
           "title": "Webhook security",
           "headings": [
             {
-              "id": "webhook-security",
-              "level": 1,
-              "text": "Webhook security"
-            },
-            {
-              "id": "topgg-v1-signed-deliveries",
+              "id": "top-gg-v1-signed-deliveries",
               "level": 3,
               "text": "top.gg v1 signed deliveries"
             }
           ]
         },
         {
-          "path": "docs.html",
+          "path": "documentation",
           "overview": false,
           "title": "Introduction",
-          "headings": [
-            {
-              "id": "introduction",
-              "level": 1,
-              "text": "Introduction"
-            }
-          ]
+          "headings": []
         },
         {
-          "path": "license.html",
+          "path": "license",
           "overview": false,
           "title": "License",
           "headings": [
-            {
-              "id": "license",
-              "level": 1,
-              "text": "License"
-            },
             {
               "id": "what-you-can-do",
               "level": 2,
@@ -2756,14 +2518,67 @@
           ]
         },
         {
-          "path": "status.html",
+          "path": "project-reference",
           "overview": false,
-          "title": "Botlist status board",
+          "title": "discord-botlists reference",
           "headings": [
             {
-              "id": "botlist-status-board",
-              "level": 1,
-              "text": "Botlist status board"
+              "id": "what-it-does",
+              "level": 2,
+              "text": "What it does"
+            },
+            {
+              "id": "the-idea",
+              "level": 2,
+              "text": "The idea"
+            },
+            {
+              "id": "post-a-server-count",
+              "level": 2,
+              "text": "Post a server count"
+            },
+            {
+              "id": "receive-votes",
+              "level": 2,
+              "text": "Receive votes"
+            },
+            {
+              "id": "works-everywhere",
+              "level": 2,
+              "text": "Works everywhere"
+            },
+            {
+              "id": "links",
+              "level": 2,
+              "text": "Links"
+            }
+          ]
+        },
+        {
+          "path": "status",
+          "overview": false,
+          "title": "Botlist status board",
+          "headings": []
+        },
+        {
+          "path": "vote-storage",
+          "overview": false,
+          "title": "Multi-writer vote storage",
+          "headings": [
+            {
+              "id": "current-guarantees",
+              "level": 2,
+              "text": "Current guarantees"
+            },
+            {
+              "id": "proposed-opt-in-transactional-backend",
+              "level": 2,
+              "text": "Proposed opt-in transactional backend"
+            },
+            {
+              "id": "migration-and-acceptance-checks",
+              "level": 2,
+              "text": "Migration and acceptance checks"
             }
           ]
         }
@@ -2772,10 +2587,10 @@
     {
       "slug": "docs",
       "logo": "/showcase/docs/assets/logo.png?v=4e2baee71ce5",
-      "cover": "/showcase/docs/assets/preview.png",
+      "cover": "/showcase/docs/assets/preview.png?v=9cb4c2f920eb",
       "gallery": [
-        "/showcase/docs/assets/preview.png",
-        "/showcase/docs/assets/detail.png"
+        "/showcase/docs/assets/preview.png?v=9cb4c2f920eb",
+        "/showcase/docs/assets/detail.png?v=b78452c9c97e"
       ],
       "branch": "main",
       "label": "Docs Hub",
@@ -2892,10 +2707,10 @@
     {
       "slug": "echoingdeaths",
       "logo": "/showcase/echoingdeaths/assets/logo.png?v=5dad402442e4",
-      "cover": "/showcase/echoingdeaths/assets/preview.png",
+      "cover": "/showcase/echoingdeaths/assets/preview.png?v=2359e0cba4a0",
       "gallery": [
-        "/showcase/echoingdeaths/assets/preview.png",
-        "/showcase/echoingdeaths/assets/detail.png"
+        "/showcase/echoingdeaths/assets/preview.png?v=2359e0cba4a0",
+        "/showcase/echoingdeaths/assets/detail.png?v=6c8a991b62c2"
       ],
       "branch": "master",
       "label": "EchoingDeaths",
@@ -3048,52 +2863,10 @@
           ]
         },
         {
-          "path": "project-reference",
-          "overview": false,
-          "title": "Project reference",
-          "headings": [
-            {
-              "id": "echoingdeaths",
-              "level": 1,
-              "text": "EchoingDeaths"
-            },
-            {
-              "id": "what-it-does",
-              "level": 2,
-              "text": "What it does"
-            },
-            {
-              "id": "who-it-is-for",
-              "level": 2,
-              "text": "Who it is for"
-            },
-            {
-              "id": "getting-started",
-              "level": 2,
-              "text": "Getting started"
-            },
-            {
-              "id": "where-the-detail-lives",
-              "level": 2,
-              "text": "Where the detail lives"
-            },
-            {
-              "id": "links",
-              "level": 2,
-              "text": "Links"
-            }
-          ]
-        },
-        {
-          "path": "commandspermissions.html",
+          "path": "commands-permissions",
           "overview": false,
           "title": "Commands & Permissions",
           "headings": [
-            {
-              "id": "commands-permissions",
-              "level": 1,
-              "text": "Commands & Permissions"
-            },
             {
               "id": "commands",
               "level": 2,
@@ -3112,15 +2885,10 @@
           ]
         },
         {
-          "path": "configuration.html",
+          "path": "configuration",
           "overview": false,
           "title": "Configuration",
           "headings": [
-            {
-              "id": "configuration",
-              "level": 1,
-              "text": "Configuration"
-            },
             {
               "id": "settings",
               "level": 2,
@@ -3147,22 +2915,17 @@
               "text": "fallback"
             },
             {
-              "id": "full-default-config",
+              "id": "full-default-config-yml",
               "level": 2,
               "text": "Full default config.yml"
             }
           ]
         },
         {
-          "path": "curses.html",
+          "path": "curses",
           "overview": false,
           "title": "Curses",
           "headings": [
-            {
-              "id": "curses",
-              "level": 1,
-              "text": "Curses"
-            },
             {
               "id": "how-curses-work",
               "level": 2,
@@ -3259,90 +3022,69 @@
               "text": "Any damage cause"
             },
             {
-              "id": "fallback-curse",
+              "id": "the-fallback-curse",
               "level": 2,
               "text": "The fallback curse"
             }
           ]
         },
         {
-          "path": "docsportal.html",
+          "path": "documentation-portal",
           "overview": false,
           "title": "Documentation Hub",
-          "headings": [
-            {
-              "id": "documentation-hub",
-              "level": 1,
-              "text": "Documentation Hub"
-            }
-          ]
+          "headings": []
         },
         {
-          "path": "examples.html",
+          "path": "examples",
           "overview": false,
           "title": "Copy, paste, curse.",
           "headings": [
             {
-              "id": "copy-paste-curse",
-              "level": 1,
-              "text": "Copy, paste, curse."
-            },
-            {
-              "id": "curse-block",
+              "id": "a-curse-block",
               "level": 2,
               "text": "A curse block"
             },
             {
-              "id": "commands",
+              "id": "command-usage",
               "level": 2,
               "text": "Command usage"
             },
             {
-              "id": "messages",
+              "id": "message-format",
               "level": 2,
               "text": "Message format"
             }
           ]
         },
         {
-          "path": "faq.html",
+          "path": "faq",
           "overview": false,
           "title": "FAQ",
           "headings": [
             {
-              "id": "faq",
-              "level": 1,
-              "text": "FAQ"
-            },
-            {
-              "id": "faq-2",
+              "id": "frequently-asked-questions",
               "level": 2,
               "text": "Frequently asked questions"
             }
           ]
         },
         {
-          "path": "gettingstarted.html",
+          "path": "getting-started",
           "overview": false,
           "title": "Getting Started",
           "headings": [
-            {
-              "id": "getting-started",
-              "level": 1,
-              "text": "Getting Started"
-            },
             {
               "id": "requirements",
               "level": 2,
               "text": "Requirements"
             },
             {
-              "id": "install",
+              "id": "installation",
               "level": 2,
               "text": "Installation"
             },
             {
-              "id": "first-steps",
+              "id": "first-steps-in-game",
               "level": 2,
               "text": "First steps in game"
             },
@@ -3354,34 +3096,61 @@
           ]
         },
         {
-          "path": "license.html",
+          "path": "license",
           "overview": false,
           "title": "Free to use. Not for sale.",
           "headings": [
-            {
-              "id": "free-to-use-not-for-sale",
-              "level": 1,
-              "text": "Free to use. Not for sale."
-            },
             {
               "id": "what-you-can-do",
               "level": 2,
               "text": "What you can do"
             },
             {
-              "id": "what-you-cant-do",
+              "id": "what-you-can-t-do",
               "level": 2,
               "text": "What you can't do"
             },
             {
-              "id": "attribution",
+              "id": "keep-the-notices",
               "level": 2,
               "text": "Keep the notices"
             },
             {
-              "id": "full-text",
+              "id": "the-full-license-text",
               "level": 2,
               "text": "The full license text"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "EchoingDeaths reference",
+          "headings": [
+            {
+              "id": "what-it-does",
+              "level": 2,
+              "text": "What it does"
+            },
+            {
+              "id": "who-it-is-for",
+              "level": 2,
+              "text": "Who it is for"
+            },
+            {
+              "id": "getting-started",
+              "level": 2,
+              "text": "Getting started"
+            },
+            {
+              "id": "where-the-detail-lives",
+              "level": 2,
+              "text": "Where the detail lives"
+            },
+            {
+              "id": "links",
+              "level": 2,
+              "text": "Links"
             }
           ]
         }
@@ -3390,10 +3159,10 @@
     {
       "slug": "fyrdrop",
       "logo": "/showcase/fyrdrop/assets/logo.png?v=60d28fc75982",
-      "cover": "/showcase/fyrdrop/assets/preview.png",
+      "cover": "/showcase/fyrdrop/assets/preview.png?v=3c42e72bffb2",
       "gallery": [
-        "/showcase/fyrdrop/assets/preview.png",
-        "/showcase/fyrdrop/assets/detail.png"
+        "/showcase/fyrdrop/assets/preview.png?v=3c42e72bffb2",
+        "/showcase/fyrdrop/assets/detail.png?v=fea16d6b68f3"
       ],
       "branch": "main",
       "label": "FYRDrop",
@@ -3532,13 +3301,8 @@
         {
           "path": "project-reference",
           "overview": false,
-          "title": "Project reference",
+          "title": "FYRDrop reference",
           "headings": [
-            {
-              "id": "fyrdrop",
-              "level": 1,
-              "text": "FYRDrop"
-            },
             {
               "id": "features",
               "level": 2,
@@ -3691,10 +3455,10 @@
     {
       "slug": "fyrwall",
       "logo": "/showcase/fyrwall/assets/logo.png?v=843e7169b788",
-      "cover": "/showcase/fyrwall/assets/preview.png",
+      "cover": "/showcase/fyrwall/assets/preview.png?v=572a1f093a21",
       "gallery": [
-        "/showcase/fyrwall/assets/preview.png",
-        "/showcase/fyrwall/assets/detail.png"
+        "/showcase/fyrwall/assets/preview.png?v=572a1f093a21",
+        "/showcase/fyrwall/assets/detail.png?v=b960d0173eff"
       ],
       "branch": "master",
       "label": "FYRwall",
@@ -3878,57 +3642,10 @@
           ]
         },
         {
-          "path": "project-reference",
-          "overview": false,
-          "title": "Project reference",
-          "headings": [
-            {
-              "id": "fyrwall",
-              "level": 1,
-              "text": "FYRwall"
-            },
-            {
-              "id": "what-it-does",
-              "level": 2,
-              "text": "What it does"
-            },
-            {
-              "id": "who-it-is-for",
-              "level": 2,
-              "text": "Who it is for"
-            },
-            {
-              "id": "getting-started",
-              "level": 2,
-              "text": "Getting started"
-            },
-            {
-              "id": "architecture-in-one-minute",
-              "level": 2,
-              "text": "Architecture in one minute"
-            },
-            {
-              "id": "where-the-detail-lives",
-              "level": 2,
-              "text": "Where the detail lives"
-            },
-            {
-              "id": "links",
-              "level": 2,
-              "text": "Links"
-            }
-          ]
-        },
-        {
           "path": "architecture",
           "overview": false,
           "title": "Architecture",
           "headings": [
-            {
-              "id": "architecture",
-              "level": 1,
-              "text": "Architecture"
-            },
             {
               "id": "target-agent-model",
               "level": 2,
@@ -3966,11 +3683,6 @@
           "overview": false,
           "title": "Configuration",
           "headings": [
-            {
-              "id": "configuration",
-              "level": 1,
-              "text": "Configuration"
-            },
             {
               "id": "full-example",
               "level": 2,
@@ -4039,11 +3751,6 @@
           "title": "Running FYRwall in Docker",
           "headings": [
             {
-              "id": "running-fyrwall-in-docker",
-              "level": 1,
-              "text": "Running FYRwall in Docker"
-            },
-            {
               "id": "quick-start",
               "level": 2,
               "text": "Quick start"
@@ -4059,7 +3766,7 @@
               "text": "Remote agents"
             },
             {
-              "id": "why-the-agent-needs-host-network-netadmin",
+              "id": "why-the-agent-needs-host-network-net-admin",
               "level": 3,
               "text": "Why the agent needs host network + NET_ADMIN"
             },
@@ -4075,11 +3782,6 @@
           "overview": false,
           "title": "Writing FYRwall Extensions - Developer Guide",
           "headings": [
-            {
-              "id": "writing-fyrwall-extensions-developer-guide",
-              "level": 1,
-              "text": "Writing FYRwall Extensions - Developer Guide"
-            },
             {
               "id": "structure",
               "level": 2,
@@ -4108,11 +3810,6 @@
           "title": "Extensions",
           "headings": [
             {
-              "id": "extensions",
-              "level": 1,
-              "text": "Extensions"
-            },
-            {
               "id": "what-extensions-are",
               "level": 2,
               "text": "What extensions are"
@@ -4140,11 +3837,6 @@
           "title": "FAQ",
           "headings": [
             {
-              "id": "faq",
-              "level": 1,
-              "text": "FAQ"
-            },
-            {
               "id": "is-fyrwall-really-free",
               "level": 2,
               "text": "Is FYRwall really free?"
@@ -4156,11 +3848,6 @@
           "overview": false,
           "title": "Installation",
           "headings": [
-            {
-              "id": "installation",
-              "level": 1,
-              "text": "Installation"
-            },
             {
               "id": "requirements",
               "level": 2,
@@ -4219,11 +3906,6 @@
           "title": "License:",
           "headings": [
             {
-              "id": "license",
-              "level": 1,
-              "text": "License:"
-            },
-            {
               "id": "what-you-can-do",
               "level": 2,
               "text": "What you can do"
@@ -4250,11 +3932,6 @@
           "overview": false,
           "title": "Operating FYRwall",
           "headings": [
-            {
-              "id": "operating-fyrwall",
-              "level": 1,
-              "text": "Operating FYRwall"
-            },
             {
               "id": "daily-workflow",
               "level": 2,
@@ -4283,15 +3960,47 @@
           ]
         },
         {
+          "path": "project-reference",
+          "overview": false,
+          "title": "FYRwall reference",
+          "headings": [
+            {
+              "id": "what-it-does",
+              "level": 2,
+              "text": "What it does"
+            },
+            {
+              "id": "who-it-is-for",
+              "level": 2,
+              "text": "Who it is for"
+            },
+            {
+              "id": "getting-started",
+              "level": 2,
+              "text": "Getting started"
+            },
+            {
+              "id": "architecture-in-one-minute",
+              "level": 2,
+              "text": "Architecture in one minute"
+            },
+            {
+              "id": "where-the-detail-lives",
+              "level": 2,
+              "text": "Where the detail lives"
+            },
+            {
+              "id": "links",
+              "level": 2,
+              "text": "Links"
+            }
+          ]
+        },
+        {
           "path": "releases",
           "overview": false,
           "title": "Releases and",
           "headings": [
-            {
-              "id": "releases-and",
-              "level": 1,
-              "text": "Releases and"
-            },
             {
               "id": "what-a-release-contains",
               "level": 2,
@@ -4345,11 +4054,6 @@
           "title": "Safety and",
           "headings": [
             {
-              "id": "safety-and",
-              "level": 1,
-              "text": "Safety and"
-            },
-            {
               "id": "structural-validation",
               "level": 2,
               "text": "Structural validation"
@@ -4381,11 +4085,6 @@
           "overview": false,
           "title": "Security Model",
           "headings": [
-            {
-              "id": "security-model",
-              "level": 1,
-              "text": "Security Model"
-            },
             {
               "id": "privilege-separation",
               "level": 2,
@@ -4424,17 +4123,12 @@
           "title": "Troubleshooting",
           "headings": [
             {
-              "id": "troubleshooting",
-              "level": 1,
-              "text": "Troubleshooting"
-            },
-            {
               "id": "web-ui-unreachable",
               "level": 2,
               "text": "Web UI unreachable"
             },
             {
-              "id": "writes-blocked-fwbackendconflict",
+              "id": "writes-blocked-fw-backend-conflict",
               "level": 2,
               "text": "Writes blocked (FW_BACKEND_CONFLICT)"
             },
@@ -4465,11 +4159,6 @@
           "overview": false,
           "title": "Updating",
           "headings": [
-            {
-              "id": "updating",
-              "level": 1,
-              "text": "Updating"
-            },
             {
               "id": "in-tool-notification-enable-update-checks-in-settings-or-config",
               "level": 2,
@@ -4502,10 +4191,10 @@
     {
       "slug": "github",
       "logo": "/showcase/github/assets/logo.png?v=42fc621bd048",
-      "cover": "/showcase/github/assets/preview.png",
+      "cover": "/showcase/github/assets/preview.png?v=25eda54d0da6",
       "gallery": [
-        "/showcase/github/assets/preview.png",
-        "/showcase/github/assets/detail.png"
+        "/showcase/github/assets/preview.png?v=25eda54d0da6",
+        "/showcase/github/assets/detail.png?v=c9716d9ae4a4"
       ],
       "branch": "main",
       "label": "Organization Profile",
@@ -4629,10 +4318,10 @@
     {
       "slug": "hbs-tool",
       "logo": "/showcase/hbs-tool/assets/logo.png?v=ef9b0de0714c",
-      "cover": "/showcase/hbs-tool/assets/preview.png",
+      "cover": "/showcase/hbs-tool/assets/preview.png?v=f715281803e1",
       "gallery": [
-        "/showcase/hbs-tool/assets/preview.png",
-        "/showcase/hbs-tool/assets/detail.png"
+        "/showcase/hbs-tool/assets/preview.png?v=f715281803e1",
+        "/showcase/hbs-tool/assets/detail.png?v=99cc45778706"
       ],
       "branch": "main",
       "label": "HBS-Tool",
@@ -4757,46 +4446,9 @@
           ]
         },
         {
-          "path": "project-reference",
+          "path": "dashboard",
           "overview": false,
-          "title": "Project reference",
-          "headings": [
-            {
-              "id": "hbs-tool",
-              "level": 1,
-              "text": "HBS-Tool"
-            },
-            {
-              "id": "what-it-is",
-              "level": 2,
-              "text": "What it is"
-            },
-            {
-              "id": "what-it-does",
-              "level": 2,
-              "text": "What it does"
-            },
-            {
-              "id": "getting-started",
-              "level": 2,
-              "text": "Getting started"
-            },
-            {
-              "id": "where-the-detail-lives",
-              "level": 2,
-              "text": "Where the detail lives"
-            },
-            {
-              "id": "links",
-              "level": 2,
-              "text": "Links"
-            }
-          ]
-        },
-        {
-          "path": "docs-dashboard.html",
-          "overview": false,
-          "title": "Docs Dashboard",
+          "title": "Dashboard",
           "headings": [
             {
               "id": "install-run",
@@ -4836,9 +4488,9 @@
           ]
         },
         {
-          "path": "docs-extractor.html",
+          "path": "extractor",
           "overview": false,
-          "title": "Docs Extractor",
+          "title": "Extractor",
           "headings": [
             {
               "id": "build",
@@ -4873,9 +4525,9 @@
           ]
         },
         {
-          "path": "docs-first-scan.html",
+          "path": "first-scan",
           "overview": false,
-          "title": "Docs First Scan",
+          "title": "First Scan",
           "headings": [
             {
               "id": "step-1-start-the-dashboard-5-minutes-one-time",
@@ -4905,41 +4557,41 @@
           ]
         },
         {
-          "path": "docs-getting-started.html",
+          "path": "getting-started",
           "overview": false,
-          "title": "Docs Getting Started",
+          "title": "Getting Started",
           "headings": [
             {
-              "id": "install-and-open-the-dashboard",
+              "id": "1-install-and-open-the-dashboard",
               "level": 2,
               "text": "1. Install and open the dashboard"
             },
             {
-              "id": "create-a-campaign-and-generate-an-extractor",
+              "id": "2-create-a-campaign-and-generate-an-extractor",
               "level": 2,
               "text": "2. Create a campaign and generate an extractor"
             },
             {
-              "id": "scan-a-server-offline-read-only",
+              "id": "3-scan-a-server-offline-read-only",
               "level": 2,
               "text": "3. Scan a server (offline, read-only)"
             },
             {
-              "id": "get-the-report-into-the-dashboard",
+              "id": "4-get-the-report-into-the-dashboard",
               "level": 2,
               "text": "4. Get the report into the dashboard"
             },
             {
-              "id": "read-the-results",
+              "id": "5-read-the-results",
               "level": 2,
               "text": "5. Read the results"
             }
           ]
         },
         {
-          "path": "docs-security-model.html",
+          "path": "security-model",
           "overview": false,
-          "title": "Docs Security Model",
+          "title": "Security Model",
           "headings": [
             {
               "id": "hbs-v2-envelope-93-byte-header-little-endian",
@@ -4969,15 +4621,15 @@
           ]
         },
         {
-          "path": "docs-testcases.html",
+          "path": "testcases",
           "overview": false,
-          "title": "Docs Testcases",
+          "title": "Testcases",
           "headings": []
         },
         {
-          "path": "docs-validation.html",
+          "path": "validation",
           "overview": false,
-          "title": "Docs Validation",
+          "title": "Validation",
           "headings": [
             {
               "id": "unit-integration",
@@ -4997,7 +4649,7 @@
           ]
         },
         {
-          "path": "examples.html",
+          "path": "examples",
           "overview": false,
           "title": "Examples",
           "headings": [
@@ -5005,36 +4657,11 @@
               "id": "linux-non-root-fully-offline",
               "level": 2,
               "text": "Linux, non-root, fully offline"
-            },
-            {
-              "id": "air-gapped-push-over-a-jump-host",
-              "level": 2,
-              "text": "Air-gapped push over a jump host"
-            },
-            {
-              "id": "filtered-re-scan-of-one-category",
-              "level": 2,
-              "text": "Filtered re-scan of one category"
-            },
-            {
-              "id": "windows-scripted-ci-run",
-              "level": 2,
-              "text": "Windows scripted / CI run"
-            },
-            {
-              "id": "create-a-campaign-and-issuance-via-api",
-              "level": 2,
-              "text": "Create a campaign and issuance via API"
-            },
-            {
-              "id": "batch-upload-a-fleet-of-reports",
-              "level": 2,
-              "text": "Batch upload a fleet of reports"
             }
           ]
         },
         {
-          "path": "license.html",
+          "path": "license",
           "overview": false,
           "title": "License",
           "headings": [
@@ -5046,15 +4673,42 @@
           ]
         },
         {
-          "path": "security/edr-compatibility",
+          "path": "project-reference",
+          "overview": false,
+          "title": "HBS-Tool reference",
+          "headings": [
+            {
+              "id": "what-it-is",
+              "level": 2,
+              "text": "What it is"
+            },
+            {
+              "id": "what-it-does",
+              "level": 2,
+              "text": "What it does"
+            },
+            {
+              "id": "getting-started",
+              "level": 2,
+              "text": "Getting started"
+            },
+            {
+              "id": "where-the-detail-lives",
+              "level": 2,
+              "text": "Where the detail lives"
+            },
+            {
+              "id": "links",
+              "level": 2,
+              "text": "Links"
+            }
+          ]
+        },
+        {
+          "path": "security-edr-compatibility",
           "overview": false,
           "title": "Endpoint security:",
           "headings": [
-            {
-              "id": "endpoint-security",
-              "level": 1,
-              "text": "Endpoint security:"
-            },
             {
               "id": "1",
               "level": 2,
@@ -5106,16 +4760,153 @@
               "text": "6."
             }
           ]
+        },
+        {
+          "path": "asset-management",
+          "overview": false,
+          "title": "Asset management module — design & delivery plan",
+          "headings": [
+            {
+              "id": "1-goal-and-non-goals",
+              "level": 2,
+              "text": "1. Goal and non-goals"
+            },
+            {
+              "id": "2-why-this-is-a-real-project-not-a-page",
+              "level": 2,
+              "text": "2. Why this is a real project, not a page"
+            },
+            {
+              "id": "3-two-binaries-on-purpose",
+              "level": 2,
+              "text": "3. Two binaries, on purpose"
+            },
+            {
+              "id": "the-agent-agent",
+              "level": 3,
+              "text": "The agent (agent/)"
+            },
+            {
+              "id": "3b-data-flow",
+              "level": 2,
+              "text": "3b. Data flow"
+            },
+            {
+              "id": "4-field-inventory-what-everything-means",
+              "level": 2,
+              "text": "4. Field inventory (what \"everything\" means)"
+            },
+            {
+              "id": "hardware-firmware",
+              "level": 3,
+              "text": "Hardware & firmware"
+            },
+            {
+              "id": "os-patch-lifecycle",
+              "level": 3,
+              "text": "OS, patch, lifecycle"
+            },
+            {
+              "id": "software",
+              "level": 3,
+              "text": "Software"
+            },
+            {
+              "id": "services-drivers-scheduled-work",
+              "level": 3,
+              "text": "Services, drivers, scheduled work"
+            },
+            {
+              "id": "network-adapters-addressing-routes-dns",
+              "level": 3,
+              "text": "Network: adapters, addressing, routes, DNS"
+            },
+            {
+              "id": "sockets-and-traffic",
+              "level": 3,
+              "text": "Sockets and traffic"
+            },
+            {
+              "id": "accounts-groups-domain",
+              "level": 3,
+              "text": "Accounts, groups, domain"
+            },
+            {
+              "id": "policy-and-gpo-windows-centric",
+              "level": 3,
+              "text": "Policy and GPO (Windows-centric)"
+            },
+            {
+              "id": "security-products-and-posture",
+              "level": 3,
+              "text": "Security products and posture"
+            },
+            {
+              "id": "resource-usage",
+              "level": 3,
+              "text": "Resource usage"
+            },
+            {
+              "id": "virtualisation-cloud-context",
+              "level": 3,
+              "text": "Virtualisation / cloud context"
+            },
+            {
+              "id": "5-report-shape-volume-and-retention",
+              "level": 2,
+              "text": "5. Report shape, volume and retention"
+            },
+            {
+              "id": "6-transport-and-opsec",
+              "level": 2,
+              "text": "6. Transport and \"OPSEC\""
+            },
+            {
+              "id": "7-later-modification-and-screen-share-shape-only",
+              "level": 2,
+              "text": "7. Later: modification and screen share (shape only)"
+            },
+            {
+              "id": "8-delivery-plan",
+              "level": 2,
+              "text": "8. Delivery plan"
+            },
+            {
+              "id": "9-decisions-resolved-2026-12",
+              "level": 2,
+              "text": "9. Decisions (resolved 2026-12)"
+            },
+            {
+              "id": "9-what-this-build-actually-implements",
+              "level": 2,
+              "text": "9. What this build actually implements"
+            },
+            {
+              "id": "transport-was-6-tls-1-3-noise-xx-sealed-envelope",
+              "level": 3,
+              "text": "Transport (was §6, \"TLS 1.3 + Noise XX + sealed envelope\")"
+            },
+            {
+              "id": "domains-was-the-p1-row",
+              "level": 3,
+              "text": "Domains (was the P1 row)"
+            },
+            {
+              "id": "actions-and-screen-capture-implemented",
+              "level": 3,
+              "text": "Actions and screen capture (implemented)"
+            }
+          ]
         }
       ]
     },
     {
       "slug": "linkfyr",
       "logo": "/showcase/linkfyr/assets/logo.png?v=9796e2325e1e",
-      "cover": "/showcase/linkfyr/assets/preview.png",
+      "cover": "/showcase/linkfyr/assets/preview.png?v=a79ba4f40e89",
       "gallery": [
-        "/showcase/linkfyr/assets/preview.png",
-        "/showcase/linkfyr/assets/detail.png"
+        "/showcase/linkfyr/assets/preview.png?v=a79ba4f40e89",
+        "/showcase/linkfyr/assets/detail.png?v=9c968f99e5ba"
       ],
       "branch": "main",
       "label": "LinkFYR",
@@ -5247,52 +5038,10 @@
           ]
         },
         {
-          "path": "project-reference",
-          "overview": false,
-          "title": "Project reference",
-          "headings": [
-            {
-              "id": "linkfyr",
-              "level": 1,
-              "text": "LinkFYR"
-            },
-            {
-              "id": "what-it-does",
-              "level": 2,
-              "text": "What it does"
-            },
-            {
-              "id": "who-it-is-for",
-              "level": 2,
-              "text": "Who it is for"
-            },
-            {
-              "id": "getting-started",
-              "level": 2,
-              "text": "Getting started"
-            },
-            {
-              "id": "where-the-detail-lives",
-              "level": 2,
-              "text": "Where the detail lives"
-            },
-            {
-              "id": "links",
-              "level": 2,
-              "text": "Links"
-            }
-          ]
-        },
-        {
-          "path": "docs-adr0001-application-shell.html",
+          "path": "adr-0001-application-shell",
           "overview": false,
           "title": "ADR-0001: Application shell",
           "headings": [
-            {
-              "id": "adr-0001-application-shell",
-              "level": 1,
-              "text": "ADR-0001: Application shell"
-            },
             {
               "id": "status",
               "level": 4,
@@ -5321,15 +5070,10 @@
           ]
         },
         {
-          "path": "docs-architecture.html",
+          "path": "architecture",
           "overview": false,
           "title": "Architecture",
           "headings": [
-            {
-              "id": "architecture",
-              "level": 1,
-              "text": "Architecture"
-            },
             {
               "id": "1-product-thesis",
               "level": 3,
@@ -5378,15 +5122,10 @@
           ]
         },
         {
-          "path": "docs-competitors.html",
+          "path": "competitors",
           "overview": false,
           "title": "Competitor matrix",
           "headings": [
-            {
-              "id": "competitor-matrix",
-              "level": 1,
-              "text": "Competitor matrix"
-            },
             {
               "id": "multi-wan-bonding",
               "level": 3,
@@ -5398,7 +5137,7 @@
               "text": "Speedify"
             },
             {
-              "id": "peplinkspeedfusion-openmptcprouter-mwan3",
+              "id": "peplink-speedfusion-openmptcprouter-mwan3",
               "level": 3,
               "text": "Peplink/SpeedFusion, OpenMPTCProuter, mwan3"
             },
@@ -5423,7 +5162,7 @@
               "text": "Little Snitch (macOS)"
             },
             {
-              "id": "portmaster-macoslinux-safing",
+              "id": "portmaster-macos-linux-safing",
               "level": 3,
               "text": "Portmaster (macOS/Linux, Safing)"
             },
@@ -5448,7 +5187,7 @@
               "text": "VPN / identity"
             },
             {
-              "id": "tailscalezerotier",
+              "id": "tailscale-zerotier",
               "level": 3,
               "text": "Tailscale/ZeroTier"
             },
@@ -5470,15 +5209,10 @@
           ]
         },
         {
-          "path": "docs-daemon.html",
+          "path": "daemon",
           "overview": false,
           "title": "linkfyrd service",
           "headings": [
-            {
-              "id": "linkfyrd-service",
-              "level": 1,
-              "text": "linkfyrd service"
-            },
             {
               "id": "windows-service-via-scm",
               "level": 3,
@@ -5502,15 +5236,10 @@
           ]
         },
         {
-          "path": "docs-edge.html",
+          "path": "edge",
           "overview": false,
           "title": "Edge node",
           "headings": [
-            {
-              "id": "edge-node",
-              "level": 1,
-              "text": "Edge node"
-            },
             {
               "id": "self-hosted-free-first-class",
               "level": 3,
@@ -5529,15 +5258,10 @@
           ]
         },
         {
-          "path": "docs-flow-rules.html",
+          "path": "flow-rules",
           "overview": false,
           "title": "Flow Rules",
           "headings": [
-            {
-              "id": "flow-rules",
-              "level": 1,
-              "text": "Flow Rules"
-            },
             {
               "id": "model",
               "level": 3,
@@ -5571,15 +5295,10 @@
           ]
         },
         {
-          "path": "docs-mobile.html",
+          "path": "mobile",
           "overview": false,
           "title": "Mobile companion",
           "headings": [
-            {
-              "id": "mobile-companion",
-              "level": 1,
-              "text": "Mobile companion"
-            },
             {
               "id": "1-start-the-daemon-on-your-pc",
               "level": 3,
@@ -5608,15 +5327,10 @@
           ]
         },
         {
-          "path": "docs-platform-support.html",
+          "path": "platform-support",
           "overview": false,
           "title": "Platform support",
           "headings": [
-            {
-              "id": "platform-support",
-              "level": 1,
-              "text": "Platform support"
-            },
             {
               "id": "build-targets",
               "level": 3,
@@ -5640,15 +5354,10 @@
           ]
         },
         {
-          "path": "docs-protocol.html",
+          "path": "protocol",
           "overview": false,
           "title": "Fusion protocol",
           "headings": [
-            {
-              "id": "fusion-protocol",
-              "level": 1,
-              "text": "Fusion protocol"
-            },
             {
               "id": "goal",
               "level": 3,
@@ -5677,22 +5386,17 @@
           ]
         },
         {
-          "path": "docs-releases.html",
+          "path": "releases",
           "overview": false,
           "title": "Release engineering",
           "headings": [
-            {
-              "id": "release-engineering",
-              "level": 1,
-              "text": "Release engineering"
-            },
             {
               "id": "channels",
               "level": 3,
               "text": "Channels"
             },
             {
-              "id": "pipeline-github-actions-githubworkflows",
+              "id": "pipeline-github-actions-github-workflows",
               "level": 3,
               "text": "Pipeline (GitHub Actions, .github/workflows/)"
             },
@@ -5702,7 +5406,7 @@
               "text": "Artifacts layout (GitHub Releases)"
             },
             {
-              "id": "install-scripts-defensive-in-scripts-served-from-reporaw-or-cdn",
+              "id": "install-scripts-defensive-in-scripts-served-from-repo-raw-or-cdn",
               "level": 3,
               "text": "Install scripts (defensive, in /scripts, served from repo/raw or CDN)"
             },
@@ -5719,15 +5423,10 @@
           ]
         },
         {
-          "path": "docs-roadmap.html",
+          "path": "roadmap",
           "overview": false,
           "title": "Roadmap",
           "headings": [
-            {
-              "id": "roadmap",
-              "level": 1,
-              "text": "Roadmap"
-            },
             {
               "id": "phase-0-research-architecture-this-repo-start",
               "level": 3,
@@ -5744,12 +5443,12 @@
               "text": "Phase 2. Monitoring deep-dive"
             },
             {
-              "id": "phase-26-tool-registry-bridges-daemon-shipped",
+              "id": "phase-2-6-tool-registry-bridges-daemon-shipped",
               "level": 3,
               "text": "Phase 2.6. Tool registry, bridges, daemon (shipped)"
             },
             {
-              "id": "phase-25-optimization-toolkit-shipped",
+              "id": "phase-2-5-optimization-toolkit-shipped",
               "level": 3,
               "text": "Phase 2.5. Optimization Toolkit (shipped)"
             },
@@ -5796,15 +5495,10 @@
           ]
         },
         {
-          "path": "docs-security.html",
+          "path": "security",
           "overview": false,
           "title": "Security engineering",
           "headings": [
-            {
-              "id": "security-engineering",
-              "level": 1,
-              "text": "Security engineering"
-            },
             {
               "id": "principles",
               "level": 3,
@@ -5828,15 +5522,10 @@
           ]
         },
         {
-          "path": "docs-threat-model.html",
+          "path": "threat-model",
           "overview": false,
           "title": "Threat model",
           "headings": [
-            {
-              "id": "threat-model",
-              "level": 1,
-              "text": "Threat model"
-            },
             {
               "id": "assets",
               "level": 3,
@@ -5865,15 +5554,10 @@
           ]
         },
         {
-          "path": "docs-user-demand-research.html",
+          "path": "user-demand-research",
           "overview": false,
           "title": "User demand research",
           "headings": [
-            {
-              "id": "user-demand-research",
-              "level": 1,
-              "text": "User demand research"
-            },
             {
               "id": "recurring-asks-linkfyr-requirements",
               "level": 3,
@@ -5892,27 +5576,22 @@
           ]
         },
         {
-          "path": "docs-ux.html",
+          "path": "ux",
           "overview": false,
           "title": "UX and design system",
           "headings": [
-            {
-              "id": "ux-and-design-system",
-              "level": 1,
-              "text": "UX and design system"
-            },
             {
               "id": "feel",
               "level": 3,
               "text": "Feel"
             },
             {
-              "id": "design-tokens-implemented-in-packagesuitokenscss",
+              "id": "design-tokens-implemented-in-packages-ui-tokens-css",
               "level": 3,
               "text": "Design tokens (implemented in packages/ui/tokens.css)"
             },
             {
-              "id": "components-packagesui-primitives",
+              "id": "components-packages-ui-primitives",
               "level": 3,
               "text": "Components (packages/ui primitives)"
             },
@@ -5934,15 +5613,10 @@
           ]
         },
         {
-          "path": "docs.html",
+          "path": "documentation",
           "overview": false,
           "title": "Documentation",
           "headings": [
-            {
-              "id": "documentation",
-              "level": 1,
-              "text": "Documentation"
-            },
             {
               "id": "start-here",
               "level": 2,
@@ -5959,16 +5633,48 @@
               "text": "Design and background"
             }
           ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "LinkFYR reference",
+          "headings": [
+            {
+              "id": "what-it-does",
+              "level": 2,
+              "text": "What it does"
+            },
+            {
+              "id": "who-it-is-for",
+              "level": 2,
+              "text": "Who it is for"
+            },
+            {
+              "id": "getting-started",
+              "level": 2,
+              "text": "Getting started"
+            },
+            {
+              "id": "where-the-detail-lives",
+              "level": 2,
+              "text": "Where the detail lives"
+            },
+            {
+              "id": "links",
+              "level": 2,
+              "text": "Links"
+            }
+          ]
         }
       ]
     },
     {
       "slug": "minecraft-eggs",
       "logo": "/showcase/minecraft-eggs/assets/logo.png?v=ee9af826d695",
-      "cover": "/showcase/minecraft-eggs/assets/preview.png",
+      "cover": "/showcase/minecraft-eggs/assets/preview.png?v=cd93ad630e88",
       "gallery": [
-        "/showcase/minecraft-eggs/assets/preview.png",
-        "/showcase/minecraft-eggs/assets/detail.png"
+        "/showcase/minecraft-eggs/assets/preview.png?v=cd93ad630e88",
+        "/showcase/minecraft-eggs/assets/detail.png?v=f40b603626d4"
       ],
       "branch": "master",
       "label": "Minecraft-Eggs",
@@ -6137,15 +5843,218 @@
           ]
         },
         {
-          "path": "project-reference",
+          "path": "documentation",
           "overview": false,
-          "title": "Project reference",
+          "title": "Documentation",
           "headings": [
             {
-              "id": "minecraft-eggs",
-              "level": 1,
-              "text": "Minecraft-Eggs"
+              "id": "import-the-egg",
+              "level": 2,
+              "text": "Import the egg"
             },
+            {
+              "id": "create-the-server",
+              "level": 2,
+              "text": "Create the server"
+            },
+            {
+              "id": "set-the-core-variables",
+              "level": 2,
+              "text": "Set the core variables"
+            },
+            {
+              "id": "panel-features-eula",
+              "level": 2,
+              "text": "Panel features & EULA"
+            },
+            {
+              "id": "java-memory-guidance",
+              "level": 2,
+              "text": "Java & memory guidance"
+            },
+            {
+              "id": "reinstalls-safe-switching",
+              "level": 2,
+              "text": "Reinstalls & safe switching"
+            },
+            {
+              "id": "stop-behavior",
+              "level": 2,
+              "text": "Stop behavior"
+            },
+            {
+              "id": "troubleshooting",
+              "level": 2,
+              "text": "Troubleshooting"
+            }
+          ]
+        },
+        {
+          "path": "eggs",
+          "overview": false,
+          "title": "Eggs",
+          "headings": [
+            {
+              "id": "egg-facts",
+              "level": 2,
+              "text": "Egg facts"
+            },
+            {
+              "id": "docker-images",
+              "level": 2,
+              "text": "Docker images"
+            },
+            {
+              "id": "startup-stop",
+              "level": 2,
+              "text": "Startup & stop"
+            },
+            {
+              "id": "panel-features",
+              "level": 2,
+              "text": "Panel features"
+            },
+            {
+              "id": "egg-self-update",
+              "level": 2,
+              "text": "Egg self-update"
+            },
+            {
+              "id": "variables",
+              "level": 2,
+              "text": "Variables"
+            },
+            {
+              "id": "server-selection",
+              "level": 3,
+              "text": "Server Selection"
+            },
+            {
+              "id": "github-installs",
+              "level": 3,
+              "text": "GitHub Installs"
+            },
+            {
+              "id": "java-performance",
+              "level": 3,
+              "text": "Java & Performance"
+            },
+            {
+              "id": "server-properties",
+              "level": 3,
+              "text": "server.properties"
+            },
+            {
+              "id": "content-maintenance",
+              "level": 3,
+              "text": "Content & Maintenance"
+            },
+            {
+              "id": "console-panel",
+              "level": 3,
+              "text": "Console & Panel"
+            },
+            {
+              "id": "custom-engine",
+              "level": 3,
+              "text": "Custom Engine"
+            },
+            {
+              "id": "raw-egg-json",
+              "level": 2,
+              "text": "Raw egg JSON"
+            }
+          ]
+        },
+        {
+          "path": "examples",
+          "overview": false,
+          "title": "Examples",
+          "headings": [
+            {
+              "id": "applying-an-example",
+              "level": 2,
+              "text": "Applying an example"
+            },
+            {
+              "id": "variable-cookbook",
+              "level": 2,
+              "text": "Variable cookbook"
+            },
+            {
+              "id": "modern-high-performance-paper",
+              "level": 3,
+              "text": "Modern high-performance Paper"
+            },
+            {
+              "id": "crossplay-in-one-click-paper-geyser-floodgate-viaversion",
+              "level": 3,
+              "text": "Crossplay in one click (Paper + Geyser + Floodgate + ViaVersion)"
+            },
+            {
+              "id": "legacy-modpack-forge-1-12-2-1-7-10",
+              "level": 3,
+              "text": "Legacy modpack (Forge 1.12.2 / 1.7.10)"
+            },
+            {
+              "id": "modern-neoforge-1-21-x-server",
+              "level": 3,
+              "text": "Modern NeoForge 1.21.x server"
+            },
+            {
+              "id": "high-throughput-proxy-network-velocity",
+              "level": 3,
+              "text": "High-throughput proxy network (Velocity)"
+            },
+            {
+              "id": "official-bedrock-dedicated-server-bds",
+              "level": 3,
+              "text": "Official Bedrock Dedicated Server (BDS)"
+            },
+            {
+              "id": "custom-github-release-server-arclight-purpur-forks",
+              "level": 3,
+              "text": "Custom GitHub release server (Arclight, Purpur forks, …)"
+            },
+            {
+              "id": "custom-engine-with-your-own-startup-command",
+              "level": 3,
+              "text": "Custom engine with your own startup command"
+            },
+            {
+              "id": "real-egg-json-excerpt",
+              "level": 2,
+              "text": "Real egg JSON excerpt"
+            }
+          ]
+        },
+        {
+          "path": "license",
+          "overview": false,
+          "title": "License",
+          "headings": [
+            {
+              "id": "what-you-can-do",
+              "level": 2,
+              "text": "What you can do"
+            },
+            {
+              "id": "what-you-cannot-do",
+              "level": 2,
+              "text": "What you cannot do"
+            },
+            {
+              "id": "attribution-and-notices",
+              "level": 2,
+              "text": "Attribution and notices"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Minecraft-Eggs reference",
+          "headings": [
             {
               "id": "the-idea",
               "level": 2,
@@ -6174,244 +6083,20 @@
           ]
         },
         {
-          "path": "docs.html",
+          "path": "server-types",
           "overview": false,
-          "title": "Docs",
-          "headings": [
-            {
-              "id": "import",
-              "level": 2,
-              "text": "Import the egg"
-            },
-            {
-              "id": "create",
-              "level": 2,
-              "text": "Create the server"
-            },
-            {
-              "id": "variables",
-              "level": 2,
-              "text": "Set the core variables"
-            },
-            {
-              "id": "features",
-              "level": 2,
-              "text": "Panel features & EULA"
-            },
-            {
-              "id": "java",
-              "level": 2,
-              "text": "Java & memory guidance"
-            },
-            {
-              "id": "reinstall",
-              "level": 2,
-              "text": "Reinstalls & safe switching"
-            },
-            {
-              "id": "stop",
-              "level": 2,
-              "text": "Stop behavior"
-            },
-            {
-              "id": "troubleshooting",
-              "level": 2,
-              "text": "Troubleshooting"
-            }
-          ]
-        },
-        {
-          "path": "eggs.html",
-          "overview": false,
-          "title": "Eggs",
-          "headings": [
-            {
-              "id": "egg-facts",
-              "level": 2,
-              "text": "Egg facts"
-            },
-            {
-              "id": "docker",
-              "level": 2,
-              "text": "Docker images"
-            },
-            {
-              "id": "startup",
-              "level": 2,
-              "text": "Startup & stop"
-            },
-            {
-              "id": "features",
-              "level": 2,
-              "text": "Panel features"
-            },
-            {
-              "id": "egg-self-update",
-              "level": 2,
-              "text": "Egg self-update"
-            },
-            {
-              "id": "variables",
-              "level": 2,
-              "text": "Variables"
-            },
-            {
-              "id": "var-server-selection",
-              "level": 3,
-              "text": "Server Selection"
-            },
-            {
-              "id": "var-github-installs",
-              "level": 3,
-              "text": "GitHub Installs"
-            },
-            {
-              "id": "var-java-performance",
-              "level": 3,
-              "text": "Java & Performance"
-            },
-            {
-              "id": "var-server-properties",
-              "level": 3,
-              "text": "server.properties"
-            },
-            {
-              "id": "var-content-maintenance",
-              "level": 3,
-              "text": "Content & Maintenance"
-            },
-            {
-              "id": "var-console-panel",
-              "level": 3,
-              "text": "Console & Panel"
-            },
-            {
-              "id": "var-custom-engine",
-              "level": 3,
-              "text": "Custom Engine"
-            },
-            {
-              "id": "raw",
-              "level": 2,
-              "text": "Raw egg JSON"
-            }
-          ]
-        },
-        {
-          "path": "examples.html",
-          "overview": false,
-          "title": "Examples",
-          "headings": [
-            {
-              "id": "how-to-apply",
-              "level": 2,
-              "text": "Applying an example"
-            },
-            {
-              "id": "cookbook",
-              "level": 2,
-              "text": "Variable cookbook"
-            },
-            {
-              "id": "ex-paper",
-              "level": 3,
-              "text": "Modern high-performance Paper"
-            },
-            {
-              "id": "ex-crossplay",
-              "level": 3,
-              "text": "Crossplay in one click (Paper + Geyser + Floodgate + ViaVersion)"
-            },
-            {
-              "id": "ex-forge-legacy",
-              "level": 3,
-              "text": "Legacy modpack (Forge 1.12.2 / 1.7.10)"
-            },
-            {
-              "id": "ex-neoforge",
-              "level": 3,
-              "text": "Modern NeoForge 1.21.x server"
-            },
-            {
-              "id": "ex-velocity",
-              "level": 3,
-              "text": "High-throughput proxy network (Velocity)"
-            },
-            {
-              "id": "ex-bedrock",
-              "level": 3,
-              "text": "Official Bedrock Dedicated Server (BDS)"
-            },
-            {
-              "id": "ex-github",
-              "level": 3,
-              "text": "Custom GitHub release server (Arclight, Purpur forks, …)"
-            },
-            {
-              "id": "ex-custom",
-              "level": 3,
-              "text": "Custom engine with your own startup command"
-            },
-            {
-              "id": "raw-excerpt",
-              "level": 2,
-              "text": "Real egg JSON excerpt"
-            }
-          ]
-        },
-        {
-          "path": "license.html",
-          "overview": false,
-          "title": "License",
-          "headings": [
-            {
-              "id": "allowed",
-              "level": 2,
-              "text": "What you can do"
-            },
-            {
-              "id": "limits",
-              "level": 2,
-              "text": "What you cannot do"
-            },
-            {
-              "id": "notice",
-              "level": 2,
-              "text": "Attribution and notices"
-            }
-          ]
-        },
-        {
-          "path": "servertypes.html",
-          "overview": false,
-          "title": "Servertypes",
-          "headings": [
-            {
-              "id": "catalog",
-              "level": 2,
-              "text": "Engine catalog"
-            },
-            {
-              "id": "java-map",
-              "level": 2,
-              "text": "Java auto-selection"
-            },
-            {
-              "id": "version-fallback",
-              "level": 2,
-              "text": "Version fallback"
-            }
-          ]
+          "title": "Server types",
+          "headings": []
         }
       ]
     },
     {
       "slug": "ojaj",
       "logo": "/showcase/ojaj/assets/logo.png?v=dde5e46607a5",
-      "cover": "/showcase/ojaj/assets/preview.png",
+      "cover": "/showcase/ojaj/assets/preview.png?v=f36644f22938",
       "gallery": [
-        "/showcase/ojaj/assets/preview.png",
-        "/showcase/ojaj/assets/detail.png"
+        "/showcase/ojaj/assets/preview.png?v=f36644f22938",
+        "/showcase/ojaj/assets/detail.png?v=0426ec8d90fd"
       ],
       "branch": "master",
       "label": "ojaj",
@@ -6599,57 +6284,10 @@
           ]
         },
         {
-          "path": "project-reference",
-          "overview": false,
-          "title": "Project reference",
-          "headings": [
-            {
-              "id": "onejumpalljump-ojaj",
-              "level": 1,
-              "text": "OneJumpAllJump (ojaj)"
-            },
-            {
-              "id": "what-it-does",
-              "level": 2,
-              "text": "What it does"
-            },
-            {
-              "id": "requirements",
-              "level": 2,
-              "text": "Requirements"
-            },
-            {
-              "id": "getting-started",
-              "level": 2,
-              "text": "Getting started"
-            },
-            {
-              "id": "commands",
-              "level": 2,
-              "text": "Commands"
-            },
-            {
-              "id": "where-the-detail-lives",
-              "level": 2,
-              "text": "Where the detail lives"
-            },
-            {
-              "id": "links",
-              "level": 2,
-              "text": "Links"
-            }
-          ]
-        },
-        {
-          "path": "commandspermissions.html",
+          "path": "commands-permissions",
           "overview": false,
           "title": "Commands & Permissions",
           "headings": [
-            {
-              "id": "commands-permissions",
-              "level": 1,
-              "text": "Commands & Permissions"
-            },
             {
               "id": "commands",
               "level": 2,
@@ -6661,24 +6299,24 @@
               "text": "Permissions"
             },
             {
-              "id": "notes",
+              "id": "behavior-notes",
               "level": 2,
               "text": "Behavior notes"
             }
           ]
         },
         {
-          "path": "configuration.html",
+          "path": "configuration",
           "overview": false,
           "title": "Configuration",
           "headings": [
             {
-              "id": "example",
+              "id": "full-example",
               "level": 2,
               "text": "Full example"
             },
             {
-              "id": "master",
+              "id": "master-toggle",
               "level": 2,
               "text": "Master toggle"
             },
@@ -6738,106 +6376,160 @@
               "text": "worlds"
             },
             {
-              "id": "notes",
+              "id": "parsing-fallbacks",
               "level": 2,
               "text": "Parsing & fallbacks"
             }
           ]
         },
         {
-          "path": "examples.html",
+          "path": "examples",
           "overview": false,
           "title": "Examples",
           "headings": [
             {
-              "id": "start",
+              "id": "start-here-fix-your-worlds",
               "level": 2,
               "text": "Start here: fix your worlds"
             },
             {
-              "id": "predictable",
+              "id": "survival-friendly-tuning",
               "level": 2,
               "text": "Survival-friendly tuning"
             },
             {
-              "id": "lobby",
+              "id": "keep-lobbies-and-minigames-safe",
               "level": 2,
               "text": "Keep lobbies and minigames safe"
             },
             {
-              "id": "maximum",
+              "id": "full-chaos",
               "level": 2,
               "text": "Full chaos"
             },
             {
-              "id": "messages",
+              "id": "custom-messages",
               "level": 2,
               "text": "Custom messages"
             },
             {
-              "id": "commands",
+              "id": "everyday-commands",
               "level": 2,
               "text": "Everyday commands"
             }
           ]
         },
         {
-          "path": "faqpage.html",
+          "path": "faq",
           "overview": false,
-          "title": "Faqpage",
+          "title": "FAQ",
           "headings": []
         },
         {
-          "path": "gameplay.html",
+          "path": "gameplay",
           "overview": false,
           "title": "Gameplay",
           "headings": [
             {
-              "id": "trigger",
+              "id": "the-trigger",
               "level": 2,
               "text": "The trigger"
             },
             {
-              "id": "checks",
+              "id": "the-checks-in-order",
               "level": 2,
               "text": "The checks, in order"
             },
             {
-              "id": "launch",
+              "id": "the-launch",
               "level": 2,
               "text": "The launch"
             },
             {
-              "id": "spectacle",
+              "id": "the-spectacle",
               "level": 2,
               "text": "The spectacle"
             },
             {
-              "id": "safeguards",
+              "id": "built-in-safeguards",
               "level": 2,
               "text": "Built-in safeguards"
             },
             {
-              "id": "stats",
+              "id": "stats-persistence",
               "level": 2,
               "text": "Stats & persistence"
             },
             {
-              "id": "formatting",
+              "id": "colors-placeholders",
               "level": 2,
               "text": "Colors & placeholders"
             }
           ]
         },
         {
-          "path": "gettingstarted.html",
+          "path": "getting-started",
           "overview": false,
           "title": "Getting Started",
           "headings": [
             {
-              "id": "getting-started",
-              "level": 1,
-              "text": "Getting Started"
+              "id": "requirements",
+              "level": 2,
+              "text": "Requirements"
+            },
+            {
+              "id": "install-from-modrinth",
+              "level": 2,
+              "text": "Install from Modrinth"
+            },
+            {
+              "id": "your-first-global-jump",
+              "level": 2,
+              "text": "Your first global jump"
+            },
+            {
+              "id": "the-world-name-gotcha",
+              "level": 2,
+              "text": "The world-name gotcha"
+            },
+            {
+              "id": "where-to-next",
+              "level": 2,
+              "text": "Where to next"
+            }
+          ]
+        },
+        {
+          "path": "license",
+          "overview": false,
+          "title": "License",
+          "headings": [
+            {
+              "id": "what-you-can-do",
+              "level": 2,
+              "text": "What you can do"
+            },
+            {
+              "id": "what-you-cannot-do",
+              "level": 2,
+              "text": "What you cannot do"
+            },
+            {
+              "id": "license-notices",
+              "level": 2,
+              "text": "License notices"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "OneJumpAllJump (ojaj)",
+          "headings": [
+            {
+              "id": "what-it-does",
+              "level": 2,
+              "text": "What it does"
             },
             {
               "id": "requirements",
@@ -6845,46 +6537,24 @@
               "text": "Requirements"
             },
             {
-              "id": "install",
+              "id": "getting-started",
               "level": 2,
-              "text": "Install from Modrinth"
+              "text": "Getting started"
             },
             {
-              "id": "first-jump",
+              "id": "commands",
               "level": 2,
-              "text": "Your first global jump"
+              "text": "Commands"
             },
             {
-              "id": "world-gotcha",
+              "id": "where-the-detail-lives",
               "level": 2,
-              "text": "The world-name gotcha"
+              "text": "Where the detail lives"
             },
             {
-              "id": "where-next",
+              "id": "links",
               "level": 2,
-              "text": "Where to next"
-            }
-          ]
-        },
-        {
-          "path": "license.html",
-          "overview": false,
-          "title": "License",
-          "headings": [
-            {
-              "id": "allowed",
-              "level": 2,
-              "text": "What you can do"
-            },
-            {
-              "id": "limits",
-              "level": 2,
-              "text": "What you cannot do"
-            },
-            {
-              "id": "notice",
-              "level": 2,
-              "text": "License notices"
+              "text": "Links"
             }
           ]
         }
@@ -6893,10 +6563,10 @@
     {
       "slug": "potenfyr-nest",
       "logo": "/showcase/potenfyr-nest/assets/logo.png?v=3c91d78a7cc4",
-      "cover": "/showcase/potenfyr-nest/assets/preview.png",
+      "cover": "/showcase/potenfyr-nest/assets/preview.png?v=5ef367eb86f9",
       "gallery": [
-        "/showcase/potenfyr-nest/assets/preview.png",
-        "/showcase/potenfyr-nest/assets/detail.png"
+        "/showcase/potenfyr-nest/assets/preview.png?v=5ef367eb86f9",
+        "/showcase/potenfyr-nest/assets/detail.png?v=7acf39f16101"
       ],
       "branch": "master",
       "label": "potenfyr-nest",
@@ -7030,13 +6700,8 @@
         {
           "path": "project-reference",
           "overview": false,
-          "title": "Project reference",
+          "title": "potenfyr-nest reference",
           "headings": [
-            {
-              "id": "potenfyr-nest",
-              "level": 1,
-              "text": "potenfyr-nest"
-            },
             {
               "id": "why-the-nest-exists",
               "level": 2,
@@ -7074,10 +6739,10 @@
     {
       "slug": "prog-language-eggs",
       "logo": "/showcase/prog-language-eggs/assets/logo.png?v=4010aa24a85f",
-      "cover": "/showcase/prog-language-eggs/assets/preview.png",
+      "cover": "/showcase/prog-language-eggs/assets/preview.png?v=cdab4fd33fee",
       "gallery": [
-        "/showcase/prog-language-eggs/assets/preview.png",
-        "/showcase/prog-language-eggs/assets/detail.png"
+        "/showcase/prog-language-eggs/assets/preview.png?v=cdab4fd33fee",
+        "/showcase/prog-language-eggs/assets/detail.png?v=94ea7bd06fae"
       ],
       "branch": "master",
       "label": "Prog-Language-Eggs",
@@ -7253,13 +6918,8 @@
         {
           "path": "project-reference",
           "overview": false,
-          "title": "Project reference",
+          "title": "Prog-Language-Eggs reference",
           "headings": [
-            {
-              "id": "prog-language-eggs",
-              "level": 1,
-              "text": "Prog-Language-Eggs"
-            },
             {
               "id": "the-idea",
               "level": 2,
@@ -7292,10 +6952,10 @@
     {
       "slug": "pteroops-mcp",
       "logo": "/showcase/pteroops-mcp/assets/logo.png?v=19de15db6d47",
-      "cover": "/showcase/pteroops-mcp/assets/preview.png",
+      "cover": "/showcase/pteroops-mcp/assets/preview.png?v=a7fe87c3189b",
       "gallery": [
-        "/showcase/pteroops-mcp/assets/preview.png",
-        "/showcase/pteroops-mcp/assets/detail.png"
+        "/showcase/pteroops-mcp/assets/preview.png?v=a7fe87c3189b",
+        "/showcase/pteroops-mcp/assets/detail.png?v=8fc11967a939"
       ],
       "branch": "main",
       "label": "PteroOps-MCP",
@@ -7340,38 +7000,6 @@
               "id": "workflows",
               "level": 2,
               "text": "Workflows"
-            }
-          ]
-        },
-        {
-          "path": "index",
-          "overview": false,
-          "title": "Documentation index",
-          "headings": [
-            {
-              "id": "pteroops-documentation",
-              "level": 1,
-              "text": "PteroOps Documentation"
-            },
-            {
-              "id": "start-here",
-              "level": 2,
-              "text": "Start here"
-            },
-            {
-              "id": "operate-it",
-              "level": 2,
-              "text": "Operate it"
-            },
-            {
-              "id": "understand-it",
-              "level": 2,
-              "text": "Understand it"
-            },
-            {
-              "id": "conventions",
-              "level": 2,
-              "text": "Conventions"
             }
           ]
         },
@@ -7541,52 +7169,10 @@
           ]
         },
         {
-          "path": "project-reference",
-          "overview": false,
-          "title": "Project reference",
-          "headings": [
-            {
-              "id": "pteroops-mcp",
-              "level": 1,
-              "text": "PteroOps-MCP"
-            },
-            {
-              "id": "what-it-does",
-              "level": 2,
-              "text": "What it does"
-            },
-            {
-              "id": "who-it-is-for",
-              "level": 2,
-              "text": "Who it is for"
-            },
-            {
-              "id": "getting-started",
-              "level": 2,
-              "text": "Getting started"
-            },
-            {
-              "id": "where-the-detail-lives",
-              "level": 2,
-              "text": "Where the detail lives"
-            },
-            {
-              "id": "links",
-              "level": 2,
-              "text": "Links"
-            }
-          ]
-        },
-        {
           "path": "agent-guide",
           "overview": false,
           "title": "Agent Guide.",
           "headings": [
-            {
-              "id": "agent-guide",
-              "level": 1,
-              "text": "Agent Guide."
-            },
             {
               "id": "1",
               "level": 2,
@@ -7640,11 +7226,6 @@
           "title": "Capability Map",
           "headings": [
             {
-              "id": "capability-map",
-              "level": 1,
-              "text": "Capability Map"
-            },
-            {
               "id": "baseline-pterodactyl-operations",
               "level": 2,
               "text": "Baseline Pterodactyl operations"
@@ -7672,11 +7253,6 @@
           "title": "Configuration Reference",
           "headings": [
             {
-              "id": "configuration-reference",
-              "level": 1,
-              "text": "Configuration Reference"
-            },
-            {
               "id": "minimal-configuration",
               "level": 2,
               "text": "Minimal configuration"
@@ -7694,17 +7270,17 @@
             {
               "id": "scheduled-jobs-schedules",
               "level": 2,
-              "text": "Scheduled jobs (`schedules`)"
+              "text": "Scheduled jobs (schedules)"
             },
             {
               "id": "groups-groups-named-sets-of-servers-matched-by-glob-patterns",
               "level": 2,
-              "text": "Groups (`groups`) Named sets of servers matched by glob patterns."
+              "text": "Groups (groups) Named sets of servers matched by glob patterns."
             },
             {
               "id": "remediation-settings-remediation",
               "level": 2,
-              "text": "Remediation settings (`remediation`)"
+              "text": "Remediation settings (remediation)"
             },
             {
               "id": "network-probing",
@@ -7749,42 +7325,37 @@
           "title": "PteroOps demo transcript (generated) > Generated by npm run demo.",
           "headings": [
             {
-              "id": "pteroops-demo-transcript-generated-generated-by-npm-run-demo",
-              "level": 1,
-              "text": "PteroOps demo transcript (generated) > Generated by `npm run demo`."
-            },
-            {
-              "id": "pterogetcapabilities",
+              "id": "ptero-get-capabilities",
               "level": 2,
               "text": "ptero_get_capabilities"
             },
             {
-              "id": "pterogethealth",
+              "id": "ptero-get-health",
               "level": 2,
               "text": "ptero_get_health"
             },
             {
-              "id": "pteroanalyzelogs",
+              "id": "ptero-analyze-logs",
               "level": 2,
               "text": "ptero_analyze_logs"
             },
             {
-              "id": "pterodetectapplication",
+              "id": "ptero-detect-application",
               "level": 2,
               "text": "ptero_detect_application"
             },
             {
-              "id": "pterogetchangehistory",
+              "id": "ptero-get-change-history",
               "level": 2,
               "text": "ptero_get_change_history"
             },
             {
-              "id": "pterodiagnose",
+              "id": "ptero-diagnose",
               "level": 2,
               "text": "ptero_diagnose"
             },
             {
-              "id": "pterodebugcontext",
+              "id": "ptero-debug-context",
               "level": 2,
               "text": "ptero_debug_context"
             }
@@ -7795,11 +7366,6 @@
           "overview": false,
           "title": "Getting Started with",
           "headings": [
-            {
-              "id": "getting-started-with",
-              "level": 1,
-              "text": "Getting Started with"
-            },
             {
               "id": "table-of-contents",
               "level": 2,
@@ -7876,9 +7442,9 @@
               "text": "Understanding what PteroOps tells you"
             },
             {
-              "id": "health-statuses-from-pterogethealth",
+              "id": "health-statuses-from-ptero-get-health",
               "level": 3,
-              "text": "Health statuses (from `ptero_get_health`)"
+              "text": "Health statuses (from ptero_get_health)"
             },
             {
               "id": "words-the-ai-will-use",
@@ -7903,7 +7469,7 @@
             {
               "id": "faq-does-pteroops-change-my-servers-on-its-own",
               "level": 2,
-              "text": "FAQ **Does PteroOps change my servers on its own?**"
+              "text": "FAQ Does PteroOps change my servers on its own?"
             },
             {
               "id": "next-steps",
@@ -7913,15 +7479,37 @@
           ]
         },
         {
+          "path": "documentation-index",
+          "overview": false,
+          "title": "PteroOps Documentation",
+          "headings": [
+            {
+              "id": "start-here",
+              "level": 2,
+              "text": "Start here"
+            },
+            {
+              "id": "operate-it",
+              "level": 2,
+              "text": "Operate it"
+            },
+            {
+              "id": "understand-it",
+              "level": 2,
+              "text": "Understand it"
+            },
+            {
+              "id": "conventions",
+              "level": 2,
+              "text": "Conventions"
+            }
+          ]
+        },
+        {
           "path": "installation",
           "overview": false,
           "title": "Installation Every supported way to install and run",
           "headings": [
-            {
-              "id": "installation-every-supported-way-to-install-and-run",
-              "level": 1,
-              "text": "Installation Every supported way to install and run"
-            },
             {
               "id": "choose-your-method",
               "level": 2,
@@ -7995,7 +7583,7 @@
             {
               "id": "remote-access-tls-reverse-proxy-transport-http-enforces-authorization",
               "level": 2,
-              "text": "Remote access (TLS reverse proxy) `--transport http` enforces `Authorization:"
+              "text": "Remote access (TLS reverse proxy) --transport http enforces `Authorization:"
             },
             {
               "id": "security-notes",
@@ -8009,11 +7597,6 @@
           "overview": false,
           "title": "Integrations.",
           "headings": [
-            {
-              "id": "integrations",
-              "level": 1,
-              "text": "Integrations."
-            },
             {
               "id": "prerequisites",
               "level": 2,
@@ -8030,14 +7613,14 @@
               "text": "Claude Code"
             },
             {
-              "id": "cursor-cursormcpjson-project-or-cursor-settings-mcp",
+              "id": "cursor-cursor-mcp-json-project-or-cursor-settings-mcp",
               "level": 2,
-              "text": "Cursor `.cursor/mcp.json` (project) or Cursor Settings → MCP:"
+              "text": "Cursor .cursor/mcp.json (project) or Cursor Settings → MCP:"
             },
             {
-              "id": "vs-code-github-copilot-mcp-vscodemcpjson",
+              "id": "vs-code-github-copilot-mcp-vscode-mcp-json",
               "level": 2,
-              "text": "VS Code (GitHub Copilot, MCP) `.vscode/mcp.json`:"
+              "text": "VS Code (GitHub Copilot, MCP) .vscode/mcp.json:"
             },
             {
               "id": "custom-agents-sdk",
@@ -8071,11 +7654,6 @@
           "overview": false,
           "title": "MCP Reference Complete surface of the PteroOps MCP server:",
           "headings": [
-            {
-              "id": "mcp-reference-complete-surface-of-the-pteroops-mcp-server",
-              "level": 1,
-              "text": "MCP Reference Complete surface of the PteroOps MCP server:"
-            },
             {
               "id": "discovery-capabilities-policy",
               "level": 2,
@@ -8154,11 +7732,6 @@
           "title": "Monitoring & Observability",
           "headings": [
             {
-              "id": "monitoring-observability",
-              "level": 1,
-              "text": "Monitoring & Observability"
-            },
-            {
               "id": "endpoints-http-transport",
               "level": 2,
               "text": "Endpoints (HTTP transport)"
@@ -8186,7 +7759,7 @@
             {
               "id": "web-console-get-ui",
               "level": 2,
-              "text": "Web console `GET /ui`"
+              "text": "Web console GET /ui"
             },
             {
               "id": "what-to-alert-on-first",
@@ -8196,15 +7769,42 @@
           ]
         },
         {
+          "path": "project-reference",
+          "overview": false,
+          "title": "PteroOps-MCP reference",
+          "headings": [
+            {
+              "id": "what-it-does",
+              "level": 2,
+              "text": "What it does"
+            },
+            {
+              "id": "who-it-is-for",
+              "level": 2,
+              "text": "Who it is for"
+            },
+            {
+              "id": "getting-started",
+              "level": 2,
+              "text": "Getting started"
+            },
+            {
+              "id": "where-the-detail-lives",
+              "level": 2,
+              "text": "Where the detail lives"
+            },
+            {
+              "id": "links",
+              "level": 2,
+              "text": "Links"
+            }
+          ]
+        },
+        {
           "path": "status",
           "overview": false,
           "title": "Status Living tracker:",
           "headings": [
-            {
-              "id": "status-living-tracker",
-              "level": 1,
-              "text": "Status Living tracker:"
-            },
             {
               "id": "phases",
               "level": 2,
@@ -8232,10 +7832,10 @@
     {
       "slug": "shell-eggs",
       "logo": "/showcase/shell-eggs/assets/logo.png?v=075dbd9014e4",
-      "cover": "/showcase/shell-eggs/assets/preview.png",
+      "cover": "/showcase/shell-eggs/assets/preview.png?v=c1b533b4a6f7",
       "gallery": [
-        "/showcase/shell-eggs/assets/preview.png",
-        "/showcase/shell-eggs/assets/detail.png"
+        "/showcase/shell-eggs/assets/preview.png?v=c1b533b4a6f7",
+        "/showcase/shell-eggs/assets/detail.png?v=e0cce7567b3b"
       ],
       "branch": "master",
       "label": "Shell-Eggs",
@@ -8394,15 +7994,82 @@
           ]
         },
         {
-          "path": "project-reference",
+          "path": "documentation",
           "overview": false,
-          "title": "Project reference",
+          "title": "Documentation hub",
+          "headings": []
+        },
+        {
+          "path": "examples",
+          "overview": false,
+          "title": "Which shell mode?",
           "headings": [
             {
-              "id": "shell-eggs",
-              "level": 1,
-              "text": "Shell-Eggs"
+              "id": "listener-recipes",
+              "level": 2,
+              "text": "Listener recipes"
+            }
+          ]
+        },
+        {
+          "path": "install",
+          "overview": false,
+          "title": "Install the egg",
+          "headings": [
+            {
+              "id": "docker-images",
+              "level": 2,
+              "text": "Docker images"
             },
+            {
+              "id": "startup-command",
+              "level": 2,
+              "text": "Startup command"
+            },
+            {
+              "id": "after-the-first-boot",
+              "level": 2,
+              "text": "After the first boot"
+            }
+          ]
+        },
+        {
+          "path": "license",
+          "overview": false,
+          "title": "License",
+          "headings": [
+            {
+              "id": "the-short-version",
+              "level": 2,
+              "text": "The short version"
+            },
+            {
+              "id": "what-you-can-do",
+              "level": 2,
+              "text": "What you can do"
+            },
+            {
+              "id": "what-you-can-t-do",
+              "level": 2,
+              "text": "What you can't do"
+            },
+            {
+              "id": "attribution",
+              "level": 2,
+              "text": "Attribution"
+            },
+            {
+              "id": "the-full-text",
+              "level": 2,
+              "text": "The full text"
+            }
+          ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "Shell-Eggs reference",
+          "headings": [
             {
               "id": "the-idea",
               "level": 2,
@@ -8431,119 +8098,20 @@
           ]
         },
         {
-          "path": "docs.html",
-          "overview": false,
-          "title": "Documentation hub",
-          "headings": [
-            {
-              "id": "documentation-hub",
-              "level": 1,
-              "text": "Documentation hub"
-            }
-          ]
-        },
-        {
-          "path": "examples.html",
-          "overview": false,
-          "title": "Which shell mode?",
-          "headings": [
-            {
-              "id": "which-shell-mode",
-              "level": 1,
-              "text": "Which shell mode?"
-            },
-            {
-              "id": "listener-recipes",
-              "level": 2,
-              "text": "Listener recipes"
-            }
-          ]
-        },
-        {
-          "path": "install.html",
-          "overview": false,
-          "title": "Install the egg",
-          "headings": [
-            {
-              "id": "install-the-egg",
-              "level": 1,
-              "text": "Install the egg"
-            },
-            {
-              "id": "docker-images",
-              "level": 2,
-              "text": "Docker images"
-            },
-            {
-              "id": "startup-command",
-              "level": 2,
-              "text": "Startup command"
-            },
-            {
-              "id": "after-first-boot",
-              "level": 2,
-              "text": "After the first boot"
-            }
-          ]
-        },
-        {
-          "path": "license.html",
-          "overview": false,
-          "title": "License",
-          "headings": [
-            {
-              "id": "license",
-              "level": 1,
-              "text": "License"
-            },
-            {
-              "id": "short-version",
-              "level": 2,
-              "text": "The short version"
-            },
-            {
-              "id": "you-can",
-              "level": 2,
-              "text": "What you can do"
-            },
-            {
-              "id": "you-cant",
-              "level": 2,
-              "text": "What you can't do"
-            },
-            {
-              "id": "attribution",
-              "level": 2,
-              "text": "Attribution"
-            },
-            {
-              "id": "full-text",
-              "level": 2,
-              "text": "The full text"
-            }
-          ]
-        },
-        {
-          "path": "variablespage.html",
+          "path": "variables",
           "overview": false,
           "title": "Startup variables",
-          "headings": [
-            {
-              "id": "startup-variables",
-              "level": 1,
-              "text": "Startup variables"
-            }
-          ]
+          "headings": []
         }
       ]
     },
     {
       "slug": "statfyr",
       "logo": "/showcase/statfyr/assets/logo.png?v=c63171d1eb30",
-      "cover": "/showcase/statfyr/assets/preview.png",
+      "cover": "/showcase/statfyr/assets/preview.png?v=cc9c05f0730f",
       "gallery": [
-        "/showcase/statfyr/assets/preview.png",
-        "/showcase/statfyr/assets/detail.png"
+        "/showcase/statfyr/assets/preview.png?v=cc9c05f0730f",
+        "/showcase/statfyr/assets/detail.png?v=403adfa0489f"
       ],
       "branch": "master",
       "label": "statfyr",
@@ -8772,54 +8340,12 @@
           ]
         },
         {
-          "path": "project-reference",
-          "overview": false,
-          "title": "Project reference",
-          "headings": [
-            {
-              "id": "statfyr",
-              "level": 1,
-              "text": "Statfyr"
-            },
-            {
-              "id": "what-it-does",
-              "level": 2,
-              "text": "What it does"
-            },
-            {
-              "id": "design-goals",
-              "level": 2,
-              "text": "Design goals"
-            },
-            {
-              "id": "getting-started",
-              "level": 2,
-              "text": "Getting started"
-            },
-            {
-              "id": "where-the-detail-lives",
-              "level": 2,
-              "text": "Where the detail lives"
-            },
-            {
-              "id": "links",
-              "level": 2,
-              "text": "Links"
-            }
-          ]
-        },
-        {
-          "path": "analytics.html",
+          "path": "analytics",
           "overview": false,
           "title": "Analytics & History",
           "headings": [
             {
-              "id": "analytics-history",
-              "level": 1,
-              "text": "Analytics & History"
-            },
-            {
-              "id": "model",
+              "id": "data-model",
               "level": 2,
               "text": "Data model"
             },
@@ -8829,17 +8355,17 @@
               "text": "Sessions"
             },
             {
-              "id": "history",
+              "id": "history-storage",
               "level": 2,
               "text": "History & storage"
             },
             {
-              "id": "periods",
+              "id": "periods-archives",
               "level": 2,
               "text": "Periods & archives"
             },
             {
-              "id": "server",
+              "id": "server-analytics",
               "level": 2,
               "text": "Server analytics"
             },
@@ -8849,12 +8375,12 @@
               "text": "Retention"
             },
             {
-              "id": "segments",
+              "id": "segmentation",
               "level": 2,
               "text": "Segmentation"
             },
             {
-              "id": "afk",
+              "id": "afk-active-time",
               "level": 2,
               "text": "AFK & active time"
             },
@@ -8876,17 +8402,12 @@
           ]
         },
         {
-          "path": "apireference.html",
+          "path": "api-reference",
           "overview": false,
           "title": "API Reference",
           "headings": [
             {
-              "id": "api-reference",
-              "level": 1,
-              "text": "API Reference"
-            },
-            {
-              "id": "base-note",
+              "id": "base-url-auth",
               "level": 2,
               "text": "Base URL & auth"
             },
@@ -8991,7 +8512,7 @@
               "text": "Prometheus metrics"
             },
             {
-              "id": "leaderboard-stats",
+              "id": "leaderboard-stat-keys",
               "level": 2,
               "text": "Leaderboard stat keys"
             },
@@ -9008,15 +8529,10 @@
           ]
         },
         {
-          "path": "commands.html",
+          "path": "commands",
           "overview": false,
           "title": "Commands & Permissions",
           "headings": [
-            {
-              "id": "commands-permissions",
-              "level": 1,
-              "text": "Commands & Permissions"
-            },
             {
               "id": "player-commands",
               "level": 2,
@@ -9050,15 +8566,10 @@
           ]
         },
         {
-          "path": "configuration.html",
+          "path": "configuration",
           "overview": false,
           "title": "Configuration Reference",
           "headings": [
-            {
-              "id": "configuration-reference",
-              "level": 1,
-              "text": "Configuration Reference"
-            },
             {
               "id": "file-location",
               "level": 2,
@@ -9075,7 +8586,7 @@
               "text": "Key reference"
             },
             {
-              "id": "analytics",
+              "id": "analytics-integrations",
               "level": 2,
               "text": "Analytics & integrations"
             },
@@ -9090,7 +8601,7 @@
               "text": "HTTPS setup"
             },
             {
-              "id": "pending-keys",
+              "id": "reserved-keys",
               "level": 2,
               "text": "Reserved keys"
             },
@@ -9102,27 +8613,22 @@
           ]
         },
         {
-          "path": "examples.html",
+          "path": "examples",
           "overview": false,
           "title": "Integration Examples",
           "headings": [
             {
-              "id": "integration-examples",
-              "level": 1,
-              "text": "Integration Examples"
-            },
-            {
-              "id": "client-setup",
+              "id": "a-tiny-api-client",
               "level": 2,
               "text": "A tiny API client"
             },
             {
-              "id": "dashboard",
+              "id": "live-dashboard",
               "level": 2,
               "text": "Live dashboard"
             },
             {
-              "id": "leaderboard",
+              "id": "leaderboard-page",
               "level": 2,
               "text": "Leaderboard page"
             },
@@ -9139,52 +8645,42 @@
           ]
         },
         {
-          "path": "examplessetup.html",
+          "path": "examples-setup",
           "overview": false,
           "title": "Examples",
           "headings": [
             {
-              "id": "examples",
-              "level": 1,
-              "text": "Examples"
-            },
-            {
-              "id": "config",
+              "id": "the-config-yml",
               "level": 2,
               "text": "The config.yml"
             },
             {
-              "id": "endpoints",
+              "id": "endpoint-walkthrough",
               "level": 2,
               "text": "Endpoint walkthrough"
             },
             {
-              "id": "fetch",
+              "id": "fetch-it-from-javascript",
               "level": 2,
               "text": "Fetch it from JavaScript"
             },
             {
-              "id": "commands",
+              "id": "manage-it-in-game",
               "level": 2,
               "text": "Manage it in game"
             },
             {
-              "id": "next",
+              "id": "go-deeper",
               "level": 2,
               "text": "Go deeper"
             }
           ]
         },
         {
-          "path": "faq.html",
+          "path": "faq",
           "overview": false,
           "title": "Frequently Asked Questions",
           "headings": [
-            {
-              "id": "frequently-asked-questions",
-              "level": 1,
-              "text": "Frequently Asked Questions"
-            },
             {
               "id": "answers",
               "level": 2,
@@ -9198,15 +8694,10 @@
           ]
         },
         {
-          "path": "gettingstarted.html",
+          "path": "getting-started",
           "overview": false,
           "title": "Getting Started",
           "headings": [
-            {
-              "id": "getting-started",
-              "level": 1,
-              "text": "Getting Started"
-            },
             {
               "id": "requirements",
               "level": 2,
@@ -9218,7 +8709,7 @@
               "text": "Install"
             },
             {
-              "id": "secure",
+              "id": "secure-the-api",
               "level": 2,
               "text": "Secure the API"
             },
@@ -9228,24 +8719,19 @@
               "text": "Verify"
             },
             {
-              "id": "whats-next",
+              "id": "what-s-next",
               "level": 2,
               "text": "What's next"
             }
           ]
         },
         {
-          "path": "integrations.html",
+          "path": "integrations",
           "overview": false,
           "title": "Integrations",
           "headings": [
             {
-              "id": "integrations",
-              "level": 1,
-              "text": "Integrations"
-            },
-            {
-              "id": "optional",
+              "id": "all-optional",
               "level": 2,
               "text": "All optional"
             },
@@ -9270,39 +8756,34 @@
               "text": "Prometheus"
             },
             {
-              "id": "dashboard",
+              "id": "web-dashboard",
               "level": 2,
               "text": "Web dashboard"
             },
             {
-              "id": "network",
+              "id": "multi-server",
               "level": 2,
               "text": "Multi-server"
             },
             {
-              "id": "custom-metrics",
+              "id": "custom-metrics-api",
               "level": 2,
               "text": "Custom metrics API"
             }
           ]
         },
         {
-          "path": "license.html",
+          "path": "license",
           "overview": false,
           "title": "Free to build on. Not for resale.",
           "headings": [
-            {
-              "id": "free-to-build-on-not-for-resale",
-              "level": 1,
-              "text": "Free to build on. Not for resale."
-            },
             {
               "id": "what-you-can-do",
               "level": 2,
               "text": "What you can do"
             },
             {
-              "id": "what-you-cant-do",
+              "id": "what-you-can-t-do",
               "level": 2,
               "text": "What you can't do"
             },
@@ -9319,32 +8800,27 @@
           ]
         },
         {
-          "path": "placeholders.html",
+          "path": "placeholders",
           "overview": false,
           "title": "PlaceholderAPI",
           "headings": [
-            {
-              "id": "placeholderapi",
-              "level": 1,
-              "text": "PlaceholderAPI"
-            },
             {
               "id": "overview",
               "level": 2,
               "text": "Overview"
             },
             {
-              "id": "player",
+              "id": "player-placeholders",
               "level": 2,
               "text": "Player placeholders"
             },
             {
-              "id": "parameterised",
+              "id": "other-players",
               "level": 2,
               "text": "Other players"
             },
             {
-              "id": "server",
+              "id": "server-placeholders",
               "level": 2,
               "text": "Server placeholders"
             },
@@ -9354,16 +8830,48 @@
               "text": "Examples"
             }
           ]
+        },
+        {
+          "path": "project-reference",
+          "overview": false,
+          "title": "statfyr reference",
+          "headings": [
+            {
+              "id": "what-it-does",
+              "level": 2,
+              "text": "What it does"
+            },
+            {
+              "id": "design-goals",
+              "level": 2,
+              "text": "Design goals"
+            },
+            {
+              "id": "getting-started",
+              "level": 2,
+              "text": "Getting started"
+            },
+            {
+              "id": "where-the-detail-lives",
+              "level": 2,
+              "text": "Where the detail lives"
+            },
+            {
+              "id": "links",
+              "level": 2,
+              "text": "Links"
+            }
+          ]
         }
       ]
     },
     {
       "slug": "vigilfyr",
       "logo": "/showcase/vigilfyr/assets/logo.png?v=91032ef16df2",
-      "cover": "/showcase/vigilfyr/assets/preview.png",
+      "cover": "/showcase/vigilfyr/assets/preview.png?v=b7627ed7a6d3",
       "gallery": [
-        "/showcase/vigilfyr/assets/preview.png",
-        "/showcase/vigilfyr/assets/detail.png"
+        "/showcase/vigilfyr/assets/preview.png?v=b7627ed7a6d3",
+        "/showcase/vigilfyr/assets/detail.png?v=b741236e0674"
       ],
       "branch": "master",
       "label": "VigilFYR",
@@ -9408,23 +8916,6 @@
               "id": "workflows",
               "level": 2,
               "text": "Workflows"
-            }
-          ]
-        },
-        {
-          "path": "index",
-          "overview": false,
-          "title": "Documentation index",
-          "headings": [
-            {
-              "id": "vigil-docs-the-ai-agent-guard",
-              "level": 1,
-              "text": "Vigil Docs The AI-agent guard:"
-            },
-            {
-              "id": "pages",
-              "level": 2,
-              "text": "Pages"
             }
           ]
         },
@@ -9512,52 +9003,10 @@
           ]
         },
         {
-          "path": "project-reference",
-          "overview": false,
-          "title": "Project reference",
-          "headings": [
-            {
-              "id": "vigilfyr",
-              "level": 1,
-              "text": "VigilFYR"
-            },
-            {
-              "id": "what-it-does",
-              "level": 2,
-              "text": "What it does"
-            },
-            {
-              "id": "why-a-guard-at-all",
-              "level": 2,
-              "text": "Why a guard at all?"
-            },
-            {
-              "id": "getting-started",
-              "level": 2,
-              "text": "Getting started"
-            },
-            {
-              "id": "where-the-detail-lives",
-              "level": 2,
-              "text": "Where the detail lives"
-            },
-            {
-              "id": "links",
-              "level": 2,
-              "text": "Links"
-            }
-          ]
-        },
-        {
           "path": "agents",
           "overview": false,
           "title": "Agents Matrix",
           "headings": [
-            {
-              "id": "agents-matrix",
-              "level": 1,
-              "text": "Agents Matrix"
-            },
             {
               "id": "the-three-layers",
               "level": 2,
@@ -9586,7 +9035,7 @@
             {
               "id": "proxy-proofing-vigil-evaluates-local-tool-actions",
               "level": 2,
-              "text": "Proxy-proofing Vigil evaluates **local tool actions**"
+              "text": "Proxy-proofing Vigil evaluates local tool actions"
             },
             {
               "id": "honest-limits",
@@ -9600,11 +9049,6 @@
           "overview": false,
           "title": "Configuration Reference Config lives at ~/.vigil/config.toml.",
           "headings": [
-            {
-              "id": "configuration-reference-config-lives-at-vigilconfigtoml",
-              "level": 1,
-              "text": "Configuration Reference Config lives at `~/.vigil/config.toml`."
-            },
             {
               "id": "cli-access-read-and-write-without-editing-the-file",
               "level": 2,
@@ -9633,11 +9077,6 @@
           "title": "Daemon, IPC & Live",
           "headings": [
             {
-              "id": "daemon-ipc-live",
-              "level": 1,
-              "text": "Daemon, IPC & Live"
-            },
-            {
               "id": "run",
               "level": 2,
               "text": "Run"
@@ -9664,11 +9103,6 @@
           "overview": false,
           "title": "Extensions",
           "headings": [
-            {
-              "id": "extensions",
-              "level": 1,
-              "text": "Extensions"
-            },
             {
               "id": "layout",
               "level": 2,
@@ -9697,11 +9131,6 @@
           "title": "Getting Started",
           "headings": [
             {
-              "id": "getting-started",
-              "level": 1,
-              "text": "Getting Started"
-            },
-            {
               "id": "install-the-install-script-detects-your",
               "level": 2,
               "text": "Install The install script detects your"
@@ -9709,7 +9138,7 @@
             {
               "id": "the-setup-wizard-vigil-setup-is-interactive-and-covers-everything",
               "level": 2,
-              "text": "The setup wizard `vigil setup` is interactive and covers everything:"
+              "text": "The setup wizard vigil setup is interactive and covers everything:"
             },
             {
               "id": "what-runs-where",
@@ -9724,15 +9153,22 @@
           ]
         },
         {
+          "path": "documentation-index",
+          "overview": false,
+          "title": "Vigil Docs The AI-agent guard:",
+          "headings": [
+            {
+              "id": "pages",
+              "level": 2,
+              "text": "Pages"
+            }
+          ]
+        },
+        {
           "path": "masking",
           "overview": false,
           "title": "Masking",
           "headings": [
-            {
-              "id": "masking",
-              "level": 1,
-              "text": "Masking"
-            },
             {
               "id": "enable",
               "level": 2,
@@ -9746,7 +9182,7 @@
             {
               "id": "scope-masking-is-a-verdict-action",
               "level": 2,
-              "text": "Scope Masking is a **verdict action**:"
+              "text": "Scope Masking is a verdict action:"
             },
             {
               "id": "interplay-with-other-rules-first-match-wins",
@@ -9756,15 +9192,42 @@
           ]
         },
         {
+          "path": "project-reference",
+          "overview": false,
+          "title": "VigilFYR reference",
+          "headings": [
+            {
+              "id": "what-it-does",
+              "level": 2,
+              "text": "What it does"
+            },
+            {
+              "id": "why-a-guard-at-all",
+              "level": 2,
+              "text": "Why a guard at all?"
+            },
+            {
+              "id": "getting-started",
+              "level": 2,
+              "text": "Getting started"
+            },
+            {
+              "id": "where-the-detail-lives",
+              "level": 2,
+              "text": "Where the detail lives"
+            },
+            {
+              "id": "links",
+              "level": 2,
+              "text": "Links"
+            }
+          ]
+        },
+        {
           "path": "rules",
           "overview": false,
           "title": "Rules Reference Rules are TOML files.",
           "headings": [
-            {
-              "id": "rules-reference-rules-are-toml-files",
-              "level": 1,
-              "text": "Rules Reference Rules are TOML files."
-            },
             {
               "id": "schema",
               "level": 2,
@@ -9776,7 +9239,7 @@
               "text": "Actions and exit codes"
             },
             {
-              "id": "cookbook-deny-a-projects-private-directory-except-a-subfolder",
+              "id": "cookbook-deny-a-project-s-private-directory-except-a-subfolder",
               "level": 2,
               "text": "Cookbook Deny a project's private directory, except a subfolder:"
             },
@@ -9792,11 +9255,6 @@
           "overview": false,
           "title": "Security Model & Limitations",
           "headings": [
-            {
-              "id": "security-model-limitations",
-              "level": 1,
-              "text": "Security Model & Limitations"
-            },
             {
               "id": "the-model",
               "level": 2,
@@ -9823,9 +9281,9 @@
               "text": "Known limitations"
             },
             {
-              "id": "reporting-vulnerabilities-follow-securitymdrepovigilfyrsecurity",
+              "id": "reporting-vulnerabilities-follow-security-md",
               "level": 2,
-              "text": "Reporting vulnerabilities Follow [SECURITY.md](#/repo/vigilfyr/SECURITY)"
+              "text": "Reporting vulnerabilities Follow SECURITY.md"
             }
           ]
         }
@@ -9834,10 +9292,10 @@
     {
       "slug": "web",
       "logo": "/showcase/web/assets/logo.png?v=672b95b88510",
-      "cover": "/showcase/web/assets/preview.png",
+      "cover": "/showcase/web/assets/preview.png?v=fdac49aac8ff",
       "gallery": [
-        "/showcase/web/assets/preview.png",
-        "/showcase/web/assets/detail.png"
+        "/showcase/web/assets/preview.png?v=fdac49aac8ff",
+        "/showcase/web/assets/detail.png?v=fb5ca9063ddc"
       ],
       "branch": "master",
       "label": "Studio Website",
@@ -9967,13 +9425,8 @@
         {
           "path": "project-reference",
           "overview": false,
-          "title": "Project reference",
+          "title": "PotenFYR Studios Website reference",
           "headings": [
-            {
-              "id": "potenfyr-studios-website",
-              "level": 1,
-              "text": "PotenFYR Studios Website"
-            },
             {
               "id": "what-the-site-delivers",
               "level": 2,
@@ -10002,7 +9455,6 @@
   "branches": [],
   "stats": {
     "repos": 20,
-    "pages": 254,
-    "bytes": 254
+    "pages": 256
   }
 }

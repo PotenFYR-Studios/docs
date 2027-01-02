@@ -18,7 +18,11 @@ export type Block =
   | { t: 6; html: string }                                                   // quote/callout
   | { t: 7; src: string; alt: string }                                       // image
   | { t: 8 }                                                                 // hr
-  | { t: 9; html: string };                                                  // raw fallback card
+  | { t: 9; html: string }                                                   // raw fallback card
+  | { t: 10; stages: string[] }                                              // architecture flow
+  | { t: 11; title: string; text: string }                                   // details
+  | { t: 12; href: string; path: string; text: string }                      // source link
+  | { t: 13; html: string };                                                 // blockquote
 
 const slugCache = new Map<string, string>();
 function slugify(text: string): string {

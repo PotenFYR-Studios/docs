@@ -187,6 +187,7 @@ function BlockNode({ block, i }: { block: Block; i: number }) {
       <FileCode2 className="shrink-0" size={19}/><span className="min-w-0">{block.text}<code>{block.path}</code></span>
       <ArrowUpRight className="shrink-0" size={16}/>
     </a>;
+    case 13: return <blockquote key={i} className="my-5 border-l-2 border-rog-sky/60 pl-4 text-[15px] italic leading-relaxed text-[#b9c6dd]" dangerouslySetInnerHTML={{ __html: block.html }} />;
     case 9: return <Cardish key={i} html={block.html} />;
     default: return null;
   }
