@@ -1,17 +1,36 @@
 {
-  "discord-botlists": {
-    "name": "discord-botlists",
-    "label": "discord-botlists",
-    "repo": "https://github.com/PotenFYR-Studios/discord-botlists",
-    "description": "Universal multi-botlist SDK for Discord bots: post stats to 27 verified live lists, get votes in realtime, parse every API into one shape.",
-    "stars": 3,
+  "github": {
+    "name": "github",
+    "label": "Organization Profile",
+    "repo": "https://github.com/PotenFYR-Studios/.github",
+    "description": "Official GitHub profile and resources for PotenFYR Studios.",
+    "stars": 1,
+    "language": "Python",
+    "topics": [
+      "development",
+      "minecraft",
+      "minecraft-mod",
+      "minecraft-mod-suite",
+      "minecraft-plugin",
+      "organisation"
+    ],
+    "pushedAt": "2027-01-02T02:36:01Z",
+    "defaultBranch": "main"
+  },
+  "web": {
+    "name": "web",
+    "label": "Studio Website",
+    "repo": "https://github.com/PotenFYR-Studios/.web",
+    "description": "Official Website for PotenFYR Studios",
+    "stars": 1,
     "language": "TypeScript",
     "topics": [
-      "botlists",
-      "discord",
-      "discord-botlists"
+      "donations",
+      "donations-website",
+      "potenfyr",
+      "website"
     ],
-    "pushedAt": "2027-01-01T23:28:10Z",
+    "pushedAt": "2027-01-02T03:06:00Z",
     "defaultBranch": "master"
   },
   "authcore": {
@@ -29,94 +48,8 @@
       "forge",
       "forge-mod"
     ],
-    "pushedAt": "2027-01-02T01:32:53Z",
+    "pushedAt": "2027-01-02T03:05:47Z",
     "defaultBranch": "master"
-  },
-  "statfyr": {
-    "name": "statfyr",
-    "label": "statfyr",
-    "repo": "https://github.com/PotenFYR-Studios/statfyr",
-    "description": "Statfyr is a fast REST API plugin for Minecraft that exposes player statistics through a clean, documented interface. It enables developers to build dashboards, leaderboards, Discord integrations, and bots on real-time player data: kills, deaths, playtime, blocks mined, items crafted, and movement analytics.",
-    "stars": 2,
-    "language": "Java",
-    "topics": [
-      "api",
-      "java",
-      "leaderboard",
-      "minecraft",
-      "minecraft-plugin",
-      "minecraft-server"
-    ],
-    "pushedAt": "2026-12-31T11:23:46Z",
-    "defaultBranch": "master"
-  },
-  "web": {
-    "name": "web",
-    "label": "Studio Website",
-    "repo": "https://github.com/PotenFYR-Studios/.web",
-    "description": "Official Website for PotenFYR Studios",
-    "stars": 1,
-    "language": "TypeScript",
-    "topics": [
-      "donations",
-      "donations-website",
-      "potenfyr",
-      "website"
-    ],
-    "pushedAt": "2027-01-01T22:57:53Z",
-    "defaultBranch": "master"
-  },
-  "ojaj": {
-    "name": "ojaj",
-    "label": "ojaj",
-    "repo": "https://github.com/PotenFYR-Studios/ojaj",
-    "description": "A chaotic Spigot plugin where a single jump launches the entire server.",
-    "stars": 1,
-    "language": "Java",
-    "topics": [
-      "minecraft",
-      "minecraft-plugin",
-      "modrinth-plugin",
-      "plugin-development",
-      "potenfyr"
-    ],
-    "pushedAt": "2026-12-31T08:47:57Z",
-    "defaultBranch": "master"
-  },
-  "echoingdeaths": {
-    "name": "echoingdeaths",
-    "label": "EchoingDeaths",
-    "repo": "https://github.com/PotenFYR-Studios/EchoingDeaths",
-    "description": "EchoingDeaths adds immersive death-based curses to nearby players.  Whenever a player dies, nearby players receive temporary debuffs themed around the cause of death.",
-    "stars": 1,
-    "language": "Java",
-    "topics": [
-      "cursedplugin",
-      "minecraft-plugin",
-      "modrinth",
-      "plugin",
-      "potenfyr"
-    ],
-    "pushedAt": "2026-12-31T08:47:57Z",
-    "defaultBranch": "master"
-  },
-  "github": {
-    "name": "github",
-    "label": "Organization Profile",
-    "repo": "https://github.com/PotenFYR-Studios/.github",
-    "description": "Official GitHub profile and resources for PotenFYR Studios.",
-    "stars": 1,
-    "language": "Python",
-    "topics": [
-      "development",
-      "minecraft",
-      "minecraft-mod",
-      "minecraft-mod-suite",
-      "minecraft-plugin",
-      "organisation"
-    ],
-    "pushedAt": "2027-01-01T23:55:44Z",
-    "defaultBranch": "main"
   },
   "customdamagenumbers": {
     "name": "customdamagenumbers",
@@ -133,43 +66,7 @@
       "minecraft-serverside",
       "plguin"
     ],
-    "pushedAt": "2026-12-31T08:47:58Z",
-    "defaultBranch": "master"
-  },
-  "minecraft-eggs": {
-    "name": "minecraft-eggs",
-    "label": "Minecraft-Eggs",
-    "repo": "https://github.com/PotenFYR-Studios/Minecraft-Eggs",
-    "description": "Universal Minecraft egg for Pterodactyl, Pelican, and Feather Panel. Supports Vanilla, Paper, Purpur, Fabric, Forge, NeoForge, Velocity, Bedrock, and all 18+ server types.",
-    "stars": 1,
-    "language": "Shell",
-    "topics": [
-      "bedrock",
-      "docker",
-      "fabric",
-      "feather-panel",
-      "forge",
-      "minecraft"
-    ],
-    "pushedAt": "2026-12-31T08:48:11Z",
-    "defaultBranch": "master"
-  },
-  "prog-language-eggs": {
-    "name": "prog-language-eggs",
-    "label": "Prog-Language-Eggs",
-    "repo": "https://github.com/PotenFYR-Studios/Prog-Language-Eggs",
-    "description": "One egg. One image. Every language. A production-grade hosting platform that installs, updates, compiles and runs 50+ programming languages inside your container - across Pterodactyl, Pelican, Feather Panel, PufferPanel, Jexactyl, Wisp, Emerald, Kubernetes, Fly.io, Railway, Render",
-    "stars": 1,
-    "language": "Shell",
-    "topics": [
-      "amd",
-      "arm",
-      "docker",
-      "docker-image",
-      "featherpanel",
-      "multi-egg"
-    ],
-    "pushedAt": "2026-12-31T08:48:16Z",
+    "pushedAt": "2027-01-02T03:07:13Z",
     "defaultBranch": "master"
   },
   "database-eggs": {
@@ -187,62 +84,69 @@
       "mongo-db-egg",
       "nest"
     ],
-    "pushedAt": "2026-12-31T08:48:17Z",
+    "pushedAt": "2027-01-02T03:06:18Z",
     "defaultBranch": "master"
   },
-  "potenfyr-nest": {
-    "name": "potenfyr-nest",
-    "label": "potenfyr-nest",
-    "repo": "https://github.com/PotenFYR-Studios/potenfyr-nest",
-    "description": "Central mirror of every egg collection published by PotenFYR-Studios, kept in sync automatically from the org.",
+  "discord-botlists": {
+    "name": "discord-botlists",
+    "label": "discord-botlists",
+    "repo": "https://github.com/PotenFYR-Studios/discord-botlists",
+    "description": "Universal multi-botlist SDK for Discord bots: post stats to 27 verified live lists, get votes in realtime, parse every API into one shape.",
+    "stars": 3,
+    "language": "TypeScript",
+    "topics": [
+      "botlists",
+      "discord",
+      "discord-botlists"
+    ],
+    "pushedAt": "2027-01-02T03:05:54Z",
+    "defaultBranch": "master"
+  },
+  "docs": {
+    "name": "docs",
+    "label": "Docs Hub",
+    "repo": "https://github.com/PotenFYR-Studios/docs",
+    "description": "Unified docs hub for every public PotenFYR Studios project, served on docs.potenfyr.in",
+    "stars": 1,
+    "language": "HTML",
+    "topics": [],
+    "pushedAt": "2027-01-02T03:08:13Z",
+    "defaultBranch": "main"
+  },
+  "echoingdeaths": {
+    "name": "echoingdeaths",
+    "label": "EchoingDeaths",
+    "repo": "https://github.com/PotenFYR-Studios/EchoingDeaths",
+    "description": "EchoingDeaths adds immersive death-based curses to nearby players.  Whenever a player dies, nearby players receive temporary debuffs themed around the cause of death.",
+    "stars": 1,
+    "language": "Java",
+    "topics": [
+      "cursedplugin",
+      "minecraft-plugin",
+      "modrinth",
+      "plugin",
+      "potenfyr"
+    ],
+    "pushedAt": "2027-01-02T03:06:05Z",
+    "defaultBranch": "master"
+  },
+  "fyrdrop": {
+    "name": "fyrdrop",
+    "label": "FYRDrop",
+    "repo": "https://github.com/PotenFYR-Studios/FYRDrop",
+    "description": "Self-hosted sharing hub - share files, notes, links and images between your own devices and people you trust. PIN-paired devices, real accounts, AES-256-GCM encrypted at rest, served over built-in HTTPS. Runs anywhere: Docker, Bun, Node-compatible hosts, Pterodactyl / Pelican / FeatherPanel eggs.",
     "stars": 1,
     "language": "TypeScript",
     "topics": [
-      "eggs",
-      "multi-eggs",
-      "nests",
-      "potenfyr",
-      "pterodactyl",
-      "pterodactyl-egg"
+      "file-handling",
+      "file-hashing",
+      "file-history",
+      "file-hosting",
+      "file-management",
+      "file-manager"
     ],
-    "pushedAt": "2026-12-31T10:32:05Z",
-    "defaultBranch": "master"
-  },
-  "shell-eggs": {
-    "name": "shell-eggs",
-    "label": "Shell-Eggs",
-    "repo": "https://github.com/PotenFYR-Studios/Shell-Eggs",
-    "description": "Host any shell - incoming, tunneled, reversed, encrypted, covert, web or debug - from one panel egg. Credentials are the only mandatory input. Everything else is optional.",
-    "stars": 1,
-    "language": "Shell",
-    "topics": [
-      "bash",
-      "eggs",
-      "nest",
-      "potenfyr",
-      "pterdoactyl",
-      "reverse-shell"
-    ],
-    "pushedAt": "2026-12-06T11:10:13Z",
-    "defaultBranch": "master"
-  },
-  "vigilfyr": {
-    "name": "vigilfyr",
-    "label": "VigilFYR",
-    "repo": "https://github.com/PotenFYR-Studios/VigilFYR",
-    "description": "Vigil is a local guard for AI coding agents: it sits between your agent and your filesystem and blocks reads, writes, searches, and commands that touch sensitive areas",
-    "stars": 1,
-    "language": "Rust",
-    "topics": [
-      "agent-safety",
-      "ai-agent",
-      "ai-agents",
-      "ai-agents-automation",
-      "ai-security",
-      "ai-security-tool"
-    ],
-    "pushedAt": "2026-12-31T08:48:33Z",
-    "defaultBranch": "master"
+    "pushedAt": "2027-01-02T03:06:39Z",
+    "defaultBranch": "main"
   },
   "fyrwall": {
     "name": "fyrwall",
@@ -259,7 +163,7 @@
       "linux-app",
       "linux-distribution"
     ],
-    "pushedAt": "2026-12-31T08:48:34Z",
+    "pushedAt": "2027-01-02T03:06:29Z",
     "defaultBranch": "master"
   },
   "hbs-tool": {
@@ -270,25 +174,7 @@
     "stars": 1,
     "language": "TypeScript",
     "topics": [],
-    "pushedAt": "2026-12-31T08:48:46Z",
-    "defaultBranch": "main"
-  },
-  "pteroops-mcp": {
-    "name": "pteroops-mcp",
-    "label": "PteroOps-MCP",
-    "repo": "https://github.com/PotenFYR-Studios/PteroOps-MCP",
-    "description": "AI-powered server management and monitoring for Pterodactyl panels using MCP.",
-    "stars": 1,
-    "language": "TypeScript",
-    "topics": [
-      "ai",
-      "automation",
-      "devops",
-      "mcp",
-      "mcp-server",
-      "mcp-tools"
-    ],
-    "pushedAt": "2026-12-31T08:48:51Z",
+    "pushedAt": "2027-01-02T03:06:31Z",
     "defaultBranch": "main"
   },
   "linkfyr": {
@@ -306,36 +192,150 @@
       "traffic",
       "vpn"
     ],
-    "pushedAt": "2026-12-31T08:48:53Z",
+    "pushedAt": "2027-01-02T03:06:37Z",
     "defaultBranch": "main"
   },
-  "docs": {
-    "name": "docs",
-    "label": "Docs Hub",
-    "repo": "https://github.com/PotenFYR-Studios/docs",
-    "description": "Unified docs hub for every public PotenFYR Studios project, served on docs.potenfyr.in",
+  "minecraft-eggs": {
+    "name": "minecraft-eggs",
+    "label": "Minecraft-Eggs",
+    "repo": "https://github.com/PotenFYR-Studios/Minecraft-Eggs",
+    "description": "Universal Minecraft egg for Pterodactyl, Pelican, and Feather Panel. Supports Vanilla, Paper, Purpur, Fabric, Forge, NeoForge, Velocity, Bedrock, and all 18+ server types.",
     "stars": 1,
-    "language": "HTML",
-    "topics": [],
-    "pushedAt": "2026-12-31T08:49:09Z",
-    "defaultBranch": "main"
+    "language": "Shell",
+    "topics": [
+      "bedrock",
+      "docker",
+      "fabric",
+      "feather-panel",
+      "forge",
+      "minecraft"
+    ],
+    "pushedAt": "2027-01-02T03:06:12Z",
+    "defaultBranch": "master"
   },
-  "fyrdrop": {
-    "name": "fyrdrop",
-    "label": "FYRDrop",
-    "repo": "https://github.com/PotenFYR-Studios/FYRDrop",
-    "description": "Self-hosted sharing hub - share files, notes, links and images between your own devices and people you trust. PIN-paired devices, real accounts, AES-256-GCM encrypted at rest, served over built-in HTTPS. Runs anywhere: Docker, Bun, Node-compatible hosts, Pterodactyl / Pelican / FeatherPanel eggs.",
+  "ojaj": {
+    "name": "ojaj",
+    "label": "ojaj",
+    "repo": "https://github.com/PotenFYR-Studios/ojaj",
+    "description": "A chaotic Spigot plugin where a single jump launches the entire server.",
+    "stars": 1,
+    "language": "Java",
+    "topics": [
+      "minecraft",
+      "minecraft-plugin",
+      "modrinth-plugin",
+      "plugin-development",
+      "potenfyr"
+    ],
+    "pushedAt": "2027-01-02T03:06:02Z",
+    "defaultBranch": "master"
+  },
+  "potenfyr-nest": {
+    "name": "potenfyr-nest",
+    "label": "potenfyr-nest",
+    "repo": "https://github.com/PotenFYR-Studios/potenfyr-nest",
+    "description": "Central mirror of every egg collection published by PotenFYR-Studios, kept in sync automatically from the org.",
     "stars": 1,
     "language": "TypeScript",
     "topics": [
-      "file-handling",
-      "file-hashing",
-      "file-history",
-      "file-hosting",
-      "file-management",
-      "file-manager"
+      "eggs",
+      "multi-eggs",
+      "nests",
+      "potenfyr",
+      "pterodactyl",
+      "pterodactyl-egg"
     ],
-    "pushedAt": "2026-12-31T08:49:27Z",
+    "pushedAt": "2027-01-02T03:06:20Z",
+    "defaultBranch": "master"
+  },
+  "prog-language-eggs": {
+    "name": "prog-language-eggs",
+    "label": "Prog-Language-Eggs",
+    "repo": "https://github.com/PotenFYR-Studios/Prog-Language-Eggs",
+    "description": "One egg. One image. Every language. A production-grade hosting platform that installs, updates, compiles and runs 50+ programming languages inside your container - across Pterodactyl, Pelican, Feather Panel, PufferPanel, Jexactyl, Wisp, Emerald, Kubernetes, Fly.io, Railway, Render",
+    "stars": 1,
+    "language": "Shell",
+    "topics": [
+      "amd",
+      "arm",
+      "docker",
+      "docker-image",
+      "featherpanel",
+      "multi-egg"
+    ],
+    "pushedAt": "2027-01-02T03:06:15Z",
+    "defaultBranch": "master"
+  },
+  "pteroops-mcp": {
+    "name": "pteroops-mcp",
+    "label": "PteroOps-MCP",
+    "repo": "https://github.com/PotenFYR-Studios/PteroOps-MCP",
+    "description": "AI-powered server management and monitoring for Pterodactyl panels using MCP.",
+    "stars": 1,
+    "language": "TypeScript",
+    "topics": [
+      "ai",
+      "automation",
+      "devops",
+      "mcp",
+      "mcp-server",
+      "mcp-tools"
+    ],
+    "pushedAt": "2027-01-02T03:06:34Z",
     "defaultBranch": "main"
+  },
+  "shell-eggs": {
+    "name": "shell-eggs",
+    "label": "Shell-Eggs",
+    "repo": "https://github.com/PotenFYR-Studios/Shell-Eggs",
+    "description": "Host any shell - incoming, tunneled, reversed, encrypted, covert, web or debug - from one panel egg. Credentials are the only mandatory input. Everything else is optional.",
+    "stars": 1,
+    "language": "Shell",
+    "topics": [
+      "bash",
+      "eggs",
+      "nest",
+      "potenfyr",
+      "pterdoactyl",
+      "reverse-shell"
+    ],
+    "pushedAt": "2027-01-02T03:06:23Z",
+    "defaultBranch": "master"
+  },
+  "statfyr": {
+    "name": "statfyr",
+    "label": "statfyr",
+    "repo": "https://github.com/PotenFYR-Studios/statfyr",
+    "description": "Statfyr is a fast REST API plugin for Minecraft that exposes player statistics through a clean, documented interface. It enables developers to build dashboards, leaderboards, Discord integrations, and bots on real-time player data: kills, deaths, playtime, blocks mined, items crafted, and movement analytics.",
+    "stars": 2,
+    "language": "Java",
+    "topics": [
+      "api",
+      "java",
+      "leaderboard",
+      "minecraft",
+      "minecraft-plugin",
+      "minecraft-server"
+    ],
+    "pushedAt": "2027-01-02T03:05:57Z",
+    "defaultBranch": "master"
+  },
+  "vigilfyr": {
+    "name": "vigilfyr",
+    "label": "VigilFYR",
+    "repo": "https://github.com/PotenFYR-Studios/VigilFYR",
+    "description": "Vigil is a local guard for AI coding agents: it sits between your agent and your filesystem and blocks reads, writes, searches, and commands that touch sensitive areas",
+    "stars": 1,
+    "language": "Rust",
+    "topics": [
+      "agent-safety",
+      "ai-agent",
+      "ai-agents",
+      "ai-agents-automation",
+      "ai-security",
+      "ai-security-tool"
+    ],
+    "pushedAt": "2027-01-02T03:06:26Z",
+    "defaultBranch": "master"
   }
 }
