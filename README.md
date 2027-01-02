@@ -34,7 +34,7 @@ Search the documentation directory and open the AuthCore server guide with secti
 
 ## Publish from a project
 
-Start with [USAGE.md](USAGE.md) for AI authoring instructions, working examples, block rendering, branch discovery and the complete JSON schemas. The hub reads public non-fork repositories in PotenFYR-Studios. Keep the website and GitHub cards on the default branch and publish a complete guide on each documented branch.
+Start with [USAGE.md](USAGE.md) for AI authoring instructions, working examples, block rendering, branch discovery and the complete JSON schemas. The hub reads public non-fork repositories in PotenFYR-Studios. Publish a complete guide on each documented branch. Include optional website and GitHub cards there to customize that version.
 
 | File | Used by | Format |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ bun run preview
 ```
 
 - `build:local` previews files in sibling checkouts listed in the public metadata snapshot. It can include unpublished local changes. Use it for review only.
-- `build` refreshes GitHub metadata and discovers public branches and reads project content without credentials. The default branch supplies the cards. Missing default guides fall back to existing bundled guides where available. Invalid default data stops the build. Additional branches without guides are skipped, and invalid additional guides produce a warning.
+- `build` refreshes GitHub metadata and discovers public branches and reads project content without credentials. Each documented branch can supply its own cards. Missing default guides fall back to existing bundled guides where available. Invalid default data stops the build. Additional branches without guides are skipped, and invalid additional guides produce a warning.
 - `build:offline` uses only the existing hub content and saved project metadata.
 - The Pages workflow runs on pushes to main, manual dispatch and a 15-minute schedule. GitHub can delay scheduled runs. The website checks visible sessions every five minutes and the profile workflow runs every 15 minutes.
 - The generated [catalog](https://docs.potenfyr.in/catalog.json) contains display data and asset paths. The website and profile verify each repository against their own public GitHub lists. Guide pages have static HTML, canonical links, Open Graph metadata, Twitter cards and a [sitemap](https://docs.potenfyr.in/sitemap.xml).

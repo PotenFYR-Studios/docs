@@ -4,7 +4,8 @@ import Ajv from "ajv";
 import { escapeHTML } from "bun";
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { bundledLanguages, type Highlighter } from "shiki";
+import { codeBlock } from "./code";
+import type { Highlighter } from "shiki";
 import type { Block, RepoMeta } from "../src/data/types";
 import website from "../public/website.schema.json";
 import github from "../public/github.schema.json";
@@ -64,10 +65,10 @@ export function branches(repo: RepoMeta, mode: string): { name: string; sha: str
     const refs = execFileSync("git", ["for-each-ref","--format=%(objectname) %(refname:strip=3)","refs/remotes/origin"],{cwd,encoding:"utf8"});
     list = refs.trim().split(/\r?\n/).filter(Boolean).map(line => ({sha:line.split(" ")[0]!,name:line.split(" ")[1]!}));
   }
-  return list.filter(b => b.name !== repo.defaultBranch && b.name !== "HEAD" && /^[a-f0-9]{40}$/.test(b.sha));
+  return list.filter(b => b.name !== "HEAD" && /^[a-f0-9]{40}$/.test(b.sha));
 }
 
-export async function projectDocs(repo: RepoMeta, mode: string, hasOverview: boolean, sha?: string) {
+export async function projectDocs(repo: RepoMeta & { parent?: string }, mode: string, hasOverview: boolean, sha?: string) {
   const name = repo.repo.split("/").pop()!;
   if (!/^[\w.-]+$/.test(name) || name === "." || name === ".." || repo.repo !== "https://github.com/PotenFYR-Studios/" + name) throw Error("Invalid repository");
   async function read(file: string) {
@@ -99,8 +100,9 @@ export async function projectDocs(repo: RepoMeta, mode: string, hasOverview: boo
     return data;
   }
   try {
-    const [raw, website, github] = sha ? [await read("docs.json"), undefined, undefined] as const : await Promise.all([read("docs.json"), card("website"), card("github")]);
-    if (sha && !raw) return { files: [], project: undefined, gallery: [], website, github, logo: undefined, cover: undefined };
+    const raw = await read("docs.json");
+    if (repo.parent && !raw) return { files: [], project: undefined, gallery: [], website: undefined, github: undefined, logo: undefined, cover: undefined };
+    const [website, github] = await Promise.all([card("website"), card("github")]);
     const project = raw ? parseProject(raw.toString(), hasOverview) : undefined;
     const assets = new Set<string>();
     if (project?.logo) assets.add(project.logo);
@@ -111,7 +113,7 @@ export async function projectDocs(repo: RepoMeta, mode: string, hasOverview: boo
     const required = new Set(assets);
     const icon = project?.logo ?? "assets/logo.png";
     assets.add(icon);
-    let logo: string | undefined;
+    const urls = new Map<string, string>();
     assets.add("assets/preview.png");
     assets.add("assets/detail.png");
     const files: string[] = [];
@@ -124,21 +126,19 @@ export async function projectDocs(repo: RepoMeta, mode: string, hasOverview: boo
       mkdirSync(join(dir, "assets"), { recursive: true });
       writeFileSync(join(dir, file), bytes);
       files.push(file);
-      if (file === icon) {
-        const version = createHash("sha256").update(bytes).digest("hex").slice(0, 12);
-        logo = `/showcase/${repo.name}/${file}?v=${version}`;
-      }
+      const version = createHash("sha256").update(bytes).digest("hex").slice(0, 12);
+      urls.set(file, `/showcase/${repo.name}/${file}?v=${version}`);
     }
-    const base = "/showcase/" + repo.name + "/";
-    const gallery = ["assets/preview.png", "assets/detail.png"].filter(file => files.includes(file)).map(file => base + file);
+    const logo = urls.get(icon);
+    const gallery = ["assets/preview.png", "assets/detail.png"].filter(file => files.includes(file)).map(file => urls.get(file)!);
     const cover = project?.cover;
-    return { project, website, github, files, gallery, logo, cover: cover ? base + cover : gallery[0] };
+    return { project, website, github, files, gallery, logo, urls, cover: cover ? urls.get(cover) : gallery[0] };
   } catch (error) {
     throw Error(name + "/docs: " + String(error));
   }
 }
 
-export function projectPage(slug: string, page: Project["pages"][number], highlighter: Highlighter, repo?: RepoMeta) {
+export function projectPage(slug: string, page: Project["pages"][number], highlighter: Highlighter, repo?: RepoMeta, urls?: Map<string, string>) {
   const headings: { id: string; level: number; text: string }[] = [];
   const blocks: Block[] = [{ t: 2, html: escapeHTML(page.summary) }];
   for (const b of page.blocks) {
@@ -160,15 +160,14 @@ export function projectPage(slug: string, page: Project["pages"][number], highli
         blocks.push({ t: 1, ...heading });
         break;
       }
-      case "image": blocks.push({ t: 7, src: `/showcase/${slug}/${b.src}`, alt: b.alt }); break;
+      case "image": blocks.push({ t: 7, src: urls?.get(b.src) ?? `/showcase/${slug}/${b.src}`, alt: b.alt }); break;
       case "paragraph": blocks.push({ t: 2, html: escapeHTML(b.text) }); break;
       case "note": blocks.push({ t: 6, html: escapeHTML(b.text) }); break;
       case "steps": blocks.push({ t: 3, ordered: true, items: b.items.map(text => ({ html: escapeHTML(text) })) }); break;
       case "link": blocks.push({ t: 2, html: `<a href="${escapeHTML(b.href)}">${escapeHTML(b.text)}</a>` }); break;
       case "table": blocks.push({ t: 5, head: b.columns, rows: b.rows.map(row => row.map(cell => escapeHTML(cell))) }); break;
       case "code": {
-        const lang = Object.hasOwn(bundledLanguages, b.language) ? b.language : "text";
-        blocks.push({ t: 4, lang, html: highlighter.codeToHtml(b.text, { lang, theme: "vitesse-dark" }) });
+        blocks.push(codeBlock(highlighter, b.text, b.language));
       }
     }
   }

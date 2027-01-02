@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { createHighlighter } from "shiki";
 import Ajv from "ajv";
-import { parseProject, projectPage, branchSlug } from "./project-docs";
+import { parseProject, projectPage, branchSlug, projectDocs } from "./project-docs";
 
 const page = {
   slug: "overview", title: "Guide", summary: "Install safely",
@@ -12,7 +12,7 @@ function parse(pages: unknown[]) {
 }
 
 test("JSON is rendered as text, including HTML-looking input", async () => {
-  const highlighter = await createHighlighter({ themes: ["vitesse-dark"], langs: [] });
+  const highlighter = await createHighlighter({ themes: ["github-dark"], langs: [] });
   const output = projectPage("example", parse([page]).pages[0]!, highlighter);
   expect(output.blocks[1]).toEqual({ t: 2, html: "&lt;script&gt;demo&lt;/script&gt;" });
   highlighter.dispose();
@@ -58,4 +58,47 @@ test("branch paths are isolated, safe and stable", () => {
     {type:"source",text:"bad file",path:"../private"},
     {type:"source",text:"bad file",path:"https://example.org"}
   ]) expect(() => parse([{...page,blocks:[block]}])).toThrow();
+});
+
+import { codeBlock } from "./code";
+import { htmlToBlocks } from "./blocks";
+
+test("code cards preserve literals, highlight imports and escape unknown code", async () => {
+  const hl = await createHighlighter({themes:["github-dark"], langs:["json", "cpp", "typescript"]});
+  const raw = '{"id":9007199254740993,"id":1.00,"text":"a,b:c"}';
+  const block = codeBlock(hl, raw, "text");
+  expect(block.lang).toBe("json");
+  expect(block.html.replace(/<[^>]+>/g, "")).toContain('  "id": 9007199254740993,\n  "id": 1.00,');
+  expect(codeBlock(hl, "int x;", "C++").lang).toBe("cpp");
+  expect(codeBlock(hl, "<script>", "unknown").html).not.toContain("<script>");
+  expect(codeBlock(hl, "{broken", "json").html.replace(/<[^>]+>/g, "")).toBe("{broken");
+  const imported = htmlToBlocks('<pre><code class="language-typescript">let a = 1</code></pre>', hl);
+  expect(imported.blocks[0]).toMatchObject({t:4, lang:"typescript"});
+  hl.dispose();
+});
+
+test("public branch uses one commit for both cards and skips absent manifests", async () => {
+  const repo = { name: branchSlug("demo", "release/v2"), parent: "demo", label: "Demo",
+    repo: "https://github.com/PotenFYR-Studios/demo", defaultBranch: "release/v2",
+    stars: 0, description: "", language: "", topics: [], pushedAt: null };
+  const sha = "b".repeat(40);
+  const original = globalThis.fetch;
+  const calls: string[] = [];
+  let missing = false;
+  try {
+    globalThis.fetch = Object.assign(async (url: RequestInfo | URL) => {
+      const file = String(url).split("/").pop()!;
+      calls.push(String(url));
+      if (missing || file.endsWith(".png")) return new Response(null, {status:404});
+      return Response.json(file === "docs.json" ? parse([page]) : {summary:file});
+    }, original);
+    const result = await projectDocs(repo, "--public", false, sha);
+    expect(result.website?.summary).toBe("website.json");
+    expect(result.github?.summary).toBe("github.json");
+    expect(calls.every(url => url.startsWith(repo.repo.replace("github.com", "raw.githubusercontent.com") + "/" + sha + "/docs/"))).toBe(true);
+    missing = true;
+    calls.length = 0;
+    expect((await projectDocs(repo, "--public", false, sha)).project).toBeUndefined();
+    expect(calls).toHaveLength(1);
+  } finally { globalThis.fetch = original; }
 });

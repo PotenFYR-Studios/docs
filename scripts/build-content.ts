@@ -1,3 +1,4 @@
+import { codeBlock, language } from "./code";
 import { projectDocs, projectPage, branchSlug, branches } from "./project-docs";
 /*
  * build-content.ts — compile vendored markdown from content/repo-slug/… into
@@ -185,9 +186,13 @@ async function main() {
   for (let i = 0; i < names.length; i += 6) {
     await Promise.all(names.slice(i, i + 6).map(async slug => {
       const hasOverview = ["README.md", "index.md"].some(f => existsSync(join(CONTENT, slug, f)));
-      const project = await projectDocs(meta[slug], mode, hasOverview);
+      const refs = branches(meta[slug], mode);
+      const head = refs.find(b => b.name === meta[slug].defaultBranch);
+      if (mode === "--public" && refs.length && !head) throw Error("Missing default branch for " + slug);
+      const project = await projectDocs(meta[slug], mode, hasOverview, mode === "--public" ? head?.sha : undefined);
       projects.set(slug, project);
-      for (const branch of branches(meta[slug], mode)) {
+      for (const branch of refs) {
+        if (branch === head) continue;
         const key = branchSlug(slug, branch.name);
         if (Object.hasOwn(meta,key)) throw Error("Conflicting branch slug " + key);
         const version = { ...meta[slug], name:key, parent:slug, sha:branch.sha, defaultBranch:branch.name };
@@ -209,7 +214,8 @@ async function main() {
       const branch = meta[first];
       const original = projects.get(slug)!;
       const promoted = await projectDocs({...branch,name:slug},mode,false,branch.sha);
-      projects.set(slug,{...promoted,website:original.website,github:original.github});
+      if (!promoted.project) throw Error("Missing promoted branch manifest");
+      projects.set(slug,{...promoted,website:promoted.website ?? original.website,github:promoted.github ?? original.github});
       meta[slug] = {...branch, name:slug, parent:undefined};
       projects.delete(first);
       delete meta[first];
@@ -218,19 +224,19 @@ async function main() {
   const slugs = Object.keys(meta).filter(slug => local.has(slug) || projects.get(slug)?.project).sort();
   if (!slugs.length) throw new Error("No public project documentation found");
   const allFiles = slugs.filter(s => local.has(s)).flatMap((s) => listFiles(join(CONTENT, s)));
-  const fenceLangs = new Set<string>();
+  const fenceLangs = new Set<string>(["json"]);
   for (const { project } of projects.values()) {
     if (!project) continue;
     for (const page of project.pages) {
-      for (const block of page.blocks) if (block.type === "code") fenceLangs.add(block.language);
+      for (const block of page.blocks) if (block.type === "code") fenceLangs.add(language(block.language));
     }
   }
   for (const f of allFiles) {
-    for (const m of readFileSync(f, "utf8").matchAll(/```([a-zA-Z0-9_+-]+)/g)) fenceLangs.add(m[1]!.toLowerCase());
+    for (const m of readFileSync(f, "utf8").matchAll(/(?:`{3,}|~{3,})[ \t]*([\w+#.-]+)|(?:\blang(?:uage)?-|data-lang=["'])([\w+#.-]+)/gi)) fenceLangs.add(language(m[1] || m[2]!));
   }
   const loadable = [...fenceLangs].filter((l) => Object.hasOwn(bundledLanguages, l));
   const highlighter = await createHighlighter({
-    themes: ["vitesse-dark"],
+    themes: ["github-dark"],
     langs: loadable.length ? (loadable as never) : (["text"] as never),
   });
 
@@ -258,7 +264,7 @@ async function main() {
         return m0.replace(/id="[^"]*"/, `id="${uid}"`);
       });
       const excerptOfHtml = () => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 170);
-      const b = htmlToBlocks(html);
+      const b = htmlToBlocks(html, highlighter);
       return { path: rel, overview: false, title, headings: b.headings, excerpt: excerptOfHtml(), html, blocks: b.blocks };
     }
     let src = raw;
@@ -302,12 +308,8 @@ async function main() {
         .replace(/&lt;/g, "<")
         .replace(/&gt;/g, ">")
         .replace(/&amp;/g, "&");
-      const out = highlighter.codeToHtml(decoded, {
-        lang: lang in bundledLanguages ? lang : "text",
-        theme: "vitesse-dark",
-      });
-      void attrs;
-      return out.replace(/<pre /, `<pre data-lang="${lang in bundledLanguages ? lang : "text"}" `);
+      const block = codeBlock(highlighter, decoded, lang);
+      return block.html.replace(/<pre /, `<pre data-lang="${block.lang}" `);
     });
     // ?? mark: placeholder for shiki html path kept as html only
 
@@ -337,7 +339,7 @@ async function main() {
     const m = meta[slug];
     const { project, logo, cover, gallery } = projects.get(slug)!;
     const files = local.has(slug) ? listFiles(join(CONTENT, slug)).sort() : [];
-    const pages: Page[] = project?.pages.map(page => projectPage(slug, page, highlighter, m)) ?? [];
+    const pages: Page[] = project?.pages.map(page => projectPage(slug, page, highlighter, m, projects.get(slug)?.urls)) ?? [];
     const paths = new Set(pages.map(p => p.path.toLowerCase()));
     for (const file of files) {
       const page = await buildPage(file, slug);
@@ -384,7 +386,11 @@ async function main() {
   const catalog = names.map(slug => {
     const { website, github, files, logo, cover } = projects.get(slug)!;
     const doc = registry.repos.find((r: { slug: string }) => r.slug === slug);
-    const versions = [...registry.repos, ...registry.branches].filter(r => (r.parent ?? r.slug) === slug).map(r => ({name:r.branch, slug:r.slug}));
+    const versions = [...registry.repos, ...registry.branches].filter(r => (r.parent ?? r.slug) === slug).map(r => {
+      if (!r.parent) return { name: r.branch, slug: r.slug };
+      const { website, github, logo, cover } = projects.get(r.slug)!;
+      return { name: r.branch, slug: r.slug, website, github, logo, cover, summary: r.blurb, category: r.category };
+    });
     return { slug, versions, repo: meta[slug].repo, website, github, files, logo, cover,
       category: doc?.category, summary: doc?.blurb, pages: doc?.pageList.length ?? 0 };
   });

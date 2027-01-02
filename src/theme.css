@@ -328,7 +328,14 @@ body {
 
 .doc-blocks [data-wrap=true] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
-.doc-blocks .shiki { background: transparent !important; }
+.doc-blocks .shiki { background: transparent !important; margin: 0; tab-size: 2; font: inherit; }
+.doc-blocks .shiki code { display: block; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; line-height: 1.75; counter-reset: line; }
+.doc-blocks .shiki .line { display: inline-block; min-width: 100%; min-height: 1.75em; padding-left: 3.4em; position: relative; vertical-align: top; }
+.doc-blocks .shiki .line::before { counter-increment: line; content: counter(line); position: absolute; left: 0; width: 2.4em; padding-right: .8em; border-right: 1px solid #293248; color: #8291ae; text-align: right; user-select: none; }
+.doc-blocks .shiki .line:hover { background: #8291ae0e; }
+.doc-blocks [data-wrap=true] .line { width: 100%; padding-left: 5.4em; text-indent: -2em; }
+.doc-blocks [data-wrap=true] .line::before { text-indent: 0; }
+.doc-blocks [data-wrap=false] pre { white-space: pre; }
 .doc-blocks > p:first-child { font-size: 1.075rem; color: #d6deec; }
 
 .guide-banner {

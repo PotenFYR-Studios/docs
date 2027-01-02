@@ -3,7 +3,8 @@
  * a typed content-block JSON the SPA renders with its own doc components.
  * No raw markdown / markdown-like output reaches the client.
  */
-import { createHighlighter, bundledLanguages, type Highlighter } from "shiki";
+import { codeBlock } from "./code";
+import { bundledLanguages, type Highlighter } from "shiki";
 import MarkdownIt from "markdown-it";
 type MdInstance = InstanceType<typeof MarkdownIt>;
 import { Window } from "happy-dom";
@@ -89,13 +90,8 @@ export function mdToBlocks(mdSrc: string, md: MdInstance, hl: Highlighter): { bl
       continue;
     }
 
-    if (tok.type === "fence") {
-      const lang = tok.info!.split(/\s+/)[0]!.toLowerCase() || "text";
-      const out = hl.codeToHtml(tok.content.replace(/\n$/, ""), {
-        lang: lang in bundledLanguages ? (lang as never) : "text",
-        theme: "vitesse-dark",
-      });
-      blocks.push({ t: 4, lang, html: out });
+    if (tok.type === "fence" || tok.type === "code_block") {
+      blocks.push(codeBlock(hl, tok.content.replace(/\n$/, ""), tok.info?.trim().split(/\s+/)[0] ?? ""));
       continue;
     }
     if (tok.type === "code_inline") {
@@ -212,7 +208,7 @@ function looksLikeBadge(html: string): boolean {
 
 /* ---------------- SSR html -> blocks (post clean-html pages) ---------------- */
 
-export function htmlToBlocks(htmlSrc: string): { blocks: Block[]; headings: Array<{ id: string; level: number; text: string }> } {
+export function htmlToBlocks(htmlSrc: string, hl: Highlighter): { blocks: Block[]; headings: Array<{ id: string; level: number; text: string }> } {
   const win = new Window();
   const doc = win.document;
   doc.body.innerHTML = htmlSrc;
@@ -263,9 +259,9 @@ export function htmlToBlocks(htmlSrc: string): { blocks: Block[]; headings: Arra
       }
       if (tag === "PRE") {
         const code = child.querySelector("code");
-        const lang = child.getAttribute("data-lang") ?? "text";
-        blocks.push({ t: 4, lang, html: child.innerHTML });
-        if (code) void code;
+        const label = code?.getAttribute("data-lang") || child.getAttribute("data-lang")
+          || (code?.className + " " + child.className).match(/\blang(?:uage)?-([\w+#.-]+)/i)?.[1] || "";
+        blocks.push(codeBlock(hl, (code ?? child).textContent ?? "", label));
         continue;
       }
       if (tag === "TABLE") {

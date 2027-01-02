@@ -31,8 +31,8 @@ your-project/
 | File | Where it appears |
 | --- | --- |
 | `docs.json` | Required for new JSON guides. Supplies the category, sidebar, page text, headings, references and optional image paths. |
-| `website.json` | Optional default-branch project card copy, tags, category and featured preference. |
-| `github.json` | Optional default-branch summary and category for the organization profile table. |
+| `website.json` | Optional branch-specific project card copy, tags, category and featured preference. |
+| `github.json` | Optional branch-specific summary and category for the organization profile table. |
 | `assets/logo.png` | Shared project icon in docs, website and profile. Link the same file from your repository README. |
 | `assets/logo.svg` | Optional editable source for the local branding script. The docs publisher reads PNG files. |
 | `assets/preview.png` | First screenshot, default preview card and share image. |
@@ -131,7 +131,7 @@ This replaces the minimal example. The image and source paths refer to FYRDrop. 
 | `steps` | `items` | Numbered list of nonempty strings. |
 | `architecture` | `stages` | Ordered diagram with connecting arrows. Use 2–12 short strings of at most 180 characters each. Narrow diagrams and flows with more than four stages stack vertically. For a branching topology use a labeled PNG and explanatory text. |
 | `table` | `columns`, `rows` | Header and data rows. Use strings for every cell, including numeric values. Each row must match the header width. Wide tables scroll inside the article. |
-| `code` | `language`, `text` | Highlighted preview with wrap and copy controls. Use lowercase Shiki identifiers such as `bash`, `ts`, `json`, `yaml`, `rust` or `java`. Unknown languages use plain text. Escape line breaks as `\n` and quotes as `\"`. Code never runs. |
+| `code` | `language`, `text` | Highlighted preview with line numbers, wrap and copy controls. Valid JSON objects and arrays are indented automatically, including unlabeled examples. Numeric spelling and duplicate keys are preserved. Use lowercase Shiki identifiers such as `bash`, `ts`, `json`, `yaml`, `rust` or `java`. Unknown languages use plain text. Escape line breaks as `\n` and quotes as `\"`. Code never runs. |
 | `details` | `title`, `text` | Expandable explanation. Limit the title to 180 characters and the body to 6,000. |
 | `source` | `text`, `path` | GitHub file link on the selected branch. Use up to 180 characters for the label and 350 for the path. Allowed path segments use letters, digits, dots, underscores and hyphens. No traversal. Optional suffixes include `#L12` and `#L12-L24`. |
 | `link` | `text`, `href` | HTTPS link without embedded credentials or an internal path starting with `/repo/<slug>/`. Internal literal links keep their given destination. |
@@ -183,7 +183,7 @@ For a README animation run `node scripts/walkthrough.mjs ../FYRDrop/docs/assets`
 - Commit a self-contained `docs/docs.json`, an overview and all referenced assets on each public branch intended for publication. The publisher discovers public branches automatically. Do not put a publishable manifest on a draft branch if the guide should stay unpublished.
 - Additional branches are read from their commit snapshots. Missing manifests are skipped. Check build logs for invalid additional branches. An invalid default manifest or required asset can stop the build.
 - The reader and studio directory use the branch names from the generated catalog. A branch switch keeps the current page when available and otherwise opens its overview. Copy the generated URL with **Copy link**. The route uses a stable suffix so branch names containing slashes work. Do not guess it.
-- The default branch supplies project card copy. **Source** follows the chosen branch. **Releases** opens the repository's release list. For a specific published version use a verified HTTPS link to its release tag. A tag alone does not create a documentation branch.
+- The default branch supplies the initial project card. Each other branch with valid `docs.json` can supply its own `website.json`, `github.json`, logo and preview. The studio selector updates the project card. The GitHub profile adds links with branch summaries under the project. Without a channel summary, the overview supplies the description. **Source** follows the chosen branch. **Releases** opens the repository's release list. For a specific published version use a verified HTTPS link to its release tag. A tag alone does not create a documentation branch.
 - The website and profile refresh from the published catalog. A local edit becomes visible publicly only after the project changes are published, the docs deployment succeeds and consumers refresh.
 
 ## Verify from the hub checkout
@@ -229,7 +229,7 @@ The project label, slug, public URL, default branch, stars, language and topics 
 - Named headings are converted to lowercase dash-separated anchors. Repeated headings get a numeric suffix. Use descriptive text instead of depending on a generated suffix.
 - If a field is unavailable, omit the optional property. Empty arrays for pages or blocks, `null` values, numeric table cells and string booleans such as `"false"` are invalid.
 - HTML, scripts, arbitrary embeds, Mermaid source, executable widgets and nested block arrays are not supported content types. Use `code` for literal snippets, `architecture` for a linear flow or `image` for a complex diagram.
-- The docs refresh workflow is scheduled at minutes 07, 22, 37 and 52 of each hour. Scheduling, build time and downstream caches can delay updates. The selected branch changes which guide and source open. The studio directory continues to use the shared project card.
+- The docs refresh workflow is scheduled at minutes 07, 22, 37 and 52 of each hour. Scheduling, build time and downstream caches can delay updates. The website reads the deployed catalog at runtime. The organization profile checks it at minutes 12, 27, 42 and 57. For immediate verification run **Refresh public project guides and catalog** in the docs repository, wait for deployment, then run **Update Org Profile README** in `.github`. Check `https://docs.potenfyr.in/catalog.json` for the project and its `versions`. Deleting a branch or its manifest removes that version on the next successful refresh. Only supported manifests and referenced assets are published.
 
 ### Example validation failures
 
