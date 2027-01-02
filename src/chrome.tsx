@@ -16,7 +16,7 @@ export function Navbar() {
   const onHome = parts.length === 0;
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-rog-line bg-rog-void/95 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-[1336px] items-center gap-3 px-5 py-3 sm:px-10">
+      <div className="mx-auto flex max-w-[1680px] items-center gap-3 px-5 py-3 sm:px-8 lg:px-10">
         <div className="flex flex-1 items-center gap-2 sm:gap-3">
           <RogLogo size={30} />
           <Link to="/" className="text-[15px] font-bold tracking-tight text-rog-ghost">
@@ -67,7 +67,7 @@ export function Footer() {
   const { setDeckOpen } = useAppStore();
   return (
     <footer className="mt-auto border-t border-rog-line/70 bg-rog-void/60 py-10">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-[1680px] px-5 sm:px-8 lg:px-10">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <RogLogo size={34} />

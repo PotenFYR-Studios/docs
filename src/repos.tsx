@@ -66,7 +66,7 @@ export function ReposIndex(): React.ReactElement {
   });
 
   return (
-    <main className="relative mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6">
+    <main className="relative mx-auto max-w-[1680px] px-5 pb-20 pt-28 sm:px-8 lg:px-10">
       <BlurFade>
         <div className="relative"><ServerIllustration /><h1 className="text-3xl font-extrabold tracking-tight text-rog-ghost sm:text-4xl">
           Project previews
@@ -90,7 +90,7 @@ export function ReposIndex(): React.ReactElement {
         ))}
       </div>
 
-      <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {list.map((r, i) => (
           <BlurFade key={r.slug} delay={Math.min(i * 0.04, 0.3)}>
             <MagicCard className="h-full rounded-2xl">
@@ -219,7 +219,7 @@ function RepoReader({ repo, state }: { repo: RepoEntry; state: Loader }) {
     <main className="pt-[61px] pb-20">
       <ScrollProgress />
       <section className="guide-banner">
-        <div className="relative mx-auto max-w-[1336px] px-5 py-9 sm:px-10 md:py-11">
+        <div className="relative mx-auto max-w-[1680px] px-5 py-9 sm:px-8 lg:px-10 md:py-11">
           <div className="flex items-center gap-2 text-[13px] font-medium text-indigo-200">
             <Bread to="/">Guides</Bread><ChevronRight size={13}/><Bread to="/repos">{repo.category}</Bread>
           </div>
@@ -244,8 +244,8 @@ function RepoReader({ repo, state }: { repo: RepoEntry; state: Loader }) {
           </dialog>
         </div>
       </section>
-      <div className="mx-auto flex max-w-[1336px] flex-col gap-6 px-5 pt-8 sm:px-10 lg:flex-row lg:gap-10 xl:gap-14">
-        <aside className="sticky top-[60px] z-20 min-w-0 bg-rog-void py-2 lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:w-56 lg:shrink-0 lg:self-start lg:overflow-y-auto lg:py-0 lg:pr-1">
+      <div className="mx-auto flex max-w-[1680px] flex-col gap-6 px-5 pt-8 sm:px-8 lg:flex-row lg:gap-8 lg:px-10 xl:gap-10 2xl:gap-12">
+        <aside className="sticky top-[60px] z-20 min-w-0 bg-rog-void py-2 lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:w-56 lg:shrink-0 lg:self-start lg:overflow-y-auto lg:py-0 lg:pr-1 xl:w-60">
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
             <label className="flex min-w-0 items-center gap-2 rounded-lg border border-rog-line bg-rog-deep px-3 py-2 text-rog-frost">
             <GitBranch size={15}/>
@@ -299,7 +299,7 @@ function RepoReader({ repo, state }: { repo: RepoEntry; state: Loader }) {
         </aside>
 
         {/* content */}
-        <article className="min-w-0 w-full max-w-[52rem] self-center lg:self-start lg:flex-1">
+        <article className="min-w-0 w-full max-w-[68rem] self-center lg:self-start lg:flex-1">
           {state.loading && <SkeletonDoc />}
           {state.notFound && <div className="rounded-2xl border border-dashed border-rog-line p-12 text-center text-rog-dim">This page failed to load. <button className="text-rog-sky underline" onClick={() => navigate(`/repo/${repo.slug}`)}>Back to overview</button></div>}
           {page && (
@@ -318,7 +318,7 @@ function RepoReader({ repo, state }: { repo: RepoEntry; state: Loader }) {
             </motion.div>
           )}
         </article>
-        <aside className="sticky top-24 hidden max-h-[calc(100vh-7rem)] w-44 shrink-0 self-start overflow-y-auto xl:flex xl:flex-col-reverse">
+        <aside className="sticky top-24 hidden max-h-[calc(100vh-7rem)] w-44 shrink-0 self-start overflow-y-auto xl:flex xl:flex-col-reverse 2xl:w-52">
           <div className="mt-6 flex flex-col gap-3 border-t border-rog-line px-2 pt-5 text-sm text-rog-dim">
             <a className="hover:text-rog-frost" href={repo.repo + "/branches"}>All branches ↗</a>
             <a className="hover:text-rog-frost" href={repo.repo + "/actions"}>GitHub Actions ↗</a>
@@ -373,7 +373,7 @@ function DocNavCard({ dir, label, to }: { dir: "prev" | "next"; label: string; t
 
 function SkeletonDoc() {
   return (
-    <div className="max-w-3xl animate-pulse space-y-4">
+    <div className="max-w-[68rem] animate-pulse space-y-4">
       {[92, 70, 96, 54, 84, 64, 90, 44].map((w, i) => (
         <div key={i} className="h-4 rounded-full bg-rog-panel" style={{ width: `${w}%` }} />
       ))}

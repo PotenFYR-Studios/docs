@@ -44,7 +44,7 @@ export function Home() {
   return (
     <main>
       <section className="guide-banner docs-home">
-        <div className="relative mx-auto max-w-[1336px] px-5 pt-32 pb-10 sm:px-10 md:pt-32 md:pb-14">
+        <div className="relative mx-auto max-w-[1680px] px-5 pt-32 pb-10 sm:px-8 lg:px-10 md:pt-32 md:pb-14">
           <div className="relative z-10 md:w-[53%]">
             <p className="flex items-center gap-2 text-sm font-medium text-rog-glow"><BookOpen size={17}/> PotenFYR Studios</p>
             <h1 className="mt-4 text-[clamp(2rem,10vw,4.25rem)] md:text-[clamp(2rem,5.2vw,4.25rem)] leading-none font-semibold tracking-[-.055em] text-white">Documentation<span className="text-rog-sky">.</span></h1>
@@ -62,7 +62,7 @@ export function Home() {
 
         </div>
       </section>
-      <div className="mx-auto max-w-[1336px] px-5 pb-20 sm:px-10">
+      <div className="mx-auto max-w-[1680px] px-5 pb-20 sm:px-8 lg:px-10">
         <nav aria-label="Project categories" className="flex flex-wrap items-center justify-between gap-1 border-b border-rog-line py-4 sm:justify-start md:gap-3 md:py-6">
           <select aria-label="Project category" className="max-w-[58%] rounded-lg border border-rog-line bg-rog-deep px-2 py-2 text-sm sm:hidden" value={category} onChange={e => setCategory(e.target.value)}>
             <option value="">All projects</option>
@@ -79,7 +79,7 @@ export function Home() {
         </nav>
         <p role="status" className="sr-only">{results.length} matching projects</p>
         {!results.length && <p className="py-12">No matching guides. <button className="text-rog-glow underline" onClick={() => { setQuery(""); setCategory(""); }}>Clear filters</button></p>}
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {results.map(({ repo, pages, root }) => (
             <MagicCard key={repo.slug} className="group flex flex-col rounded-2xl border border-rog-line bg-rog-black transition-colors hover:border-rog-sky/60 focus-within:border-rog-sky">
               <Link to={root} className="relative flex flex-1 flex-col gap-4 p-5 focus-visible:-outline-offset-4">
